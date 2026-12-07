@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vinyl Wrap Calculator: How Much Vinyl Do You Need? | WRAP 911</title>
+  <meta name="description" content="Free vinyl wrap calculator. Enter panel size, roll width, rivet and recess multipliers, and waste. Get sq ft and linear feet to order. No login." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://wrap911.com/vinyl-wrap-calculator/" />
+  <link rel="icon" type="image/png" href="/trainer/icons/icon-192.png" />
+  <meta name="theme-color" content="#09070d" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wrap911.com/vinyl-wrap-calculator/" />
+  <meta property="og:title" content="Vinyl Wrap Calculator: How Much Vinyl Do You Need? | WRAP 911" />
+  <meta property="og:description" content="Free vinyl wrap calculator for box trucks, vans, trailers and storefronts. Get square feet and linear feet of film for a 54 or 60 inch roll." />
+  <meta property="og:image" content="https://wrap911.com/assets/sales/trailer-rivets.jpg" />
+  <meta property="og:site_name" content="WRAP 911" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WRAP 911 Vinyl Wrap Calculator", "url": "https://wrap911.com/vinyl-wrap-calculator/", "description": "Estimate square feet and linear feet of wrap film for a job from panel size, panel count, roll width, rivet and recess multipliers, and waste.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": "en-US", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Gerardo", "jobTitle": "Commercial vinyl wrap installer"}, "publisher": {"@type": "Organization", "name": "WRAP 911", "url": "https://wrap911.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much vinyl do I need to wrap a box truck?", "acceptedAnswer": {"@type": "Answer", "text": "Measure each flat side you will wrap in inches: the two sides, the rear, and the roof if it is included. Enter the size of the biggest panel and the number of panels. If the sides share the same size, set Panels to 2. Box trucks often have rivet lines, so use the rivet multiplier. The sample above uses 1.15. Then order the linear feet the calculator gives you."}}, {"@type": "Question", "name": "How much vinyl do I need to wrap a van?", "acceptedAnswer": {"@type": "Answer", "text": "Measure the sides, the rear doors, and any other panel you are wrapping. Vans have deep recesses at door handles, body lines and the sliding door track. Use the recess multiplier for those. The sample above uses 1.1. If you wrap different panel sizes, run the calculator once per size and add the linear feet."}}, {"@type": "Question", "name": "How much vinyl do I need to wrap a trailer?", "acceptedAnswer": {"@type": "Answer", "text": "Measure the length and height of each side in inches. An enclosed trailer has rivet lines down the whole side, so the rivet multiplier matters most here. Run one pass per panel size."}}, {"@type": "Question", "name": "How much vinyl do I need for a storefront?", "acceptedAnswer": {"@type": "Answer", "text": "Treat each pane or each wall section as its own panel. Measure the width and height of every pane in inches. Enter the biggest size with the panel count, or run it once per size. Use the recess multiplier if the glass sits back from the frame. Cut lines around frames use more film than the flat size shows."}}, {"@type": "Question", "name": "Why add waste?", "acceptedAnswer": {"@type": "Answer", "text": "Real jobs use more film than the flat area. You trim at edges, you lose film on seams and overlaps, you re-cut after a bad pull, and you may need extra to match a pattern. This calculator keeps waste between 10% and 20%. If you type less than 10, it uses 10. If you type more than 20, it uses 20."}}, {"@type": "Question", "name": "54 inch roll or 60 inch roll?", "acceptedAnswer": {"@type": "Answer", "text": "A wider roll covers more width per foot, so the same job needs fewer linear feet. The sample job needs 74.5 linear feet on a 60 inch roll and 82.8 linear feet on a 54 inch roll. This calculator does not check whether a panel fits across the roll. Check that yourself, then check the roll widths your film comes in on the film's TDS and product data."}}, {"@type": "Question", "name": "Is this a quote?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a shop estimate. Check film yield, the install, and the TDS for the exact 3M, Avery Dennison, or BriteLine product you use. Your price and markup are your call."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WRAP 911", "item": "https://wrap911.com/"}, {"@type": "ListItem", "position": 2, "name": "Vinyl wrap calculator", "item": "https://wrap911.com/vinyl-wrap-calculator/"}]}</script>
+  <style>
+    @font-face { font-family: "Wrap Display"; src: url("/fonts/bebas-neue.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Wrap Text"; src: url("/fonts/outfit-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Wrap Text"; src: url("/fonts/outfit-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    :root { --bg:#09070d; --card:#161018; --line:#4a2a44; --text:#fff6ee; --muted:#d7c4cc; --mag:#ff2d8c; --amber:#ffb000; --cyan:#2ee6ff; --good:#3dffb0; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Wrap Text", system-ui, sans-serif; color:var(--text); line-height:1.55; background-color:var(--bg);
+      background-image: radial-gradient(820px 460px at 100% -6%, rgba(255,45,140,.30), transparent 62%), radial-gradient(700px 400px at -10% 22%, rgba(255,176,0,.20), transparent 58%); }
+    a { color: var(--cyan); }
+    .spectrum { height:7px; background:linear-gradient(90deg, var(--mag), var(--amber) 52%, var(--cyan)); }
+    header, main, footer { max-width: 820px; margin: 0 auto; padding: 18px 20px; }
+    header a.logo { font-family:"Wrap Display", Impact, sans-serif; font-size:28px; letter-spacing:.08em; color:var(--text); text-decoration:none; }
+    .crumbs { font-size:14px; color:var(--muted); }
+    h1 { font-family:"Wrap Display", Impact, sans-serif; font-weight:400; font-size:clamp(40px,7vw,68px); line-height:.95; text-transform:uppercase; margin:6px 0 12px;
+      background:linear-gradient(102deg,#fff6d8 0%,#ffb000 26%,#ff2d8c 68%,#2ee6ff 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    h2 { font-family:"Wrap Display", Impact, sans-serif; font-weight:400; font-size:30px; letter-spacing:.04em; text-transform:uppercase; margin:30px 0 8px; color:var(--amber); }
+    .sub { color:var(--muted); font-size:18px; margin:0 0 16px; }
+    .card { background:linear-gradient(180deg, rgba(255,45,140,.08), transparent 42%), var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 20px; box-shadow: inset 4px 0 0 var(--cyan); }
+    form.calc { display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; }
+    form.calc label { display:flex; flex-direction:column; gap:4px; font-size:15px; color:var(--muted); }
+    form.calc input, form.calc select { font:inherit; font-size:18px; color:var(--text); background:#0d0a11; border:1px solid #5a304c; border-radius:10px; padding:10px 12px; min-height:46px; width:100%; }
+    form.calc input:focus, form.calc select:focus { outline:2px solid var(--cyan); outline-offset:1px; }
+    .hint { font-size:13px; color:var(--muted); }
+    .row-full { grid-column:1 / -1; }
+    details.opt { grid-column:1 / -1; border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+    details.opt summary { cursor:pointer; color:var(--amber); }
+    details.opt .inner { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:10px; }
+    .btns { grid-column:1 / -1; display:flex; gap:10px; flex-wrap:wrap; }
+    button, .btn { display:inline-block; font-family:"Wrap Display", Impact, sans-serif; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; padding:12px 18px; border-radius:10px; font-size:20px; margin:0; cursor:pointer; border:0; }
+    button.go { background:linear-gradient(100deg,#ff2d8c,#ffb000); color:#1a0c00; }
+    button.alt { background:transparent; color:var(--text); border:2px solid #5a304c; }
+    #result { margin-top:16px; }
+    #result .big { font-family:"Wrap Display", Impact, sans-serif; font-size:clamp(44px,9vw,72px); color:var(--good); line-height:1; margin:4px 0; }
+    #result ul { padding-left:20px; margin:8px 0; }
+    #result li { margin:4px 0; }
+    .disclaimer { font-size:14px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin:10px 0; }
+    td, th { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+    th { color:var(--amber); font-weight:700; }
+    td.n { text-align:right; font-variant-numeric:tabular-nums; }
+    ol li, ul li { margin:6px 0; } ol, ul { padding-left:22px; }
+    .tds { border-left:4px solid var(--amber); padding:10px 14px; background:rgba(255,176,0,.08); border-radius:8px; margin:14px 0; }
+    details.faq { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; }
+    details.faq summary { cursor:pointer; font-weight:700; }
+    details.faq p { margin:8px 0 2px; }
+    .cta { margin:32px 0 10px; padding:20px; border-radius:20px; background:linear-gradient(165deg,#ff4fa2,#c41068 55%,#7a1248); color:#fff; }
+    .cta h2 { color:#fff6d0; margin-top:0; }
+    .cta p { margin:6px 0 14px; color:#ffe4f2; }
+    .btn.pack { background:#ffb000; color:#1a0c00; margin:4px 8px 4px 0; }
+    .btn.ghost { border:2px solid #fff; color:#fff; margin:4px 8px 4px 0; }
+    .more a { display:block; margin:6px 0; }
+    footer { color:var(--muted); font-size:14px; border-top:1px solid var(--line); margin-top:30px; }
+    footer a { color: var(--amber); }
+    @media (max-width:560px) { form.calc { grid-template-columns:1fr 1fr; } details.opt .inner { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="spectrum" aria-hidden="true"></div>
+  <header>
+    <a class="logo" href="/">WRAP 911</a>
+    <div class="crumbs"><a href="/">Home</a> › Vinyl wrap calculator</div>
+  </header>
+  <main>
+    <h1>Vinyl Wrap Calculator</h1>
+    <p class="sub">How much vinyl do you need? Enter the panel size, the roll width, and your waste. Get square feet and the linear feet to order. Free. No login.</p>
+
+    <section class="card" aria-label="Vinyl wrap calculator">
+      <form class="calc" id="calc-form" onsubmit="return false;" novalidate>
+        <label for="calc-w">Panel width (in)
+          <input type="number" id="calc-w" value="192" min="0" step="any" inputmode="decimal" autocomplete="off">
+        </label>
+        <label for="calc-h">Panel height (in)
+          <input type="number" id="calc-h" value="96" min="0" step="any" inputmode="decimal" autocomplete="off">
+        </label>
+        <label for="calc-n">Panels
+          <input type="number" id="calc-n" value="2" min="1" step="1" inputmode="decimal" autocomplete="off">
+        </label>
+        <label for="calc-roll">Roll width (in)
+          <select id="calc-roll">
+            <option value="54">54</option>
+            <option value="60" selected>60</option>
+          </select>
+        </label>
+        <label for="calc-rivet">Rivet multiplier
+          <input type="number" id="calc-rivet" value="1.15" min="0" step="any" inputmode="decimal" autocomplete="off">
+          <span class="hint">1 = no rivets. Sample job: 1.15.</span>
+        </label>
+        <label for="calc-recess">Recess multiplier
+          <input type="number" id="calc-recess" value="1.1" min="0" step="any" inputmode="decimal" autocomplete="off">
+          <span class="hint">1 = flat. Sample job: 1.1.</span>
+        </label>
+        <label for="calc-waste" class="row-full">Waste (%), 10 to 20
+          <input type="number" id="calc-waste" value="15" min="10" max="20" step="any" inputmode="decimal" autocomplete="off">
+        </label>
+        <details class="opt">
+          <summary>Optional: material and labor cost</summary>
+          <div class="inner">
+            <label for="calc-mat">Material ($ per sq ft)
+              <input type="number" id="calc-mat" value="" min="0" step="any" inputmode="decimal" autocomplete="off">
+            </label>
+            <label for="calc-labor">Labor ($ per hour)
+              <input type="number" id="calc-labor" value="" min="0" step="any" inputmode="decimal" autocomplete="off">
+            </label>
+            <label for="calc-hours">Labor hours
+              <input type="number" id="calc-hours" value="" min="0" step="any" inputmode="decimal" autocomplete="off">
+            </label>
+          </div>
+        </details>
+        <div class="btns">
+          <button type="button" class="go" id="btn-calc">Calculate</button>
+          <button type="button" class="alt" id="btn-sample">Sample job</button>
+          <button type="button" class="alt" id="btn-flat">Flat panel (1 and 1)</button>
+        </div>
+      </form>
+      <div id="result" aria-live="polite">
+        <div class="disclaimer">Result</div>
+        <div class="big"><span id="r-linear">74.5</span> linear ft</div>
+        <ul>
+          <li>Sq ft per panel: <strong id="r-panel">128.00</strong></li>
+          <li>Total sq ft (raw): <strong id="r-raw">256.00</strong></li>
+          <li>Material sq ft with rivet, recess, and waste (<span id="r-wastepct">15</span>%): <strong id="r-adj">372.42</strong></li>
+          <li>Linear feet on a <span id="r-roll">60</span> inch roll: <strong id="r-lin2">74.5</strong> ft</li>
+        </ul>
+        <ul id="r-cost" hidden></ul>
+        <p class="disclaimer">Shop estimate only. Not a quote. Check film yield and the film's TDS for the exact 3M, Avery Dennison, or BriteLine product you use.</p>
+      </div>
+    </section>
+
+    <h2>How it works</h2>
+    <ol>
+      <li>Area of one panel: width times height in inches, divided by 144. That gives square feet.</li>
+      <li>Multiply by the number of panels. That is your raw square feet.</li>
+      <li>Multiply by the rivet multiplier, the recess multiplier, and 1 plus your waste. Rivets and deep recesses eat extra film. Waste covers trims, seams, and re-cuts.</li>
+      <li>Divide by the roll width in feet (54 inches is 4.5 ft, 60 inches is 5 ft). That is the linear feet to order.</li>
+    </ol>
+    <div class="tds"><strong>Follow the film's TDS.</strong> Install and finishing steps depend on the product. Read the technical data sheet for your 3M, Avery Dennison, or BriteLine film. This page only estimates how much film to order.</div>
+
+    <h2>Worked example</h2>
+    <p>Two flat wall panels, each 192 inches wide and 96 inches tall, on a 60 inch roll. The job has rivets and recesses, and you use 15% waste.</p>
+    <table aria-label="Worked example">
+      <tr><th>Step</th><th class="n">Result</th></tr>
+      <tr><td>One panel: 192 x 96 / 144</td><td class="n">128 sq ft</td></tr>
+      <tr><td>2 panels, raw</td><td class="n">256 sq ft</td></tr>
+      <tr><td>x 1.15 rivet x 1.1 recess x 1.15 waste</td><td class="n">372.42 sq ft</td></tr>
+      <tr><td>372.42 / 5 ft roll width</td><td class="n"><strong>74.5 linear ft</strong></td></tr>
+    </table>
+    <p>Order 74.5 linear feet of 60 inch film. Pull one run at a time so you do not end up with a short piece.</p>
+
+    <h2>Vinyl wrap calculator FAQ</h2>
+      <details class="faq"><summary>How much vinyl do I need to wrap a box truck?</summary><p>Measure each flat side you will wrap in inches: the two sides, the rear, and the roof if it is included. Enter the size of the biggest panel and the number of panels. If the sides share the same size, set Panels to 2. Box trucks often have rivet lines, so use the rivet multiplier. The sample above uses 1.15. Then order the linear feet the calculator gives you.</p></details>
+      <details class="faq"><summary>How much vinyl do I need to wrap a van?</summary><p>Measure the sides, the rear doors, and any other panel you are wrapping. Vans have deep recesses at door handles, body lines and the sliding door track. Use the recess multiplier for those. The sample above uses 1.1. If you wrap different panel sizes, run the calculator once per size and add the linear feet.</p></details>
+      <details class="faq"><summary>How much vinyl do I need to wrap a trailer?</summary><p>Measure the length and height of each side in inches. An enclosed trailer has rivet lines down the whole side, so the rivet multiplier matters most here. Run one pass per panel size.</p></details>
+      <details class="faq"><summary>How much vinyl do I need for a storefront?</summary><p>Treat each pane or each wall section as its own panel. Measure the width and height of every pane in inches. Enter the biggest size with the panel count, or run it once per size. Use the recess multiplier if the glass sits back from the frame. Cut lines around frames use more film than the flat size shows.</p></details>
+      <details class="faq"><summary>Why add waste?</summary><p>Real jobs use more film than the flat area. You trim at edges, you lose film on seams and overlaps, you re-cut after a bad pull, and you may need extra to match a pattern. This calculator keeps waste between 10% and 20%. If you type less than 10, it uses 10. If you type more than 20, it uses 20.</p></details>
+      <details class="faq"><summary>54 inch roll or 60 inch roll?</summary><p>A wider roll covers more width per foot, so the same job needs fewer linear feet. The sample job needs 74.5 linear feet on a 60 inch roll and 82.8 linear feet on a 54 inch roll. This calculator does not check whether a panel fits across the roll. Check that yourself, then check the roll widths your film comes in on the film&#x27;s TDS and product data.</p></details>
+      <details class="faq"><summary>Is this a quote?</summary><p>No. It is a shop estimate. Check film yield, the install, and the TDS for the exact 3M, Avery Dennison, or BriteLine product you use. Your price and markup are your call.</p></details>
+
+    <section class="cta" aria-label="Get the full trainer">
+      <h2>Get the full trainer</h2>
+      <p>On the App Store now. Google Play coming soon.</p>
+      <p><strong>Shop Pack $149.</strong> One-time. 5 seats, 12 months, no auto-renew. Built for new installers working alone: lessons, job workflows, practice runs, photo lessons, and a Coach. It is shop training, not a certification. A single Seat is $49.</p>
+      <a class="btn pack" href="https://apps.apple.com/us/app/wrap911/id6816763473" rel="noopener">Get it on the App Store</a>
+      <a class="btn ghost" href="/trainer/">wrap911.com/trainer</a>
+    </section>
+
+    <div class="more">
+      <h2>More from WRAP 911</h2>
+      <a href="/fixes/lifted-edge-trailer-rivets.html">Vinyl lifting around trailer rivets</a>
+      <a href="/fixes/headlight-cut-too-short.html">Headlight cut too short</a>
+      <a href="/fixes/train-new-wrap-installer.html">New to vinyl wrap installs? A first-weeks plan</a>
+    </div>
+  </main>
+  <footer>
+    Written by Gerardo, commercial vinyl wrap installer, about 8 years in the trade, Worcester MA.<br />
+    Not a quote and not a certification. Not affiliated with or endorsed by 3M, Avery Dennison, BriteLine, Wrap Technologies, Wrap Campus, or The Wrap Institute. Brand names belong to their owners.<br />
+    <a href="/">wrap911.com</a> · <a href="/trainer/">Trainer</a> · <a href="/privacy.html">Privacy</a>
+  </footer>
+  <script>
+  (function () {
+    function $(id) { return document.getElementById(id); }
+    function num(id, d) { var v = parseFloat($(id).value); return isNaN(v) ? d : v; }
+    // Same math as the WRAP 911 trainer calculator (trainer/js/app_extra.js runCalc).
+    function run() {
+      var w = num("calc-w", 0), h = num("calc-h", 0), n = num("calc-n", 1), roll = num("calc-roll", 54);
+      var rivet = num("calc-rivet", 1), recess = num("calc-recess", 1), waste = num("calc-waste", 15);
+      if (waste < 10) waste = 10;
+      if (waste > 20) waste = 20;
+      var mat = num("calc-mat", 0), laborRate = num("calc-labor", 0), hours = num("calc-hours", 0);
+      var sqftPanel = (w * h) / 144;
+      var totalSqft = sqftPanel * n;
+      var adjusted = totalSqft * rivet * recess * (1 + waste / 100);
+      var linearFt = roll > 0 ? (adjusted / (roll / 12)) : 0;
+      var matCost = adjusted * mat;
+      var laborHours = hours * rivet * recess;
+      var laborCost = laborHours * laborRate;
+      $("r-linear").textContent = linearFt.toFixed(1);
+      $("r-lin2").textContent = linearFt.toFixed(1);
+      $("r-panel").textContent = sqftPanel.toFixed(2);
+      $("r-raw").textContent = totalSqft.toFixed(2);
+      $("r-adj").textContent = adjusted.toFixed(2);
+      $("r-wastepct").textContent = waste;
+      $("r-roll").textContent = roll;
+      var c = $("r-cost");
+      if (mat > 0 || (laborRate > 0 && hours > 0)) {
+        c.hidden = false;
+        c.innerHTML = "<li>Material: <strong>$" + matCost.toFixed(2) + "</strong></li>" +
+          "<li>Labor: <strong>" + laborHours.toFixed(2) + "</strong> hr, <strong>$" + laborCost.toFixed(2) + "</strong></li>" +
+          "<li>Material + labor: <strong>$" + (matCost + laborCost).toFixed(2) + "</strong></li>";
+      } else { c.hidden = true; c.innerHTML = ""; }
+    }
+    function set(id, v) { $(id).value = v; }
+    $("btn-calc").addEventListener("click", run);
+    $("btn-sample").addEventListener("click", function () {
+      set("calc-w", 192); set("calc-h", 96); set("calc-n", 2); set("calc-roll", "60");
+      set("calc-rivet", 1.15); set("calc-recess", 1.1); set("calc-waste", 15); run();
+    });
+    $("btn-flat").addEventListener("click", function () { set("calc-rivet", 1); set("calc-recess", 1); run(); });
+    $("calc-form").addEventListener("input", run);
+    run();
+  })();
+  </script>
+</body>
+</html>
