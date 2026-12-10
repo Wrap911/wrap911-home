@@ -36,6 +36,12 @@ for info in g(f"apps/{aid}/appInfos").get("data", []):
     for loc in g(f"appInfos/{info['id']}/appInfoLocalizations", {"limit": 20}).get("data", []):
         la = loc["attributes"]
         print(f"  loc {la.get('locale')} id={loc['id']} name={la.get('name')!r} subtitle={la.get('subtitle')!r}")
-for s in g("reviewSubmissions", {"filter[app]": aid, "limit": 6}).get("data", []):
+for s in g("reviewSubmissions", {"filter[app]": aid, "limit": 10}).get("data", []):
     a = s["attributes"]
-    print(f"REVIEW SUBMISSION {s['id']} state={a.get('state')} submitted={a.get('submittedDate')}")
+    if a.get("state") == "COMPLETE":
+        continue
+    print(f"OPEN SUBMISSION {s['id']} state={a.get('state')} submitted={a.get('submittedDate')} platform={a.get('platform')}")
+    for it in g(f"reviewSubmissions/{s['id']}/items", {"limit": 50, "include": "appStoreVersion"}).get("data", []):
+        ia = it.get("attributes") or {}
+        rel = ((it.get("relationships") or {}).get("appStoreVersion") or {}).get("data") or {}
+        print(f"  item {it['id']} state={ia.get('state')} version={rel.get('id')}")
