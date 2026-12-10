@@ -104,3 +104,19 @@ show("availability", f"apps/{aid}/appAvailabilityV2", None, 300)
 show("price schedule", f"apps/{aid}/appPriceSchedule", None, 300)
 show("iaps", f"apps/{aid}/inAppPurchasesV2", {"limit": 20}, 1500)
 print("=== END EXTRA PROBES ===")
+
+# ---- round 3 read-only probes: IAP / subscription states, item ids, drafts ----
+print("=== ROUND3 ===")
+for p in ("inAppPurchasesV2", "subscriptionGroups"):
+    j = g(f"apps/{aid}/{p}", {"limit": 50})
+    for x in j.get("data", []):
+        a = x["attributes"]
+        print(f"R3 {p} {x['id']} " + json.dumps({k: a.get(k) for k in ("name", "productId", "referenceName", "state", "inAppPurchaseType")}))
+        if p == "subscriptionGroups":
+            for sub in g(f"subscriptionGroups/{x['id']}/subscriptions", {"limit": 50}).get("data", []):
+                print("R3   subscription " + json.dumps({k: sub["attributes"].get(k) for k in ("name", "productId", "state")}))
+for s in g("reviewSubmissions", {"filter[app]": aid, "limit": 20}).get("data", []):
+    a = s["attributes"]
+    items = g(f"reviewSubmissions/{s['id']}/items", {"limit": 50}).get("data", [])
+    print(f"R3 submission {s['id']} state={a.get('state')} submitted={a.get('submittedDate')} items={[ (i['id'], (i.get('attributes') or {}).get('state')) for i in items]}")
+print("=== END ROUND3 ===")
