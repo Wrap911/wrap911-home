@@ -465,7 +465,8 @@ def set_notes(version_id: str) -> None:
     print("review notes saved")
 
 
-def add_version_item(submission_id: str, version_id: str) -> None:
+def add_version_item(submission_id: str, version_id: str) -> bool:
+    """Try to add version 1.6 to the draft. Returns True on success, False on a server error."""
     status, payload = call(
         "POST",
         "reviewSubmissionItems",
@@ -480,13 +481,22 @@ def add_version_item(submission_id: str, version_id: str) -> None:
         },
     )
     detail = err_text(payload) if status >= 400 else ""
-    print(f"add version 1.6 -> {status} {detail[:300]}")
+    print(f"add version 1.6 to {submission_id} -> {status} {detail[:300]}")
     if status in (200, 201):
-        return
+        return True
     if "already" in detail.lower() and "another" not in detail.lower():
-        return
-    print("APPLE ERROR: " + detail)
-    raise SystemExit("could not add version 1.6 to the review submission")
+        return True
+    return False
+
+
+def add_with_retries(submission_id: str, version_id: str, tries: int, wait: int) -> bool:
+    for n in range(1, tries + 1):
+        if add_version_item(submission_id, version_id):
+            return True
+        if n < tries:
+            print(f"attempt {n} failed; waiting {wait}s")
+            time.sleep(wait)
+    return False
 
 
 def submission_items(submission_id: str) -> list[dict]:
@@ -523,7 +533,49 @@ def submit_version(version_id: str) -> tuple[str, str, str]:
             raise SystemExit("could not create the review submission")
         draft = payload["data"]
         print(f"created review submission {draft['id']}")
-    add_version_item(draft["id"], version_id)
+    print(f"draft {draft['id']} appStoreVersionForReview: " + str((((draft.get('relationships') or {}).get('appStoreVersionForReview') or {}).get('data'))))
+    ok = add_with_retries(draft["id"], version_id, 4, 20)
+    if not ok:
+        # Stale-draft hypothesis: the empty draft points at version 1.5. Re-read it, confirm it is still
+        # empty and unsubmitted, then try a fresh draft. Cancel the stale empty draft only if Apple will not
+        # create a second one.
+        status, cur = call("GET", f"reviewSubmissions/{draft['id']}")
+        cattrs = (cur.get("data") or {}).get("attributes") or {}
+        still_empty = len(submission_items(draft["id"])) == 0
+        print(f"stale draft check: state {cattrs.get('state')} submitted {cattrs.get('submittedDate')} empty {still_empty}")
+        if cattrs.get("state") != "READY_FOR_REVIEW" or cattrs.get("submittedDate") or not still_empty:
+            raise SystemExit("draft is not a confirmed empty unsubmitted draft; stopping without changes")
+        status, fresh = call(
+            "POST",
+            "reviewSubmissions",
+            body={"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"}, "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}},
+        )
+        if status >= 400 or not (fresh.get("data") or {}).get("id"):
+            print("fresh draft was not created while the stale draft is open: " + err_text(fresh)[:300])
+            print("canceling the confirmed empty unsubmitted stale draft " + draft["id"])
+            status, canceled = call(
+                "PATCH",
+                f"reviewSubmissions/{draft['id']}",
+                body={"data": {"type": "reviewSubmissions", "id": draft["id"], "attributes": {"canceled": True}}},
+            )
+            print(f"cancel stale empty draft -> {status} {((canceled.get('data') or {}).get('attributes') or {}).get('state')}")
+            time.sleep(8)
+            status, fresh = call(
+                "POST",
+                "reviewSubmissions",
+                body={"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"}, "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}},
+            )
+            if status >= 400 or not (fresh.get("data") or {}).get("id"):
+                print("APPLE ERROR: " + err_text(fresh))
+                raise SystemExit("could not create a fresh review submission")
+        draft = fresh["data"]
+        print(f"fresh draft {draft['id']} state {(draft.get('attributes') or {}).get('state')} appStoreVersionForReview {(((draft.get('relationships') or {}).get('appStoreVersionForReview') or {}).get('data'))}")
+        if not add_with_retries(draft["id"], version_id, 3, 20):
+            raise SystemExit("could not add version 1.6 to the review submission, even on a fresh draft")
+    items = submission_items(draft["id"])
+    print(f"draft {draft['id']} now has {len(items)} item(s)")
+    if not items:
+        raise SystemExit("draft has no items; not submitting an empty submission")
     status, payload = call(
         "PATCH",
         f"reviewSubmissions/{draft['id']}",
