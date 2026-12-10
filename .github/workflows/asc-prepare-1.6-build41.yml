@@ -1,0 +1,28 @@
+name: Prepare 1.6 build 41 wording (no submit)
+# Creates or reuses version 1.6 only after build 41 is VALID on train 1.6
+# and version 1.5 is live. Sets the approved subtitle and description.
+# Does NOT submit to App Review. Release type AFTER_APPROVAL.
+on:
+  push:
+    branches: [cursor/ios-1.4-job-manager-5bbf]
+    paths:
+      - .github/workflows/asc-prepare-1.6-build41.yml
+      - scripts/asc-prepare-1.6-build41.py
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      RAW: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyjwt cryptography requests
+      - name: Prepare version 1.6 build 41
+        run: python3 scripts/asc-prepare-1.6-build41.py
