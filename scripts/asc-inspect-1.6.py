@@ -120,3 +120,4 @@ for s in g("reviewSubmissions", {"filter[app]": aid, "limit": 20}).get("data", [
     items = g(f"reviewSubmissions/{s['id']}/items", {"limit": 50}).get("data", [])
     print(f"R3 submission {s['id']} state={a.get('state')} submitted={a.get('submittedDate')} items={[ (i['id'], (i.get('attributes') or {}).get('state')) for i in items]}")
 print("=== END ROUND3 ===")
+# confirm after submit 1796944829
