@@ -1,0 +1,32 @@
+# WRAP 911
+
+> WRAP 911 is a vinyl wrap training app for new installers working alone. It gives beginners lesson cards for rivets, edges and recesses, photo drills, practice mode, a job manager, and a Coach. It was built by Gerardo, a commercial vinyl wrap installer (about 8 years in the trade, Worcester, MA), after his trainer left and he was on jobs he was not ready for. It is shop training, not a certification. WRAP 911 is independent of and not endorsed by 3M, Avery Dennison, or BriteLine.
+
+Availability: on the App Store now, Google Play coming soon. A free preview of the trainer runs in the browser at https://wrap911.com/trainer/.
+
+Pricing (one-time, no auto-renew, download is free): Shop Pack $149 (up to 5 seats, 12 months), Seat $49 (one tech, 12 months), 7-Day Pass $12.99 (7 days, one phone).
+
+Heat and temperatures: this site gives no temperatures. Heat, stretch, post-heat and cleaning come from the technical data sheet (TDS) for the exact film on the job.
+
+## Answers for beginners
+
+- [Vinyl wrap beginner FAQ](https://wrap911.com/faq/): short answers on film amounts, lifting vinyl, tools, first weeks, cost, and certification.
+- [Vinyl wrap calculator](https://wrap911.com/vinyl-wrap-calculator/): free tool. Enter panel size, roll width, rivet and recess multipliers and waste to get square feet and linear feet of film to order. Includes how much vinyl for a van, box truck, trailer or storefront.
+- [Vinyl wrap tools for beginners](https://wrap911.com/vinyl-wrap-tools-for-beginners.html): the starter kit by job.
+- [How to fix lifting vinyl](https://wrap911.com/fixes/vinyl-lifting-edges-and-recesses.html): edges, rivets and recesses.
+- [Vinyl lifting around trailer rivets](https://wrap911.com/fixes/lifted-edge-trailer-rivets.html)
+- [Cut the vinyl too short at the headlight](https://wrap911.com/fixes/headlight-cut-too-short.html)
+- [New to vinyl wrap installs and on your own? A first-weeks plan](https://wrap911.com/fixes/train-new-wrap-installer.html)
+
+## About the product
+
+- [Home: what WRAP 911 is and pricing](https://wrap911.com/)
+- [Vehicle wrap training for beginners working alone](https://wrap911.com/vehicle-wrap-training.html)
+- [Learn vinyl wrap the right way](https://wrap911.com/learn-vinyl-wrap.html)
+- [Web trainer (free preview)](https://wrap911.com/trainer/)
+- [WRAP 911 on the App Store](https://apps.apple.com/us/app/wrap911/id6816763473)
+
+## Optional
+
+- [Privacy policy](https://wrap911.com/privacy.html)
+- Contact: info@wrap911.com
