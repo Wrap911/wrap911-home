@@ -131,6 +131,100 @@
       "publisher": {
         "@id": "https://wrap911.com/#org"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wrap911.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What do I get?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "20 lessons, 6 job workflows, practice runs, photo lessons, bay clips, drills, Coach, and a material calculator. The free look shows samples: 3 lessons, 8 clips, 14 photos. A seat or the pack opens everything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it on the App Store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Get WRAP 911 on the App Store. The download is free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an Android app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. On the App Store now. Google Play coming soon. Until then, you can open the free web trainer in your phone or computer browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try it first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Download it free on the App Store, or open the free samples on the web. No card needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does unlock work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Buy with Stripe on the phone you train on. Stripe sends you back and that phone unlocks. The Shop Pack also gives you a crew code for 4 more phones."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12 months from unlock. One payment. No auto-renew."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Refunds or problems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email info@wrap911.com with your Stripe receipt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "New phone or cleared the browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The unlock lives on the phone. Email your Stripe receipt to info@wrap911.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a certification?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is shop training. It is not a 3M, Avery Dennison, or BriteLine certification and does not replace one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are you affiliated with anyone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Not affiliated with Wrap Technologies, Wrap Campus, or The Wrap Institute. Not endorsed by 3M, Avery Dennison, or BriteLine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it give heat or temperature numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Heat, post-heat, and cleaning come from the film's TDS. Read the sheet for the film on the job."
+          }
+        }
+      ]
     }
   ]
 }
@@ -505,6 +599,12 @@
     .faq summary { cursor: pointer; font-weight: 700; }
     .faq details p { margin: 8px 0 0; }
     .faq a { color: var(--amber); }
+    .what { margin: 28px 0; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: rgba(22,16,24,.72); }
+    .what h2 { margin: 0 0 8px; }
+    .what p { margin: 0 0 8px; max-width: 68ch; }
+    .guides { margin: 28px 0; }
+    .guides ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .guides li a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; font-weight: 700; min-height: 44px; }
   </style>
 </head>
 <body>
@@ -554,6 +654,11 @@
     <section class="passion" aria-label="Why WRAP 911: built by an installer">
       <p class="kicker">This is the passion</p>
       <p>Right after I finished training, my trainer took another job, and suddenly I was on my own with installs I wasn't ready for. I ruined vinyl, wasted money, and had nobody to call when things went wrong. Every lesson came the hard way, through my own mistakes. I built WRAP 911 so you don't have to learn it alone.</p>
+    </section>
+    <section class="what" id="what" aria-label="What is WRAP 911">
+      <h2>What is WRAP 911?</h2>
+      <p>WRAP 911 is a vinyl wrap training app for new installers working alone. It has lesson cards for rivets, edges and recesses, photo drills, practice mode, a job manager, and a Coach, so you can pull up the next step on your phone. It is shop training, not a certification.</p>
+      <p><strong>On the App Store now. Google Play coming soon.</strong> You can also open a free preview of the trainer at <a href="trainer/">wrap911.com/trainer</a>.</p>
     </section>
     <section class="bay" id="bay" aria-label="Real shop clips">
       <h2>See it in the bay</h2>
@@ -620,6 +725,18 @@
         </ul>
       </div>
     </section>
+    <section class="guides" id="guides" aria-label="Free beginner guides and tools">
+      <h2>Free for beginners</h2>
+      <p class="muted">Plain answers and tools you can use before you buy anything.</p>
+      <ul>
+        <li><a href="vinyl-wrap-calculator/">Vinyl wrap calculator: how much film do you need?</a></li>
+        <li><a href="vinyl-wrap-tools-for-beginners.html">Vinyl wrap tools for beginners</a></li>
+        <li><a href="fixes/vinyl-lifting-edges-and-recesses.html">How to fix lifting vinyl</a></li>
+        <li><a href="fixes/train-new-wrap-installer.html">New and working alone? A first-weeks plan</a></li>
+        <li><a href="vehicle-wrap-training.html">Vehicle wrap training for beginners</a></li>
+        <li><a href="faq/">Vinyl wrap beginner FAQ</a></li>
+      </ul>
+    </section>
     <section class="row" id="pricing">
       <div class="card card-pass">
         <div>7-Day Pass · try the full trainer</div>
@@ -659,7 +776,7 @@
     <section id="setup" aria-label="Checkout">
       <h2>Checkout</h2>
       <p><a class="btn" href="https://apps.apple.com/us/app/wrap911/id6816763473" rel="noopener">Download WRAP 911 on the App Store</a></p>
-      <p class="muted">iPhone: download WRAP 911 free from the App Store and buy the Shop Pack or a Seat inside the app. Search WRAP 911 on the App Store.</p>
+      <p class="muted">On the App Store now. Google Play coming soon. iPhone: download WRAP 911 free from the App Store and buy the Shop Pack or a Seat inside the app. Search WRAP 911 on the App Store.</p>
       <p class="muted"><strong>Buying on the web instead?</strong></p>
       <p class="muted">Buy on this same phone. Stripe sends you back here and that phone unlocks. $49 is one phone. $149 is this phone plus a crew code for four more. No monthly bill. Do not buy on a computer and expect a different phone to open.</p>
       <ul>
@@ -672,6 +789,7 @@
       <h2>FAQ</h2>
       <details><summary>What do I get?</summary><p>20 lessons, 6 job workflows, practice runs, photo lessons, bay clips, drills, Coach, and a material calculator. The free look shows samples: 3 lessons, 8 clips, 14 photos. A seat or the pack opens everything.</p></details>
       <details><summary>Is it on the App Store?</summary><p>Yes. <a href="https://apps.apple.com/us/app/wrap911/id6816763473" rel="noopener">Get WRAP 911 on the App Store</a>. The download is free.</p></details>
+      <details><summary>Is there an Android app?</summary><p>Not yet. On the App Store now. Google Play coming soon. Until then, you can <a href="trainer/">open the free web trainer</a> in your phone or computer browser.</p></details>
       <details><summary>Can I try it first?</summary><p>Yes. Download it free on the <a href="https://apps.apple.com/us/app/wrap911/id6816763473" rel="noopener">App Store</a>, or <a href="trainer/?about=samples">open the free samples</a> on the web. No card needed.</p></details>
       <details><summary>How does unlock work?</summary><p>Buy with Stripe on the phone you train on. Stripe sends you back and that phone unlocks. The Shop Pack also gives you a crew code for 4 more phones.</p></details>
       <details><summary>How long does it last?</summary><p>12 months from unlock. One payment. No auto-renew.</p></details>
@@ -684,7 +802,7 @@
   </main>
   <footer>
     WRAP 911, the help I never had. Not affiliated with Wrap Technologies, Wrap Campus, or The Wrap Institute.<br />
-    <a href="#faq">FAQ &amp; refunds</a> · <a href="mailto:info@wrap911.com">info@wrap911.com</a> · <a href="privacy.html">Privacy</a> · <a href="#" data-w911-share>Share WRAP 911</a>
+    <a href="#faq">FAQ &amp; refunds</a> · <a href="faq/">Beginner FAQ</a> · <a href="vinyl-wrap-calculator/">Calculator</a> · <a href="mailto:info@wrap911.com">info@wrap911.com</a> · <a href="privacy.html">Privacy</a> · <a href="#" data-w911-share>Share WRAP 911</a>
   </footer>
   <script src="assets/share.min.js?v=2" defer></script>
 </body>
