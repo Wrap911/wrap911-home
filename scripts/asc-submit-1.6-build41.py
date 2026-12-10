@@ -534,44 +534,21 @@ def submit_version(version_id: str) -> tuple[str, str, str]:
         draft = payload["data"]
         print(f"created review submission {draft['id']}")
     print(f"draft {draft['id']} appStoreVersionForReview: " + str((((draft.get('relationships') or {}).get('appStoreVersionForReview') or {}).get('data'))))
-    ok = add_with_retries(draft["id"], version_id, 4, 20)
+    ok = add_with_retries(draft["id"], version_id, 6, 45)
     if not ok:
-        # Stale-draft hypothesis: the empty draft points at version 1.5. Re-read it, confirm it is still
-        # empty and unsubmitted, then try a fresh draft. Cancel the stale empty draft only if Apple will not
-        # create a second one.
-        status, cur = call("GET", f"reviewSubmissions/{draft['id']}")
-        cattrs = (cur.get("data") or {}).get("attributes") or {}
-        still_empty = len(submission_items(draft["id"])) == 0
-        print(f"stale draft check: state {cattrs.get('state')} submitted {cattrs.get('submittedDate')} empty {still_empty}")
-        if cattrs.get("state") != "READY_FOR_REVIEW" or cattrs.get("submittedDate") or not still_empty:
-            raise SystemExit("draft is not a confirmed empty unsubmitted draft; stopping without changes")
-        status, fresh = call(
+        print("review submission item still refused; trying the deprecated appStoreVersionSubmissions endpoint for its error text")
+        status, legacy = call(
             "POST",
-            "reviewSubmissions",
-            body={"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"}, "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}},
+            "appStoreVersionSubmissions",
+            body={"data": {"type": "appStoreVersionSubmissions", "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}},
         )
-        if status >= 400 or not (fresh.get("data") or {}).get("id"):
-            print("fresh draft was not created while the stale draft is open: " + err_text(fresh)[:300])
-            print("canceling the confirmed empty unsubmitted stale draft " + draft["id"])
-            status, canceled = call(
-                "PATCH",
-                f"reviewSubmissions/{draft['id']}",
-                body={"data": {"type": "reviewSubmissions", "id": draft["id"], "attributes": {"canceled": True}}},
-            )
-            print(f"cancel stale empty draft -> {status} {((canceled.get('data') or {}).get('attributes') or {}).get('state')}")
-            time.sleep(8)
-            status, fresh = call(
-                "POST",
-                "reviewSubmissions",
-                body={"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"}, "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}},
-            )
-            if status >= 400 or not (fresh.get("data") or {}).get("id"):
-                print("APPLE ERROR: " + err_text(fresh))
-                raise SystemExit("could not create a fresh review submission")
-        draft = fresh["data"]
-        print(f"fresh draft {draft['id']} state {(draft.get('attributes') or {}).get('state')} appStoreVersionForReview {(((draft.get('relationships') or {}).get('appStoreVersionForReview') or {}).get('data'))}")
-        if not add_with_retries(draft["id"], version_id, 3, 20):
-            raise SystemExit("could not add version 1.6 to the review submission, even on a fresh draft")
+        print(f"legacy submission -> {status} {err_text(legacy)[:500] if status >= 400 else 'created'}")
+        if status in (200, 201):
+            time.sleep(10)
+            status, v = call("GET", f"appStoreVersions/{version_id}")
+            print("version state after legacy submit " + str(((v.get('data') or {}).get('attributes') or {}).get('appStoreState')))
+            return draft["id"], "LEGACY_SUBMITTED", ""
+        raise SystemExit("could not add version 1.6 to the review submission")
     items = submission_items(draft["id"])
     print(f"draft {draft['id']} now has {len(items)} item(s)")
     if not items:
