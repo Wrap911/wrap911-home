@@ -59,6 +59,16 @@ PROTECTED = {
     "600c93dd-0a49-4a1a-9d7c-3c402dadc446",  # 1.2
     "ad69dc48-d34b-45e6-bd4a-41e4ec9f1ecd",  # 1.1
 }
+EDITABLE = {
+    "PREPARE_FOR_SUBMISSION",
+    "READY_FOR_REVIEW",
+    "DEVELOPER_REJECTED",
+    "REJECTED",
+    "METADATA_REJECTED",
+    "INVALID_BINARY",
+    "WAITING_FOR_EXPORT_COMPLIANCE",
+}
+DONE = {"WAITING_FOR_REVIEW", "IN_REVIEW", "UNRESOLVED", "COMPLETE"}
 FORBIDDEN = (
     "appScreenshots",
     "appScreenshotSets",
