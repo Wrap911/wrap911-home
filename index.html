@@ -421,25 +421,30 @@
       padding: 20px 16px 8px;
       box-shadow: 0 0 0 6px rgba(46, 230, 255, 0.12);
     }
-    .row .card:nth-child(2) {
+    .row .card.card-pack {
       background: linear-gradient(165deg, #ff4fa2, #c41068 55%, #7a1248);
       border: 0;
       box-shadow: 0 16px 36px rgba(255, 45, 140, 0.35);
       color: #fff;
     }
-    .row .card:nth-child(2) ul,
-    .row .card:nth-child(2) .price span { color: #ffe4f2; }
-    .row .card:nth-child(2) .price {
+    .row .card.card-pack ul,
+    .row .card.card-pack .price span { color: #ffe4f2; }
+    .row .card.card-pack .price {
       background: none;
       -webkit-text-fill-color: #fff6d0;
       color: #fff6d0;
     }
-    .row .card:nth-child(2) .btn {
+    .row .card.card-pack .btn {
       background: #ffb000;
       color: #1a0c00;
       box-shadow: none;
     }
-    .row .card:nth-child(1) {
+    .row .card.card-pass {
+      background: linear-gradient(165deg, #2a1d05, #14100a 70%);
+      border: 2px solid #ffb000;
+      box-shadow: 0 0 0 5px rgba(255, 176, 0, 0.14);
+    }
+    .row .card.card-seat {
       background: linear-gradient(165deg, #073038, #0c1824 70%);
       border: 2px solid #2ee6ff;
       box-shadow: 0 0 0 5px rgba(46, 230, 255, 0.14);
@@ -577,7 +582,17 @@
       </div>
     </section>
     <section class="row" id="pricing">
-      <div class="card">
+      <div class="card card-pass">
+        <div>7-Day Pass · try the full trainer</div>
+        <div class="price">$12.99 <span>7 days, one phone</span></div>
+        <ul>
+          <li>One-time payment, no auto-renew</li>
+          <li>Full trainer for 7 days</li>
+          <li>Credit toward a Seat if you upgrade within 14 days</li>
+        </ul>
+        <a class="btn" href="https://apps.apple.com/us/app/wrap911/id6816763473" rel="noopener">Get the 7-Day Pass in the App Store</a>
+      </div>
+      <div class="card card-seat">
         <div>Seat · one tech, 12 months</div>
         <div class="price">$49</div>
         <ul>
@@ -589,7 +604,7 @@
         <a class="btn" href="https://apps.apple.com/us/app/wrap911/id6816763473" rel="noopener">Get a Seat in the App Store</a>
         <p class="muted" style="margin:8px 0 0"><a href="trainer/?buy=seat">Or buy on the web</a></p>
       </div>
-      <div class="card">
+      <div class="card card-pack">
         <div>Shop Pack · for a crew of up to 5</div>
         <div class="price">$149 <span>5 seats, 12 months</span></div>
         <ul>
