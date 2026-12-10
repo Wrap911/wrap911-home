@@ -83,7 +83,14 @@ jobs:
           npm ci
           npm install --no-save @capacitor/cli@^8.5
           npm run build:www
+          # The purchases plugin turns on STOREKIT_26_5 if ANY checked Xcode has those APIs,
+          # and it always checks the image default /Applications/Xcode.app (26.6 on macos-26).
+          # Drop that default so only the selected Xcode 26.3 (iOS 26.2 SDK) is checked, as on the build 40 runner.
+          sed -i '' "s#'/Applications/Xcode.app/Contents/Developer'#nil#" node_modules/@capgo/native-purchases/CapgoNativePurchases.podspec
+          grep -n "Xcode.app\|DEVELOPER_DIR" node_modules/@capgo/native-purchases/CapgoNativePurchases.podspec
           npx cap sync ios
+          if grep -rq "STOREKIT_26_5" ios/App/Pods/Target\ Support\ Files 2>/dev/null; then echo "::error::STOREKIT_26_5 still enabled"; grep -rn "STOREKIT_26_5" ios/App/Pods/Target\ Support\ Files; exit 1; fi
+          echo "STOREKIT_26_5 not enabled in Pods"
       - name: Archive
         working-directory: ios/App
         run: |
