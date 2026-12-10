@@ -49,6 +49,7 @@ jobs:
         run: |
           X=/Applications/Xcode_26.3.app; [ -d "$X" ] || X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); echo $X
           sudo xcode-select -s "$X"; xcodebuild -version
+          echo "DEVELOPER_DIR=$X/Contents/Developer" >> "$GITHUB_ENV"
       - name: Install API key
         run: |
           mkdir -p ~/.appstoreconnect/private_keys
