@@ -66,3 +66,41 @@ for info in g(f"apps/{aid}/appInfos").get("data", []):
 for v in g(f"apps/{aid}/appStoreVersions", {"limit": 6}).get("data", []):
     a = v["attributes"]
     print(f"IDFA CHECK {a.get('versionString')} usesIdfa={a.get('usesIdfa')} reviewType={a.get('reviewType')} downloadable={a.get('downloadable')}")
+
+# ---- extra read-only probes (Dec 10, 6:20 PM ET): why does POST reviewSubmissionItems 500? ----
+print("=== EXTRA PROBES ===")
+def show(label, p, params=None, n=900):
+    r = requests.get(A + p, headers=H, params=params, timeout=60)
+    try: j = r.json()
+    except Exception: j = {"raw": r.text[:200]}
+    print(f"PROBE {label} -> {r.status_code} " + json.dumps(j, ensure_ascii=False)[:n])
+    return j
+app = g(f"apps/{aid}")
+print("APP ATTRS " + json.dumps(app.get("data", {}).get("attributes"), ensure_ascii=False)[:900])
+for s in g("reviewSubmissions", {"filter[app]": aid, "limit": 3}).get("data", []):
+    show("submission " + s["id"][:8], f"reviewSubmissions/{s['id']}", {"include": "items,appStoreVersionForReview,submittedByActor,lastUpdatedByActor"}, 1500)
+for v in g(f"apps/{aid}/appStoreVersions", {"limit": 6}).get("data", []):
+    a = v["attributes"]
+    if a["versionString"] not in ("1.5", "1.6"): continue
+    vs = a["versionString"]; vid = v["id"]
+    print(f"--- probes for version {vs} {vid}")
+    print("ATTRS " + json.dumps(a, ensure_ascii=False)[:700])
+    for rel in ("appStoreVersionPhasedRelease", "appStoreVersionSubmission", "routingAppCoverage", "gameCenterAppVersion", "alternativeDistributionPackage", "appClipDefaultExperience", "appStoreReviewDetail"):
+        show(f"{vs} {rel}", f"appStoreVersions/{vid}/{rel}", None, 500)
+    for loc in g(f"appStoreVersions/{vid}/appStoreVersionLocalizations", {"limit": 50}).get("data", []):
+        la = loc["attributes"]
+        print(f"LOC {vs} {la.get('locale')} desc={len(la.get('description') or '')} whatsNew={len(la.get('whatsNew') or '')} kw={len(la.get('keywords') or '')} promo={len(la.get('promotionalText') or '')} support={la.get('supportUrl')} marketing={la.get('marketingUrl')}")
+        sets = g(f"appStoreVersionLocalizations/{loc['id']}/appScreenshotSets", {"limit": 50}).get("data", [])
+        for ss in sets:
+            shots = g(f"appScreenshotSets/{ss['id']}/appScreenshots", {"limit": 50}).get("data", [])
+            print(f"   shotset {ss['attributes'].get('screenshotDisplayType')} count={len(shots)} states={sorted(set((x['attributes'].get('assetDeliveryState') or {}).get('state','?') for x in shots))}")
+for info in g(f"apps/{aid}/appInfos").get("data", []):
+    print(f"--- probes for appInfo {info['id']}")
+    for rel in ("primaryCategory", "secondaryCategory", "ageRatingDeclaration"):
+        show(f"appInfo {rel}", f"appInfos/{info['id']}/{rel}", None, 600)
+    for loc in g(f"appInfos/{info['id']}/appInfoLocalizations", {"limit": 50}).get("data", []):
+        print("APPINFO LOC " + json.dumps(loc["attributes"], ensure_ascii=False)[:500])
+show("availability", f"apps/{aid}/appAvailabilityV2", None, 300)
+show("price schedule", f"apps/{aid}/appPriceSchedule", None, 300)
+show("iaps", f"apps/{aid}/inAppPurchasesV2", {"limit": 20}, 1500)
+print("=== END EXTRA PROBES ===")
