@@ -62,3 +62,7 @@ for info in g(f"apps/{aid}/appInfos").get("data", []):
     print(f"APPINFO ATTRS {info['id']} " + json.dumps({k: v for k, v in ia.items()})[:600])
     ar = g(f"appInfos/{info['id']}/ageRatingDeclaration")
     print("  age rating " + ("present" if ar.get("data") else "missing " + str(ar)[:200]))
+
+for v in g(f"apps/{aid}/appStoreVersions", {"limit": 6}).get("data", []):
+    a = v["attributes"]
+    print(f"IDFA CHECK {a.get('versionString')} usesIdfa={a.get('usesIdfa')} reviewType={a.get('reviewType')} downloadable={a.get('downloadable')}")
