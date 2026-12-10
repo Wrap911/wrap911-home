@@ -1,3 +1,4 @@
+import json
 #!/usr/bin/env python3
 """Read-only: print WRAP 911 versions, build 41 train, app infos, subtitle, description, promo, what's new."""
 import os, re, time, json
@@ -45,3 +46,19 @@ for s in g("reviewSubmissions", {"filter[app]": aid, "limit": 10}).get("data", [
         ia = it.get("attributes") or {}
         rel = ((it.get("relationships") or {}).get("appStoreVersion") or {}).get("data") or {}
         print(f"  item {it['id']} state={ia.get('state')} version={rel.get('id')}")
+
+v16 = [v for v in g(f"apps/{aid}/appStoreVersions", {"limit": 6}).get("data", []) if v["attributes"].get("versionString") == "1.6"]
+if v16:
+    vid = v16[0]["id"]
+    a = dict(v16[0]["attributes"])
+    print("V16 ATTRS " + json.dumps(a, ensure_ascii=False)[:1500])
+    d = g(f"appStoreVersions/{vid}/appStoreReviewDetail")
+    da = ((d.get("data") or {}).get("attributes") or {})
+    print("V16 REVIEW DETAIL " + json.dumps({k: (v if k in ("demoAccountRequired",) else ("set" if v else v)) for k, v in da.items()}))
+    rd = g(f"appStoreVersions/{vid}/appStoreVersionSubmission")
+    print("V16 LEGACY SUBMISSION " + json.dumps(rd.get("data"))[:300])
+for info in g(f"apps/{aid}/appInfos").get("data", []):
+    ia = info["attributes"]
+    print(f"APPINFO ATTRS {info['id']} " + json.dumps({k: v for k, v in ia.items()})[:600])
+    ar = g(f"appInfos/{info['id']}/ageRatingDeclaration")
+    print("  age rating " + ("present" if ar.get("data") else "missing " + str(ar)[:200]))
