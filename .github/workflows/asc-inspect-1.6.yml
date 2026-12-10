@@ -1,5 +1,11 @@
 name: ASC inspect 1.6 read-only (temp)
-on: workflow_dispatch
+on:
+  push:
+    branches: [cursor/ios-1.4-job-manager-5bbf]
+    paths:
+      - .github/workflows/asc-inspect-1.6.yml
+      - scripts/asc-inspect-1.6.py
+# run 1
 permissions:
   contents: read
 jobs:
