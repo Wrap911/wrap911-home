@@ -1,0 +1,28 @@
+name: Submit 1.6 build 41 for App Review
+# Creates or reuses version 1.6 only after build 41 is VALID on train 1.6
+# and version 1.5 is live. Sets the approved subtitle and description.
+# Submits to App Review. Gerardo approved (Dec 10). Release type AFTER_APPROVAL.
+on:
+  push:
+    branches: [cursor/ios-1.4-job-manager-5bbf]
+    paths:
+      - .github/workflows/asc-submit-1.6-build41.yml
+      - scripts/asc-submit-1.6-build41.py
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      RAW: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyjwt cryptography requests
+      - name: Submit version 1.6 build 41
+        run: python3 scripts/asc-submit-1.6-build41.py
