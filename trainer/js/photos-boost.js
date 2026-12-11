@@ -6,7 +6,7 @@
   if (!d.photoLessons) d.photoLessons = [];
 
   var extra = [
-    { id:"pb-caddy-3", title:"Pink caddy — side hang in the bay", image:"media/videos/fleet/pink-caddy-wrap3.jpg", module:"squeegee", jobType:"Fleet",
+    { id:"pb-caddy-3", title:"Pink SUV rear door", image:"media/videos/fleet/pink-caddy-wrap3.jpg", module:"squeegee", jobType:"Fleet",
       visual:"Dusty-rose Cadillac in the bay mid-wrap.",
       narration:"This is the fleet side hang. Glass the flats, watch the character line, do not chase heat numbers. TDS only.",
       checklist:["Glass the door flats first","Keep the character line level","Heat only to the film TDS","Walk the panel in raking light"],
@@ -51,7 +51,7 @@
       narration:"Finish cuts use a fresh blade and light pressure. Film only. Do not score the wall.",
       checklist:["Fresh blade","Light pass","Film only","Bag the scrap"],
       quiz:{q:"Finish trim pressure?",correct:"Light. Film only. Fresh blade.",wrong:"Lean on the knife so it does not skip."} },
-    { id:"pb-cab-done", title:"Cabinet wrap — faces done", image:"media/videos/architectural/cabinet-done.jpg", module:"architectural", jobType:"Interior",
+    { id:"pb-cab-done", title:"Wrapped cabinet panel", image:"media/videos/architectural/cabinet-done.jpg", module:"architectural", jobType:"Interior",
       visual:"Finished cabinet faces.",
       narration:"Cabinet jobs die at edges and inside corners. Half-moon relief, seat one face, then the other.",
       checklist:["Measure twice","Relief inside corners","Seat one face at a time","No bridging of the door gap"],

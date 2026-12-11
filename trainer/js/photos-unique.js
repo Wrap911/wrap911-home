@@ -25,14 +25,14 @@
     },
     {
       id: "prob-airstream-light",
-      title: "Airstream marker light still covered",
+      title: "Airstream concave panel, vinyl laid before finishing",
       image: "media/photos/gallery/airstream-corner.jpg",
-      module: "cutting",
-      jobType: "Problems",
-      visual: "Cream film over an oval amber marker light. Fingers bunch above and below the light. Rivets on the right post.",
-      narration: "Problem: the marker light is still under film and the corner is fingered.\n\nSolution: lift the fingers, glass toward the housing, then cut the light out. Leave a small tuck. Do not call those rivets a tent close-up from this wide shot.",
-      checklist: ["Lift the fingers first", "Glass toward the housing", "Cut the light out", "Do not bridge the rivets"],
-      quiz: { q: "What is under the cream film in the oval?", correct: "A marker light that still needs to be cut out.", wrong: "A rivet dome to mash flat." }
+      module: "rv-bus",
+      jobType: "Vehicles",
+      visual: "Cream vinyl laid over the concave curve of an Airstream panel, around an amber marker light. The film is loose and wrinkled around the light and along the lower edge. Rivets run down the post on the right. The panel is not finished yet.",
+      narration: "This is vinyl laid on a concave Airstream surface before the panel is finished. The film still has to be worked into the curve and around the marker light, then trimmed.",
+      checklist: ["See the concave curve of the Airstream panel", "See the loose, wrinkled film around the marker light", "Work the film into the curve before finishing", "Finish and trim the panel last"],
+      quiz: { q: "What stage is this Airstream panel at?", correct: "Vinyl is laid on the concave surface, and the panel is not finished yet.", wrong: "The panel is finished and trimmed." }
     },
     {
       /* 2.6.5: replaces prob-pickup-quarter (sage-green bottle-print film; no green wraps on Photos). */
