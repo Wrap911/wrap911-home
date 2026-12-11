@@ -284,7 +284,7 @@ window.WRAP911_DATA = {
     },
     {
       id: "pl02",
-      title: "Escalade door and fender, smooth gloss, no rivets",
+      title: "Pink SUV rear door",
       image: "media/videos/fleet/pink-caddy-wrap3.jpg",
       module: "commercial-sides",
       jobType: "Vehicles",
@@ -675,9 +675,9 @@ window.WRAP911_DATA = {
     },
         {
       id: "pl21",
-      title: "Black enclosed trailer, white slash down, nose still taped",
+      title: "Spot graphics on a black trailer",
       image: "media/photos/gallery/trailer-spot-graphics.jpg",
-      module: "post-heat",
+      module: "graphics",
       jobType: "Vehicles",
       visual: "Black dual-axle enclosed trailer in the shop. A white slash graphic is already on the side, across the door and the rear panel. On the nose, a salmon panel is still under grey transfer tape, held with orange tape. Diamond plate runs the lower rail. A blue and yellow step ladder, a spray bottle, and a propane torch stand on the concrete. Liner scraps are on the floor. This is not a pickup.",
       narration: "This is the trailer, and it is not the bottle-print pickup. The white graphic already on the side is a slash pattern across the door and the rear panel. It is seated. The salmon piece on the nose is the one still in transfer tape, hinged with orange tape. That is a dry-fit, not a finished panel.\n\nRegister the salmon panel to the trailer before you pull the liner. Squeegee it, then pull the tape low and slow. The torch on the floor is for after the panel is down, and only at the film TDS. Do not invent a temperature, and do not heat the tape while you are still sliding the graphic.\n\nSmall fastener heads are visible on the black skin. This wide shot does not show tented rivets, so do not teach a rivet-tent close-up from it. Ladder stays on the concrete until you need the upper edge.",
@@ -746,7 +746,7 @@ window.WRAP911_DATA.drills = {
       photoId: "pl02",
       image: "media/videos/fleet/pink-caddy-wrap3.jpg",
       prompt: "What's wrong / what next?",
-      question: "Pink Escalade door, shut line, character line, chrome rocker. What do you do?",
+      question: "Pink SUV rear door, handle recess, window trim, chrome rocker. What do you do?",
       choices: [
         "Set imaginary rivet crowns one by one.",
         "Glass the flat, lay film into the shut line, and protect the chrome rocker. No rivets are in this frame.",
@@ -754,7 +754,7 @@ window.WRAP911_DATA.drills = {
       ],
       answer: 1,
       feedback: {
-        correct: "Correct, smooth door and fender. Work the shut line and the rocker.",
+        correct: "Correct, a smooth SUV rear door. Work the handle recess, the edges, and the rocker.",
         wrong: "Wrong, this frame has no rivet heads and it is not a pickup."
       }
     },
@@ -876,8 +876,8 @@ window.WRAP911_DATA.drills = {
     },
     {
       id: "cl03",
-      title: "Trailer nose graphic",
-      subtitle: "White slash is down, salmon panel still taped",
+      title: "Spot graphics on a trailer",
+      subtitle: "Partial graphics on the black painted side and nose",
       image: "media/photos/gallery/trailer-spot-graphics.jpg",
       intro: "Tap the sequence IN ORDER for this black enclosed trailer.",
       steps: [

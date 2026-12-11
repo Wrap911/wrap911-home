@@ -69,7 +69,7 @@ window.WRAP911_DATA.trainingLessons = [
     "goal": "One rivet row seated head by head. No tents or silvering after cool-down.",
     "timeBox": "30 min drill: one rivet row on a scrap panel (starting target. Set your own)",
     "badgeId": "badge-bt-rivet",
-    "media": "media/photos/gallery/airstream-corner.jpg",
+    "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
     "mediaType": "photo",
     "practiceId": "prac-rivet",
     "keyTechniques": [
@@ -475,7 +475,7 @@ window.WRAP911_DATA.trainingLessons = [
     "goal": "Bands line up across the slider, door shut and open. Nothing binds in the track.",
     "timeBox": "45 min per side (starting target. Set your own)",
     "badgeId": "badge-van-slide",
-    "media": "media/videos/fleet/pink-caddy-wrap3.jpg",
+    "media": "",
     "mediaType": "photo",
     "practiceId": "prac-panel-align",
     "keyTechniques": [
@@ -945,7 +945,7 @@ window.WRAP911_DATA.trainingLessons = [
     "goal": "Rivet rows seated after alignment. No scorched transfer tape. No tents.",
     "timeBox": "30 min per row section (starting target. Set your own)",
     "badgeId": "badge-tr-rivets",
-    "media": "media/photos/gallery/airstream-corner.jpg",
+    "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
     "mediaType": "photo",
     "practiceId": "prac-rivet",
     "keyTechniques": [
@@ -1479,7 +1479,7 @@ window.WRAP911_DATA.workflowSteps = {
       "id": "btw-rivets",
       "title": "Rivet Row Install",
       "type": "Heat",
-      "media": "media/photos/gallery/airstream-corner.jpg",
+      "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
       "instructions": "Soften per product TDS. Set each rivet: press and purge air. Work flat into seam. Soft tools around texture.",
       "tools": [
         "Heat gun/torch",
@@ -1521,7 +1521,7 @@ window.WRAP911_DATA.workflowSteps = {
       "id": "btw-qc",
       "title": "Post-Heat & QC",
       "type": "Post-Heat",
-      "media": "media/photos/gallery/airstream-corner.jpg",
+      "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
       "instructions": "Post-heat edges and rivets per TDS. Walk for tents/silvering. Door cycle. Photo for job ticket.",
       "tools": [
         "Heat tool",
@@ -1566,7 +1566,7 @@ window.WRAP911_DATA.workflowSteps = {
       "id": "vw-slide",
       "title": "Sliding Door Alignment",
       "type": "Layout",
-      "media": "media/videos/fleet/pink-caddy-wrap3.jpg",
+      "media": "",
       "instructions": "Mark horizontal references across body and slider. Dry-fit. Install; manage seals. Cycle before final lock.",
       "tools": [
         "Level",
@@ -1752,7 +1752,7 @@ window.WRAP911_DATA.workflowSteps = {
       "id": "tw-rivets",
       "title": "Rivet Row Workflow",
       "type": "Heat",
-      "media": "media/photos/gallery/airstream-corner.jpg",
+      "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
       "instructions": "Hinge dry-fit. Squeegee field. Soften per TDS and set rivets individually, then post-heat per TDS.",
       "tools": [
         "Hinge tape",
@@ -1900,7 +1900,7 @@ window.WRAP911_DATA.practiceScenarios = [
     "id": "prac-rivet",
     "title": "Rivet Practice",
     "icon": "🔩",
-    "media": "media/photos/gallery/airstream-corner.jpg",
+    "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
     "panelDesc": "Virtual panel: commercial side with a vertical weld/rivet seam and horizontal step. Film is glassed on the flat but tented over the rivet line.",
     "skills": [
       "Identify tents",
@@ -2041,7 +2041,7 @@ window.WRAP911_DATA.practiceScenarios = [
     "title": "Panel Alignment",
     "icon": "📐",
     "media": "media/videos/fleet/pink-caddy-wrap3.jpg",
-    "panelDesc": "Virtual multi-panel side: grey upper band and patterned lower must read continuous across door and body gaps.",
+    "panelDesc": "Photo: rear door of a pink SUV. Gloss film on the door, with the handle recess, window trim, and chrome rocker trim in frame.",
     "skills": [
       "Horizontal registration",
       "Dry-fit",
@@ -2822,7 +2822,7 @@ window.WRAP911_DATA.VIDEO_CATALOG = [
   {
     "id": "v-named-cabinet-done-1Shu3T",
     "access": "free",
-    "title": "Cabinet done",
+    "title": "Wrapped cabinet panel",
     "category": "Storefront/Architectural",
     "subcategory": "Panels",
     "type": "clip",
@@ -3077,7 +3077,7 @@ window.WRAP911_DATA.VIDEO_CATALOG = [
   {
     "id": "v-named-pink-caddy-wrap3-1bs6tn",
     "access": "paid",
-    "title": "Pink Caddy wrap 3",
+    "title": "Pink SUV rear door",
     "category": "Fleet",
     "subcategory": "Panels",
     "type": "clip",
