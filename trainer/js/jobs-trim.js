@@ -6,6 +6,8 @@
     var raw = String((item && (item.jobType || item.category || item.cat)) || "").toLowerCase();
     var img = String((item && (item.image || item.still || item.src || item.file)) || "").toLowerCase();
     var id = String((item && item.id) || "").toLowerCase();
+    /* Label fix: Gerardo says this Airstream photo shows vinyl laid on a concave surface, not a problem. */
+    if (id === "prob-airstream-light") return "Vehicles";
     if (id.indexOf("prob-") === 0 || raw.indexOf("problem") !== -1) return "Problems";
     if (/architectural|cabinet|kiosk|office|bleed|half-moon|interior|storefront/.test(raw + " " + img + " " + id)) return "Interior";
     return "Vehicles";

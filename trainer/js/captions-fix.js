@@ -12,14 +12,14 @@
       wrong: "A trailer rivet row with a roller in a channel."
     },
     "pink-caddy-wrap3.jpg": {
-      title: "Escalade door and fender",
+      title: "Pink SUV rear door",
       jobType: "Vehicles",
-      visual: "Close side of the pink Escalade. A vertical shut line splits the fender from the door. A character line runs through the door. A small black latch sits high, just under the glass. Chrome rocker trim runs along the bottom, and a bit of the wheel shows at the lower left. The gloss is smooth.",
-      narration: "This is the Escalade door and fender. You can see the shut line, the character line, the high black latch, and the chrome rocker. Shop lights are only a reflection in the gloss.\n\nGlass the flat, then lay film into the shut line. Do not stretch a bridge across the gap. Protect the chrome when you trim the bottom.",
-      check: ["Name the shut line, character line, latch, and chrome rocker", "Glass the flat before the door gap", "Do not bridge the shut line", "Protect the chrome rocker while trimming"],
-      q: "What is this pink panel?",
-      correct: "An Escalade door and fender: shut line, character line, latch, and chrome rocker.",
-      wrong: "Rivet crowns on a commercial panel."
+      visual: "Rear door of a pink SUV. Glossy pink film covers the door. The recessed door handle with its lock cylinder, the window trim above, and the chrome rocker trim along the bottom are in frame.",
+      narration: "This is the rear door of an SUV. It is not a van sliding door. The handle recess, the window trim, and the chrome rocker are the details on this door.\n\nGlass the flat of the door, then seat the film into the handle recess. Trim at the window trim and protect the chrome rocker.",
+      check: ["Name it: SUV rear door", "See the handle recess, window trim, and chrome rocker", "Seat the film into the handle recess", "Protect the chrome rocker while trimming"],
+      q: "What panel is this?",
+      correct: "The rear door of a pink SUV, with the handle recess and window trim in frame.",
+      wrong: "A van sliding door."
     },
     "pink-caddy-wrap4.jpg": {
       title: "Escalade rear door handle",
@@ -223,14 +223,14 @@
       wrong: "A propane torch heating rivets."
     },
     "trailer-spot-graphics.jpg": {
-      title: "Black trailer, nose still taped",
+      title: "Spot graphics on a black trailer",
       jobType: "Vehicles",
-      visual: "Black dual-axle enclosed trailer in the shop. A white slash graphic is already on the side, across the door and the rear panel. On the nose, a salmon panel is still under grey transfer tape with orange tape tabs. Diamond plate runs the lower rail. A blue and yellow step ladder, a spray bottle, and a propane torch stand on the concrete. White liner scraps are on the floor.",
-      narration: "This is the black trailer. The white slash graphic on the side is already down. The salmon piece on the nose is still under transfer tape. That is a dry-fit, not a finished panel. The torch and the ladder are on the floor.\n\nRegister the salmon panel before you pull the liner. Pull the tape low and slow after the film is squeegeed. This wide shot does not show a rivet-tent close-up.",
-      check: ["Name the black enclosed trailer", "See the white slash already on the side", "See the salmon nose still under transfer tape", "Leave the torch on the floor until the panel is down"],
-      q: "Which graphic is finished, and which is still taped?",
-      correct: "The white slash on the side is down. The salmon nose panel is still under transfer tape.",
-      wrong: "A bottle-print pickup with the liner hanging off the doors."
+      visual: "Black dual-axle enclosed trailer in the shop. A white slash graphic runs across the side door and the rear panel. On the nose, a salmon panel is under grey transfer tape with orange tape tabs. The rest of the trailer side is black. Diamond plate runs the lower rail. A blue and yellow step ladder, a spray bottle, and a propane torch stand on the concrete.",
+      narration: "These are spot graphics: partial graphics placed on the existing black surface instead of a full wrap. The white slash is on the side, and the salmon panel on the nose is still under transfer tape.\n\nPlan where each graphic sits on the painted surface, register it, then squeegee it down. Pull transfer tape low and slow. Heat only per the film TDS.",
+      check: ["Name the black enclosed trailer", "See the white slash graphic on the side", "See the salmon nose panel under transfer tape", "Spot graphics cover only part of the surface"],
+      q: "What does this trailer show?",
+      correct: "Spot graphics: a white slash on the side and a salmon panel on the nose, on the black surface.",
+      wrong: "A full color change wrap covering every panel."
     },
     "trailer-rivets.jpg": null,
     "kiosk-box.jpg": {
@@ -324,14 +324,14 @@
       wrong: "A rivet crown on a trailer."
     },
     "cabinet-done.jpg": {
-      title: "Magenta panel with trapped air",
+      title: "Wrapped cabinet panel",
       jobType: "Interior",
-      visual: "Inside a box, a glossy magenta panel. The surface has an orange-peel texture, a long mark, and two raised bubbles. Plywood edges frame the top and bottom. An orange edge and cardboard boxes are below.",
-      narration: "The magenta face is on, but it is not clean. You can see texture and two trapped bubbles. The plywood edge is still bare.\n\nThose bubbles have to come out before this face is called done. Lift and chase them. Do not heat a bubble you have not opened a path for.",
-      check: ["See the magenta face and the two bubbles", "Do not call a bubbled face finished", "Lift and chase the air", "The plywood edge is still bare"],
-      q: "What is wrong with this magenta face?",
-      correct: "Trapped bubbles and texture are still in the film.",
-      wrong: "The face is a finished, glassed panel with nothing left to do."
+      visual: "A cabinet part wrapped in glossy magenta film. Plywood edges show along the top and bottom. Shop light reflects on the film. Cardboard boxes are below.",
+      narration: "This shows a cabinet part wrapped in magenta film. The plywood edges at the top and bottom are still bare.\n\nCheck the wrapped face and the edges before you call the cabinet part done. Wrap or trim the bare edges so plywood does not show.",
+      check: ["See the magenta film on the cabinet part", "See the plywood edges at the top and bottom", "Check the face and edges before calling it done"],
+      q: "What does this photo show?",
+      correct: "A cabinet part wrapped in magenta film, with plywood edges at the top and bottom.",
+      wrong: "A trailer rivet row."
     },
     "vinyl-oncabinet8.jpg": {
       title: "Magenta sheet in a plywood box",
