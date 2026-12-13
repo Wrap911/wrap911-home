@@ -1,8 +1,8 @@
 # Wrap 911 — what is left to sell this
 
 1. Stripe Payment Links (live)
-   - Seat $49 one-time
-   - Shop Pack $149 one-time (default sell)
+   - Seat $24.99 one-time
+   - Shop Pack $89.99 one-time (default sell)
    - Field $29/mo: trainer only (fieldSkuLive in trainer/js/config.js). Not on the sales page.
 
 2. Real photos
