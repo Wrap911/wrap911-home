@@ -18,7 +18,7 @@
  "offer": [
   {
    "sku": "W911-PACK",
-   "price": 149,
+   "price": 89.99,
    "currency": "USD",
    "billing": "one-time",
    "seats": 5,
@@ -28,7 +28,7 @@
   },
   {
    "sku": "W911-SEAT",
-   "price": 49,
+   "price": 24.99,
    "currency": "USD",
    "billing": "one-time",
    "seats": 1,

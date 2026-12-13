@@ -51,7 +51,7 @@
     var field = CFG.fieldSkuLive ? '<div class="card"><strong>W911-FIELD · $29/mo</strong><p>One tech, month to month. To cancel, contact us.</p><p><a href="?buy=field">Start Field</a></p></div>' : "";
     return '' +
       '<div class="plan-row">' +
-      '<div class="card default"><strong>W911-PACK · $149 one-time</strong><p>5 seats. 12 months. For a crew. Best value.</p><p><a href="?buy=pack"><button type="button">Buy the Shop Pack</button></a></p></div>' +
+      '<div class="card default"><strong>W911-PACK · $89.99 one-time</strong><p>5 seats. 12 months. For a crew. Best value.</p><p><a href="?buy=pack"><button type="button">Buy the Shop Pack</button></a></p></div>' +
       '<div class="card"><strong>W911-SEAT · $24.99 one-time</strong><p>1 tech. 12 months. One phone.</p><p><a href="?buy=seat">Buy 1 seat</a></p></div>' +
       field +
       '</div>' +

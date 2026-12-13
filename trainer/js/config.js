@@ -1,5 +1,5 @@
 /* WRAP 911 Trainer — shop config (LIVE)
-   Offer lock (pack-first): W911-PACK $149 one-time (5 seats, 12 months, default sell)
+   Offer lock (pack-first): W911-PACK $89.99 one-time (5 seats, 12 months, default sell)
    · W911-SEAT $24.99 one-time (1 tech, 12 months). Field monthly plan is retired and hidden (fieldSkuLive false).
    Lead CTA (2026-11-25): the App Store page (appStoreUrl). Stripe stays as the web checkout.
    Free look: rules, Coach, 14 shop photos, 8 sample videos, 3 sample lessons.
@@ -15,8 +15,8 @@ window.WRAP911_CONFIG = {
   brands: ["3M", "Avery Dennison", "BriteLine"],
   version: "2.9.4",
   defaultSku: "W911-PACK",
-  proPriceUsd: 149,
-  proPriceLabel: "W911-PACK $149",
+  proPriceUsd: 89.99,
+  proPriceLabel: "W911-PACK $89.99",
   seatPriceUsd: 24.99,
   seatPriceLabel: "W911-SEAT $24.99 one-time",
   fieldPriceUsd: 29,
@@ -70,7 +70,7 @@ window.WRAP911_CONFIG = {
     {
       id: "w911-pack",
       name: "W911-PACK (default)",
-      priceExample: "$149",
+      priceExample: "$89.99",
       status: "locked-price",
       blurb: "Full trainer for the crew. 5 seats, 12 months, one-time. All lessons, photos, Problems, videos, drills, jobs, and calculator. This is the default sell."
     },
