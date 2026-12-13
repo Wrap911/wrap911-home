@@ -1,0 +1,30 @@
+name: ASC inspect 1.7 read-only (temp)
+on:
+  push:
+    branches: [cursor/ios-1.7-free-trial]
+    paths:
+      - .github/workflows/asc-inspect-17.yml
+      - scripts/asc-inspect-17.py
+# run 1
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      RAW: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyjwt cryptography requests
+      - run: python3 scripts/asc-inspect-17.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-16
+          path: out/
