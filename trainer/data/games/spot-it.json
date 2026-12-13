@@ -15,9 +15,9 @@
  },
  {
   "photoId": "prob-airstream-light",
-  "q": "Fix order at this marker light?",
-  "right": "Lift the fingers, glass toward the housing, then cut the light out.",
-  "wrong": "Cut the light out first, then chase the fingers.",
+  "q": "What stage is this Airstream panel at?",
+  "right": "Vinyl is laid on the concave surface, and the panel is not finished yet.",
+  "wrong": "The panel is finished and trimmed.",
   "free": true
  },
  {
