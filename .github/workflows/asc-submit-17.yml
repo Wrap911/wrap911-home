@@ -5,7 +5,7 @@ on:
     paths:
       - .github/workflows/asc-submit-17.yml
       - scripts/asc-submit-17.py
-# Gerardo approved: confirm Apple review after all done
+# Gerardo approved: confirm Apple review after all done (run 2)
 permissions:
   contents: read
 jobs:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q pyjwt cryptography requests
+      - run: pip install -q pyjwt cryptography requests pillow
       - run: python3 scripts/asc-submit-17.py
         env:
           MODE: prepare
