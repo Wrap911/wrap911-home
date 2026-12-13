@@ -64,6 +64,11 @@ def call(method, path, params=None, body=None):
             time.sleep(6)
     else:
         raise SystemExit("network failure " + method + " " + clean)
+    if r.status_code in (401, 429, 500, 502, 503, 504) and method == "GET":
+        for n in range(4):
+            time.sleep(6)
+            r = requests.request(method, url, headers={"Authorization": "Bearer " + token()}, params=params, timeout=90)
+            if r.status_code not in (401, 429, 500, 502, 503, 504): break
     if r.status_code == 204 or not r.content: return r.status_code, {}
     try: p = r.json()
     except ValueError: p = {"raw": r.text[:400]}
@@ -186,9 +191,12 @@ def download(sh):
     ia = (sh.get("attributes") or {}).get("imageAsset") or {}
     if not ia.get("templateUrl"): return b""
     url = ia["templateUrl"].replace("{w}", str(ia["width"])).replace("{h}", str(ia["height"])).replace("{f}", "png")
-    for n in range(3):
-        try: return requests.get(url, timeout=90).content
-        except requests.RequestException: time.sleep(5)
+    for n in range(5):
+        try:
+            d = requests.get(url, timeout=90).content
+            if d[:8] == b"\x89PNG\r\n\x1a\n" or d[:2] == b"\xff\xd8": return d
+        except requests.RequestException: pass
+        time.sleep(5)
     return b""
 
 def shot_sets(vid):
