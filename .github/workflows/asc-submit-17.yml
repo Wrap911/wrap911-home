@@ -1,0 +1,32 @@
+name: Submit 1.7 build 43 for App Review
+on:
+  push:
+    branches: [cursor/ios-1.7-free-trial]
+    paths:
+      - .github/workflows/asc-submit-17.yml
+      - scripts/asc-submit-17.py
+# Gerardo approved: confirm Apple review after all done
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      RAW: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyjwt cryptography requests
+      - run: python3 scripts/asc-submit-17.py
+        env:
+          MODE: prepare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-17
+          path: out/
