@@ -1,0 +1,22 @@
+name: ASC IAP Seat price apply 24.99
+on:
+  push:
+    branches: [cursor/ios-1.4-job-manager-5bbf]
+    paths:
+      - .github/workflows/asc-iap-seat-price-apply.yml
+      - scripts/asc-iap-seat-price-apply.py
+# run 1
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      RAW: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyjwt cryptography requests
+      - run: python3 scripts/asc-iap-seat-price-apply.py
