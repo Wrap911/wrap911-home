@@ -158,8 +158,13 @@ def copy_metadata(vid):
         print(f"metadata {k}: {'matches 1.6' if k != 'whatsNew' else 'set'} = {ok} {repr(fa.get(k))[:120]}")
         if not ok: stop(f"metadata {k} did not stick")
     # review details
-    s, d16 = call("GET", f"appStoreVersions/{V16}/appStoreReviewDetail")
-    r16 = d16.get("data") or {}
+    r16 = {}
+    for n in range(4):
+        s, d16 = call("GET", f"appStoreVersions/{V16}/appStoreReviewDetail")
+        r16 = d16.get("data") or {}
+        if r16.get("id"): break
+        time.sleep(8)
+    if not r16.get("id"): stop("could not read 1.6 review details")
     if r16.get("id"):
         ra = {k: v for k, v in (r16.get("attributes") or {}).items() if v is not None and k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail", "demoAccountName", "demoAccountPassword", "demoAccountRequired", "notes")}
         s, d17 = call("GET", f"appStoreVersions/{vid}/appStoreReviewDetail")
@@ -197,6 +202,7 @@ def shots_of(set_id):
     return pages(f"appScreenshotSets/{set_id}/appScreenshots", {"limit": 20})
 
 def report_shots(vid, label):
+    os.makedirs("out", exist_ok=True)
     res = {}
     for dt, sid in shot_sets(vid).items():
         rows = shots_of(sid)
@@ -205,6 +211,7 @@ def report_shots(vid, label):
             data = download(sh)
             st = ((sh.get("attributes") or {}).get("assetDeliveryState") or {}).get("state")
             info.append((n, (sh.get("attributes") or {}).get("fileName"), hashlib.md5(data).hexdigest() if data else "?", st, sh["id"]))
+            if data: open(f"out/{label}_{dt}_{n:02d}_{(sh.get('attributes') or {}).get('fileName')}", "wb").write(data)
         res[dt] = info
         for i in info: print(f"SHOTS {label} {dt} {i[0]} {i[1]} md5 {i[2]} {i[3]}")
     return res
@@ -242,7 +249,7 @@ def replace_slot6(vid):
         rows = shots_of(sid)
         md5s = [hashlib.md5(download(r)).hexdigest() for r in rows]
         print(f"{dt} before: {len(rows)} shots " + str([(fname(r), m) for r, m in zip(rows, md5s)]))
-        if len(rows) == 6 and md5s[5] == md5 and fname(rows[5]).startswith("06"):
+        if len(rows) == 6 and fname(rows[5]).startswith("06") and same_as_file(rows[5]["id"], path, dt):
             print(f"{dt} slot 06 already new"); continue
         kept = {}
         for r in rows:
@@ -250,7 +257,7 @@ def replace_slot6(vid):
                 if fname(r).startswith(pfx): kept[pfx] = r["id"]
         if len(kept) != 5: stop(f"{dt} is missing one of slots 01 to 05: {[fname(r) for r in rows]}")
         keep_ids = set(kept.values())
-        new_ids = [r["id"] for r, m in zip(rows, md5s) if m == md5]
+        new_ids = [r["id"] for r in rows if r["id"] not in keep_ids and fname(r).startswith("06") and same_as_file(r["id"], path, dt)]
         for r in rows:
             if r["id"] in keep_ids or r["id"] in new_ids[:1]: continue
             s, p = call("DELETE", f"appScreenshots/{r['id']}")
@@ -288,6 +295,19 @@ def similar(id16, id17, dt, slot):
         print(f"compare {dt} slot {slot}: bytes equal {same}")
         return same
 
+def same_as_file(shot_id, path, dt):
+    s, p = call("GET", f"appScreenshots/{shot_id}")
+    data = download(p.get("data") or {})
+    from PIL import Image
+    import io
+    a = Image.open(path).convert("RGB"); b = Image.open(io.BytesIO(data)).convert("RGB")
+    if a.size != b.size: print(f"slot 06 {dt}: size differs {a.size} {b.size}"); return False
+    pa, pb = a.tobytes(), b.tobytes()
+    diff = sum(1 for i in range(0, len(pa), 3) if pa[i:i+3] != pb[i:i+3])
+    total = len(pa) // 3
+    print(f"slot 06 {dt}: {diff} of {total} pixels differ from the new local file")
+    return diff <= total * 0.002
+
 def verify_shots(vid):
     s16 = report_shots(V16, "1.6")
     s17 = report_shots(vid, "1.7")
@@ -298,7 +318,7 @@ def verify_shots(vid):
             if str(a[k][1]) != str(b[k][1]): stop(f"1.7 {dt} slot {k+1} file name differs from 1.6")
             sim = similar(a[k][4], b[k][4], dt, k + 1)
             if not sim: stop(f"1.7 {dt} slot {k+1} image differs from 1.6")
-        if b[5][2] != md5: stop(f"1.7 {dt} slot 06 is not the new screenshot")
+        if not same_as_file(b[5][4], path, dt): stop(f"1.7 {dt} slot 06 is not the new screenshot")
         if any(x[3] != "COMPLETE" for x in b): stop(f"1.7 {dt} has a screenshot not COMPLETE")
         print(f"verified {dt}: slots 1-5 same as 1.6, slot 06 new")
     extra = set(s17) - set(SHOTS)
