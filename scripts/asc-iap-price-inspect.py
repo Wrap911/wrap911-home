@@ -21,20 +21,33 @@ def gall(p, params=None):
     return out, inc
 aid = g("/v1/apps", {"filter[bundleId]": "com.wrap911.trainer"})["data"][0]["id"]
 
-time.sleep(240)
-iaps, _ = gall(f"/v1/apps/{aid}/inAppPurchasesV2", {"limit": 200})
-for i in iaps:
-    a = i["attributes"]; iid = i["id"]
-    sd = (g(f"/v2/inAppPurchases/{iid}/iapPriceSchedule").get("data") or {}).get("id")
-    items, inc = gall(f"/v1/inAppPurchasePriceSchedules/{sd}/manualPrices", {"limit": 50, "include": "inAppPurchasePricePoint,territory"})
-    pp = {x["id"]: x for x in inc if x["type"] == "inAppPurchasePricePoints"}
-    pr = [((it["relationships"].get("territory",{}).get("data") or {}).get("id"), (pp.get((it["relationships"]["inAppPurchasePricePoint"]["data"] or {}).get("id"),{}).get("attributes") or {}).get("customerPrice"), (it.get("attributes") or {}).get("startDate")) for it in items]
-    shot = (g(f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot").get("data") or {}).get("attributes") or {}
-    print(f"IAP {a.get('productId')} id={iid} type={a.get('inAppPurchaseType')} state={a.get('state')} manual={pr} reviewShot={(shot.get('assetDeliveryState') or {}).get('state')}")
-for bd in g("/v1/builds", {"filter[app]": aid, "sort": "-uploadedDate", "limit": 3}).get("data", []):
-    a = bd["attributes"]
-    pre = g(f"/v1/builds/{bd['id']}/preReleaseVersion").get("data") or {}
-    bbd = g(f"/v1/builds/{bd['id']}/buildBetaDetail").get("data") or {}
-    print(f"BUILD {a['version']} id={bd['id']} processing={a.get('processingState')} train={(pre.get('attributes') or {}).get('version')} internal={(bbd.get('attributes') or {}).get('internalBuildState')} external={(bbd.get('attributes') or {}).get('externalBuildState')}")
-for v in g(f"/v1/apps/{aid}/appStoreVersions", {"limit": 4}).get("data", []):
-    a = v["attributes"]; print(f"VERSION {a['versionString']} state={a.get('appStoreState')}")
+import base64, hashlib
+for v in g(f"/v1/apps/{aid}/appStoreVersions", {"limit": 5}).get("data", []):
+    a = v["attributes"]
+    print(f"VERSION {a['versionString']} id={v['id']} state={a.get('appStoreState')}")
+    for loc in g(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations", {"limit": 20}).get("data", []):
+        la = loc["attributes"]
+        if la.get("locale") != "en-US": continue
+        for k in ("promotionalText", "whatsNew", "keywords"):
+            print(f"  {a['versionString']} {k}: {la.get(k)!r}")
+        d = la.get("description") or ""
+        print(f"  {a['versionString']} description price mentions: " + str([l for l in d.split("\n") if "$" in l]))
+        for st in g(f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets", {"limit": 20}).get("data", []):
+            dt = st["attributes"]["screenshotDisplayType"]
+            shots = g(f"/v1/appScreenshotSets/{st['id']}/appScreenshots", {"limit": 20}).get("data", [])
+            print(f"  {a['versionString']} SET {dt}: {len(shots)} shots")
+            for i, s in enumerate(shots):
+                sa = s["attributes"]
+                fn = sa.get("fileName") or ""
+                print(f"     {i+1} {fn} {sa.get('imageAsset',{}) and (sa['imageAsset'] or {}).get('width')}x{(sa.get('imageAsset') or {}).get('height')}")
+                ia = sa.get("imageAsset") or {}
+                if ia.get("templateUrl") and ("06" in fn or "pricing" in fn.lower()):
+                    url = ia["templateUrl"].replace("{w}", str(ia["width"])).replace("{h}", str(ia["height"])).replace("{f}", "png")
+                    try:
+                        b = requests.get(url, timeout=60).content
+                        print("     B64BEGIN " + v["attributes"]["versionString"] + " " + dt + " " + fn)
+                        e = base64.b64encode(b).decode()
+                        for j in range(0, len(e), 4000): print("B64 " + e[j:j+4000])
+                        print("     B64END")
+                    except Exception as ex:
+                        print("     download failed", ex)
