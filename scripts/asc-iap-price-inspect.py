@@ -25,7 +25,7 @@ iap = None
 for i in iaps:
     a = i["attributes"]
     print(f"IAP {i['id']} productId={a.get('productId')} name={a.get('name')!r} type={a.get('inAppPurchaseType')} state={a.get('state')}")
-    if a.get("productId") == "pass.7d": iap = i
+    if a.get("productId") == "com.wrap911.trainer.pass.7d": iap = i
 assert iap, "pass.7d not found"
 iid = iap["id"]
 def show_schedule(label):
