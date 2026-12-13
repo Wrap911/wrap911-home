@@ -2,7 +2,7 @@
   "identifier" : "WRAP911STOREKIT",
   "nonRenewingSubscriptions" : [
     {
-      "displayPrice" : "149.00",
+      "displayPrice" : "89.99",
       "familyShareable" : false,
       "internalID" : "PACK12MO",
       "localizations" : [
@@ -17,7 +17,7 @@
       "type" : "NonRenewingSubscription"
     },
     {
-      "displayPrice" : "49.00",
+      "displayPrice" : "24.99",
       "familyShareable" : false,
       "internalID" : "SEAT12MO",
       "localizations" : [
@@ -32,7 +32,7 @@
       "type" : "NonRenewingSubscription"
     },
     {
-      "displayPrice" : "12.99",
+      "displayPrice" : "4.99",
       "familyShareable" : false,
       "internalID" : "PASS7D",
       "localizations" : [

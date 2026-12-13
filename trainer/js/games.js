@@ -23,7 +23,7 @@
     if (window.WRAP911_NATIVE && window.WRAP911_NATIVE()) {
       return "Full game rounds are in the Shop Pack or Seat. Open Pricing to buy in the app.";
     }
-    return "Full game rounds are in the pack. Free look has one sample round of each game. Pack $149 (5 seats) or seat $49.";
+    return "Full game rounds are in the pack. Free look has one sample round of each game. Pack $89.99 (5 seats) or seat $24.99.";
   }
   var S = { game: null, round: null, timer: null, play: null };
 
@@ -474,7 +474,7 @@
       var pay = document.createElement("div");
       pay.className = "card tap gm-pay";
       pay.setAttribute("role", "button");
-      pay.innerHTML = '<div class="card-body"><div class="card-title">Every round, every lesson</div><div class="card-sub">' + ((window.WRAP911_NATIVE && window.WRAP911_NATIVE()) ? "Shop Pack or Seat · Tap to unlock" : "Pack $149 (5 seats) · Seat $49 · Tap to unlock") + '</div></div>';
+      pay.innerHTML = '<div class="card-body"><div class="card-title">Every round, every lesson</div><div class="card-sub">' + ((window.WRAP911_NATIVE && window.WRAP911_NATIVE()) ? "Shop Pack or Seat · Tap to unlock" : "Pack $89.99 (5 seats) · Seat $24.99 · Tap to unlock") + '</div></div>';
       pay.addEventListener("click", goPricing);
       list.appendChild(pay);
     }
@@ -594,7 +594,7 @@
     if (o.srcAll) h += '<div class="gm-actions"><button type="button" class="secondary" id="gm-open-src">' + esc(srcLabel(o.srcAll)) + ' →</button></div>';
     h += '<div class="gm-actions"><button type="button" id="gm-again">Play again</button>' +
       '<button type="button" class="secondary" id="gm-more">More rounds</button></div>';
-    if (!paid()) h += '<div class="card tap gm-pay" id="gm-results-pay" role="button"><div class="card-body"><div class="card-title">Want every round?</div><div class="card-sub">' + ((window.WRAP911_NATIVE && window.WRAP911_NATIVE()) ? "Shop Pack or Seat · Tap to unlock" : "Pack $149 (5 seats) · Seat $49 · Tap to unlock") + '</div></div></div>';
+    if (!paid()) h += '<div class="card tap gm-pay" id="gm-results-pay" role="button"><div class="card-body"><div class="card-title">Want every round?</div><div class="card-sub">' + ((window.WRAP911_NATIVE && window.WRAP911_NATIVE()) ? "Shop Pack or Seat · Tap to unlock" : "Pack $89.99 (5 seats) · Seat $24.99 · Tap to unlock") + '</div></div></div>';
     body.innerHTML = h;
     var links = body.querySelectorAll(".gm-src-link");
     for (var i = 0; i < links.length; i++) {

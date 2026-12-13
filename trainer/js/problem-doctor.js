@@ -33,7 +33,23 @@
     var d = new Date();
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
+  function trialState() {
+    try {
+      var logic = window.WRAP911_IAP_LOGIC;
+      if (!nativeApp() || !logic || !logic.trialDoctor) return null;
+      return logic.trialDoctor(JSON.parse(localStorage.getItem("wrap911_license") || "null"), Date.now());
+    } catch (e) { return null; }
+  }
+  function trialLine() {
+    var t = trialState();
+    if (!t) return "";
+    if (t.state === "full") return "Free trial: full Problem Doctor until " + new Date(t.until).toLocaleDateString() + ".";
+    if (t.state === "free") return "Full Problem Doctor comes with a Seat or Shop Pack.";
+    return "";
+  }
   function paid() {
+    var t = trialState();
+    if (t) return t.state === "full";
     try { if (window.WRAP911_GATE && window.WRAP911_GATE.paid && window.WRAP911_GATE.paid()) return true; } catch (e) {}
     var c = core();
     try { return !!(c && c.hasFullAccess && c.hasFullAccess()); } catch (e2) { return false; }
@@ -376,7 +392,7 @@
     }
     function paintQuota() {
       var label = $("problem-doctor-quota");
-      if (label) label.textContent = quotaText();
+      if (label) label.textContent = quotaText() + (trialLine() ? " " + trialLine() : "");
     }
     credentials().then(function (cred) {
       var body = { consent: true, images: images, note: note };
@@ -455,7 +471,7 @@
     var blocked = q.left < 1 && !sampleMode();
     wrap.innerHTML =
       '<p class="lead">Photo or short video of the vinyl problem. Up to 60 seconds. Add a note if you know the film, the surface, or what happened.</p>' +
-      '<p class="muted doctor-note" id="problem-doctor-quota">' + esc(quotaText()) + "</p>" +
+      '<p class="muted doctor-note" id="problem-doctor-quota">' + esc(quotaText() + (trialLine() ? " " + trialLine() : "")) + "</p>" +
       '<p class="muted doctor-note">Photos and video frames are sent to xAI (Grok) for this read. They are not stored. Do not include customer names or job-site details.</p>' +
       (blocked
         ? '<div class="passion-note"><strong>' + (q.paid ? "Daily limit" : "Free look") + "</strong><p>" +

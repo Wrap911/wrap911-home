@@ -1,6 +1,6 @@
 /* WRAP 911 Trainer — shop config (LIVE)
-   Offer lock (pack-first): W911-PACK $149 one-time (5 seats, 12 months, default sell)
-   · W911-SEAT $49 one-time (1 tech, 12 months) · W911-FIELD $29/mo (trainer only). No per-seat monthly price.
+   Offer lock (pack-first): W911-PACK $89.99 one-time (5 seats, 12 months, default sell)
+   · W911-SEAT $24.99 one-time (1 tech, 12 months) · W911-FIELD $29/mo (trainer only). No per-seat monthly price.
    Free look: rules, Coach, 14 shop photos, 8 sample videos, 3 sample lessons.
    Live: stripeTestMode false, live Payment Links. Pack/Seat links return to /trainer/?session_id={CHECKOUT_SESSION_ID};
    ios-license-bridge.js claims a W911 code from the license Worker, and falls back to an honor unlock for cs_live_
@@ -13,10 +13,10 @@ window.WRAP911_CONFIG = {
   brands: ["3M", "Avery Dennison", "BriteLine"],
   version: "1.5-b40",
   defaultSku: "W911-PACK",
-  proPriceUsd: 149,
-  proPriceLabel: "W911-PACK $149",
-  seatPriceUsd: 49,
-  seatPriceLabel: "W911-SEAT $49 one-time",
+  proPriceUsd: 89.99,
+  proPriceLabel: "W911-PACK $89.99",
+  seatPriceUsd: 24.99,
+  seatPriceLabel: "W911-SEAT $24.99 one-time",
   fieldPriceUsd: 29,
   fieldPriceLabel: "W911-FIELD $29/mo",
   /* Offer lock 2026-09-26: Field $29/mo sold in the trainer. Set false to hide Field everywhere in the app. */
@@ -65,14 +65,14 @@ window.WRAP911_CONFIG = {
     {
       id: "w911-pack",
       name: "W911-PACK (default)",
-      priceExample: "$149",
+      priceExample: "$89.99",
       status: "locked-price",
       blurb: "Full trainer for the crew. 5 seats, 12 months, one-time. All lessons, photos, Problems, videos, drills, jobs, and calculator. This is the default sell."
     },
     {
       id: "w911-seat",
       name: "W911-SEAT",
-      priceExample: "$49 one-time",
+      priceExample: "$24.99 one-time",
       status: "locked-price",
       blurb: "One tech, 12 months, one-time. Same library as the pack."
     }

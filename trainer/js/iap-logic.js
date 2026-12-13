@@ -20,6 +20,7 @@
     "com.wrap911.trainer.trial.7d": { sku: "trial", seats: 1, duration: WEEK }
   };
   var TRIAL_ID = "com.wrap911.trainer.trial.7d";
+  var TRIAL_DOCTOR_FULL = 3 * 86400000;
 
   function isNativeApp() {
     try {
@@ -28,6 +29,17 @@
     } catch (e) {
       return false;
     }
+  }
+
+  /* Problem Doctor on the free trial: the paid read limit for the first 3 days
+     from the trial purchase date, then the free limit for days 4 to 7. */
+  function trialDoctor(lic, now) {
+    if (!lic || lic.source !== "apple" || lic.sku !== "trial") return null;
+    var start = Number(lic.unlockedAt) || 0;
+    if (!start) return null;
+    if (lic.expiresAt && now >= Number(lic.expiresAt)) return { state: "ended", until: start + TRIAL_DOCTOR_FULL };
+    if (now < start + TRIAL_DOCTOR_FULL) return { state: "full", until: start + TRIAL_DOCTOR_FULL };
+    return { state: "free", until: start + TRIAL_DOCTOR_FULL };
   }
 
   /* StoreKit Storefront.countryCode is ISO 3166-1 alpha-3 ("USA"). */
@@ -180,6 +192,8 @@
     WEEK: WEEK,
     PRODUCTS: PRODUCTS,
     TRIAL_ID: TRIAL_ID,
+    TRIAL_DOCTOR_FULL: TRIAL_DOCTOR_FULL,
+    trialDoctor: trialDoctor,
     trialUsed: trialUsed,
     isNativeApp: isNativeApp,
     isUsStorefront: isUsStorefront,

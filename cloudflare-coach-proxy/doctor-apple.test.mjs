@@ -30,6 +30,19 @@ test("tiers: seat/pack 365d, pass 7d, revoked/expired free", () => {
   assert.equal(doctorTierFromClaims(tx("com.other.x", 1), now).limit, 1);
 });
 
+test("tiers: free trial gets 15/day for the first 3 days from the signed purchase date, then 1/day", () => {
+  const now = Date.now();
+  const TRIAL = "com.wrap911.trainer.trial.7d";
+  assert.equal(doctorTierFromClaims(tx(TRIAL, 0.5), now).limit, 15);
+  assert.equal(doctorTierFromClaims(tx(TRIAL, 2.9), now).limit, 15);
+  assert.equal(doctorTierFromClaims(tx(TRIAL, 3.1), now).limit, 1);
+  assert.equal(doctorTierFromClaims(tx(TRIAL, 6), now).limit, 1);
+  assert.equal(doctorTierFromClaims(tx(TRIAL, 1, { revocationDate: Date.now() }), now).limit, 1);
+  assert.equal(doctorTierFromClaims(tx(TRIAL, 0, { purchaseDate: now + 3 * DAY }), now).limit, 1);
+  assert.equal(doctorTierFromClaims(tx(SEAT, 100), now).limit, 15);
+  assert.equal(doctorTierFromClaims(tx(PASS, 3.5), now).limit, 15);
+});
+
 test("gate: website request (no jws, no device) is not gated", async () => {
   assert.equal(await doctorAppleGate(env(), { consent: true }, O), null);
 });

@@ -157,7 +157,7 @@ assert.ok(pluginPatch.indexOf("no Apple Account prompt") !== -1, "the plugin res
 var webFiles = ["plan-fix.js", "license-gate.js", "app-core.js", "about.js", "config.js"];
 webFiles.forEach(function (name) {
   var src = fs.readFileSync(path.join(__dirname, name), "utf8");
-  assert.ok(src.indexOf("$149") !== -1, name + " still has the website pack price");
+  assert.ok(src.indexOf("$89.99") !== -1, name + " still has the website pack price");
 });
 
 var logicSrc = fs.readFileSync(path.join(__dirname, "iap-logic.js"), "utf8");
@@ -201,7 +201,7 @@ assert.ok(/Apple In-App Purchase/i.test(privacy), "privacy.html mentions Apple I
 assert.ok(/Stripe/i.test(privacy), "privacy.html keeps the website Stripe paragraph");
 var storekit = fs.readFileSync(path.join(__dirname, "../../ios/App/App/WRAP911.storekit"), "utf8");
 assert.ok(storekit.indexOf("com.wrap911.trainer.pass.7d") !== -1);
-assert.ok(storekit.indexOf("12.99") !== -1);
+assert.ok(storekit.indexOf("4.99") !== -1);
 var project = fs.readFileSync(path.join(__dirname, "../../ios/App/App.xcodeproj/project.pbxproj"), "utf8");
 assert.ok(project.indexOf("MARKETING_VERSION = 1.7;") !== -1);
 assert.strictEqual(project.indexOf("MARKETING_VERSION = 1.4;"), -1);
@@ -417,6 +417,17 @@ assert.ok(iap17.indexOf("Start 7-day free trial") !== -1, "trial button present"
 assert.ok(iap17.indexOf(TRIAL) !== -1, "trial product requested");
 assert.ok(iap17.indexOf("Start 7-day free trial \u2014") === -1 && iap17.indexOf("No charge. It does not turn into a paid plan.") !== -1, "trial copy is plain");
 assert.ok(iap17.indexOf("buy.stripe.com") === -1 && iap17.indexOf("<input") === -1, "no Stripe link or code entry in iap.js");
+/* Problem Doctor: full for the first 3 days of the free trial, then free limit. */
+var tLic = function (ageDays) { return { source: "apple", sku: "trial", unlockedAt: NOW - ageDays * 86400000, expiresAt: NOW - ageDays * 86400000 + WEEK }; };
+assert.strictEqual(L.trialDoctor(tLic(1), NOW).state, "full");
+assert.strictEqual(L.trialDoctor(tLic(2.9), NOW).state, "full");
+assert.strictEqual(L.trialDoctor(tLic(3.5), NOW).state, "free");
+assert.strictEqual(L.trialDoctor(tLic(6.9), NOW).state, "free");
+assert.strictEqual(L.trialDoctor(tLic(8), NOW).state, "ended");
+assert.strictEqual(L.trialDoctor({ source: "apple", sku: "seat", unlockedAt: NOW }, NOW), null);
+assert.strictEqual(L.trialDoctor(tLic(1), NOW).until, NOW - 86400000 + 3 * 86400000);
+var doc17 = fs.readFileSync(path.join(__dirname, "problem-doctor.js"), "utf8");
+assert.ok(doc17.indexOf("Free trial: full Problem Doctor until ") !== -1 && doc17.indexOf("Full Problem Doctor comes with a Seat or Shop Pack.") !== -1, "trial doctor lines present");
 console.log("1.7 free trial checks passed");
 console.log("iap-logic tests including build 32 checks loaded");
 require("./job-logic.test.js");

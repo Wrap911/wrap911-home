@@ -170,6 +170,8 @@ var APPLE_BUNDLE_ID = "com.wrap911.trainer";
 var APPLE_PACK_SKU = "com.wrap911.trainer.pack.12mo";
 var APPLE_SEAT_SKU = "com.wrap911.trainer.seat.12mo";
 var APPLE_PASS_SKU = "com.wrap911.trainer.pass.7d";
+var APPLE_TRIAL_SKU = "com.wrap911.trainer.trial.7d";
+var TRIAL_DOCTOR_FULL_MS = 3 * 86400000;
 var WEEK_MS = 7 * 86400000;
 var DOCTOR_FREE_PER_DAY = 1;
 var DOCTOR_PAID_PER_DAY = 15;
@@ -709,6 +711,14 @@ async function handlePhoto(request, env, corsOrigin, originOk) {
 function doctorTierFromClaims(tx, now) {
   if (!tx || tx.revocationDate) return { limit: DOCTOR_FREE_PER_DAY, id: "" };
   var product = String(tx.productId || "");
+  if (product === APPLE_TRIAL_SKU) {
+    /* Free 7-day trial: paid Problem Doctor limit for the first 3 days from the
+       signed purchase date. Days 4 to 7 of the trial get the free limit. */
+    var trialStart = applePurchaseMs(tx);
+    if (!trialStart || trialStart > now + 86400000 || now >= trialStart + TRIAL_DOCTOR_FULL_MS) return { limit: DOCTOR_FREE_PER_DAY, id: "" };
+    var trialId = String(tx.originalTransactionId || tx.transactionId || "");
+    return { limit: DOCTOR_PAID_PER_DAY, id: trialId };
+  }
   var duration = product === APPLE_PACK_SKU || product === APPLE_SEAT_SKU ? YEAR_MS : (product === APPLE_PASS_SKU ? WEEK_MS : 0);
   if (!duration) return { limit: DOCTOR_FREE_PER_DAY, id: "" };
   var purchase = applePurchaseMs(tx);

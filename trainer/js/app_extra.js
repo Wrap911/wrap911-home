@@ -321,7 +321,7 @@
   function lessonUnlockCopy() {
     return iosNative()
       ? "That lesson is in the pack. Free look has 3 sample lessons. Open Pricing to buy a Shop Pack or Seat."
-      : "That lesson is in the pack. Free look has 3 sample lessons. Pack $149 (5 seats) or seat $49.";
+      : "That lesson is in the pack. Free look has 3 sample lessons. Pack $89.99 (5 seats) or seat $24.99.";
   }
   function setLessonTeaser(on, lesson) {
     var screen = $("screen-lesson");
@@ -512,7 +512,7 @@
     }
     if (practiceLocked(id)) {
       var pfb = $("unlock-feedback");
-      if (pfb) { pfb.className = "quiz-feedback bad"; pfb.textContent = (window.WRAP911_NATIVE && window.WRAP911_NATIVE()) ? "That practice drill is in the pack. Free look has 2 practice drills. Open Pricing to buy a Shop Pack or Seat." : "That practice drill is in the pack. Free look has 2 practice drills. Pack $149 (5 seats) or seat $49."; }
+      if (pfb) { pfb.className = "quiz-feedback bad"; pfb.textContent = (window.WRAP911_NATIVE && window.WRAP911_NATIVE()) ? "That practice drill is in the pack. Free look has 2 practice drills. Open Pricing to buy a Shop Pack or Seat." : "That practice drill is in the pack. Free look has 2 practice drills. Pack $89.99 (5 seats) or seat $24.99."; }
       if (c && c.showScreen) c.showScreen("pricing");
       return;
     }

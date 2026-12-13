@@ -305,7 +305,7 @@
         chipClass: "",
         detail: iosApp()
           ? "Free look is open. A 7-Day Pass, Shop Pack, or Seat unlocks the rest on this phone."
-          : "Free look is open. Pack $149 or seat $49 unlocks the rest on this phone."
+          : "Free look is open. Pack $89.99 or seat $24.99 unlocks the rest on this phone."
       };
     }
     /* Hotfix 2.6.4: Seat/Pack/Field licenses use the same label plan-fix.js paints on Home (was PRO here). */
@@ -331,7 +331,7 @@
         plan: "trial",
         badge: "TRIAL",
         chipClass: "trial",
-        detail: "Trial seat" + left + ". Then pack-first: W911-PACK $149 (or SEAT / FIELD)."
+        detail: "Trial seat" + left + ". Then pack-first: W911-PACK $89.99 (or SEAT / FIELD)."
       };
     }
     if (lic.plan === "pro") {
@@ -347,7 +347,7 @@
         chipClass: "pro",
         detail: iosApp()
           ? src + proLeft + "."
-          : src + " — pack-first pricing (PACK $149 default)" + proLeft + "."
+          : src + " — pack-first pricing (PACK $89.99 default)" + proLeft + "."
       };
     }
     return {
@@ -390,7 +390,7 @@
     if (!code) {
       if (fb) {
         fb.className = "quiz-feedback bad";
-        fb.textContent = "Buy on this phone. Pack $149 or seat $49.";
+        fb.textContent = "Buy on this phone. Pack $89.99 or seat $24.99.";
       }
       return false;
     }
@@ -487,7 +487,7 @@
       if (!lic) {
         el.textContent = iosApp()
           ? "No license. Training is locked. 7-Day Pass (this phone, 7 days), Shop Pack (5 phones, 12 months), or Seat (this phone, 12 months). Buy with Apple on this screen."
-          : "No license. Training is locked. Shop pack $149 (5 phones, 12 months) or seat $49 (this phone, 12 months). Buy on this same phone.";
+          : "No license. Training is locked. Shop pack $89.99 (5 phones, 12 months) or seat $24.99 (this phone, 12 months). Buy on this same phone.";
       } else if (lic.expired) {
         el.textContent = "License expired (" + lic.code + "). Buy again on this phone.";
       } else {
@@ -513,9 +513,9 @@
       if (iosApp()) {
         modeBanner.innerHTML = "<strong>Apple</strong>. 7-Day Pass (this phone, 7 days), Shop Pack (5 seats, 12 months), or Seat (1 tech, 12 months). One-time. The App Store shows the price. It does not auto-renew.";
       } else if (cfg.stripeTestMode) {
-        modeBanner.innerHTML = "<strong>SANDBOX / TEST MODE</strong>. Live checkout is off here. Pack $149 (5 seats, 12 months). Seat $49 (1 tech, 12 months).";
+        modeBanner.innerHTML = "<strong>SANDBOX / TEST MODE</strong>. Live checkout is off here. Pack $89.99 (5 seats, 12 months). Seat $24.99 (1 tech, 12 months).";
       } else {
-        modeBanner.innerHTML = "<strong>Checkout</strong>. Pack $149 (5 seats, 12 months). Seat $49 (1 tech, 12 months)" + (cfg.fieldSkuLive ? ". Field is off unless a new photo pack ships." : "") + ". One-time for Pack and Seat.";
+        modeBanner.innerHTML = "<strong>Checkout</strong>. Pack $89.99 (5 seats, 12 months). Seat $24.99 (1 tech, 12 months)" + (cfg.fieldSkuLive ? ". Field is off unless a new photo pack ships." : "") + ". One-time for Pack and Seat.";
       }
     }
     var stripeWrap = $("stripe-link-wrap");
@@ -535,7 +535,7 @@
     }
     if (stripeBtn) {
       var test = cfg.stripeTestMode === true;
-      stripeBtn.textContent = test ? "Buy shop pack · $149 (TEST)" : "Buy shop pack · $149";
+      stripeBtn.textContent = test ? "Buy shop pack · $89.99 (TEST)" : "Buy shop pack · $89.99";
       stripeBtn.onclick = function () {
         if (link) window.location.href = link;
       };
@@ -580,7 +580,7 @@
         fb.className = "quiz-feedback bad";
         fb.textContent = iosApp()
           ? "That part is paid. Open Pricing and buy a 7-Day Pass, Shop Pack, or Seat with Apple."
-          : "That part is paid. Shop pack $149 or seat $49. Buy on this phone.";
+          : "That part is paid. Shop pack $89.99 or seat $24.99. Buy on this phone.";
       }
       name = "pricing";
       renderPricingPlans();
