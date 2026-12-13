@@ -205,7 +205,7 @@ assert.ok(storekit.indexOf("4.99") !== -1);
 var project = fs.readFileSync(path.join(__dirname, "../../ios/App/App.xcodeproj/project.pbxproj"), "utf8");
 assert.ok(project.indexOf("MARKETING_VERSION = 1.7;") !== -1);
 assert.strictEqual(project.indexOf("MARKETING_VERSION = 1.4;"), -1);
-assert.ok(project.indexOf("CURRENT_PROJECT_VERSION = 42;") !== -1);
+assert.ok(project.indexOf("CURRENT_PROJECT_VERSION = 43;") !== -1);
 assert.strictEqual(project.indexOf("CURRENT_PROJECT_VERSION = 39;"), -1);
 assert.strictEqual(project.indexOf("CURRENT_PROJECT_VERSION = 38;"), -1);
 assert.strictEqual(project.indexOf("CURRENT_PROJECT_VERSION = 37;"), -1);
