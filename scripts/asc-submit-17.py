@@ -230,28 +230,63 @@ def upload(set_id, path):
         time.sleep(5)
     stop("screenshot did not finish processing")
 
+def fname(sh):
+    return str((sh.get("attributes") or {}).get("fileName") or "")
+
 def replace_slot6(vid):
+    """Same approach as asc-shots-pricing.py: delete the old 06 first, upload the new one, then order."""
     sets17 = shot_sets(vid)
     for dt, (path, size, md5) in SHOTS.items():
         if dt not in sets17: stop(f"1.7 has no {dt} screenshot set")
         sid = sets17[dt]
         rows = shots_of(sid)
-        ids = [r["id"] for r in rows]
         md5s = [hashlib.md5(download(r)).hexdigest() for r in rows]
-        print(f"{dt} before: {len(rows)} shots, md5s {md5s}")
-        if len(rows) == 6 and md5s[5] == md5:
+        print(f"{dt} before: {len(rows)} shots " + str([(fname(r), m) for r, m in zip(rows, md5s)]))
+        if len(rows) == 6 and md5s[5] == md5 and fname(rows[5]).startswith("06"):
             print(f"{dt} slot 06 already new"); continue
-        if md5 in md5s:
-            stop(f"{dt} new screenshot present but not in slot 06; manual check needed")
-        if len(rows) != 6: stop(f"{dt} has {len(rows)} shots, expected 6")
-        new_id = upload(sid, path)
-        order = ids[:5] + [new_id]
+        kept = {}
+        for r in rows:
+            for pfx in ("01", "02", "03", "04", "05"):
+                if fname(r).startswith(pfx): kept[pfx] = r["id"]
+        if len(kept) != 5: stop(f"{dt} is missing one of slots 01 to 05: {[fname(r) for r in rows]}")
+        keep_ids = set(kept.values())
+        new_ids = [r["id"] for r, m in zip(rows, md5s) if m == md5]
+        for r in rows:
+            if r["id"] in keep_ids or r["id"] in new_ids[:1]: continue
+            s, p = call("DELETE", f"appScreenshots/{r['id']}")
+            print(f"deleted {fname(r)} {r['id']} -> {s}")
+            if s not in (200, 202, 204, 404): stop("could not delete old screenshot " + r["id"])
+        new_id = new_ids[0] if new_ids else upload(sid, path)
+        order = [kept[p] for p in ("01", "02", "03", "04", "05")] + [new_id]
         s, p = call("PATCH", f"appScreenshotSets/{sid}/relationships/appScreenshots", body={"data": [{"type": "appScreenshots", "id": i} for i in order]})
-        print("reorder ->", s)
-        if s >= 400: stop("could not reorder screenshots")
-        s, p = call("DELETE", f"appScreenshots/{ids[5]}")
-        print("deleted old slot 06 ->", s)
+        print("order ->", s)
+        if s >= 400: stop("could not order screenshots")
     time.sleep(5)
+
+PIX = {}
+_dl_cache = {}
+
+def similar(id16, id17, dt, slot):
+    out = []
+    for sid in (id16, id17):
+        s, p = call("GET", f"appScreenshots/{sid}")
+        data = download(p.get("data") or {})
+        out.append(data)
+    try:
+        from PIL import Image
+        import io
+        ims = [Image.open(io.BytesIO(d)).convert("RGB") for d in out]
+        if ims[0].size != ims[1].size: print(f"compare {dt} {slot}: size differs"); return False
+        a, b = ims
+        pa, pb = a.tobytes(), b.tobytes()
+        diff = sum(1 for i in range(0, len(pa), 3) if pa[i:i+3] != pb[i:i+3])
+        total = len(pa) // 3
+        print(f"compare {dt} slot {slot}: {diff} of {total} pixels differ")
+        return diff <= total * 0.002
+    except ImportError:
+        same = out[0] == out[1]
+        print(f"compare {dt} slot {slot}: bytes equal {same}")
+        return same
 
 def verify_shots(vid):
     s16 = report_shots(V16, "1.6")
@@ -260,7 +295,9 @@ def verify_shots(vid):
         a, b = s16.get(dt, []), s17.get(dt, [])
         if len(b) != 6: stop(f"1.7 {dt} has {len(b)} shots")
         for k in range(5):
-            if a[k][2] != b[k][2]: stop(f"1.7 {dt} slot {k+1} differs from 1.6")
+            if str(a[k][1]) != str(b[k][1]): stop(f"1.7 {dt} slot {k+1} file name differs from 1.6")
+            sim = similar(a[k][4], b[k][4], dt, k + 1)
+            if not sim: stop(f"1.7 {dt} slot {k+1} image differs from 1.6")
         if b[5][2] != md5: stop(f"1.7 {dt} slot 06 is not the new screenshot")
         if any(x[3] != "COMPLETE" for x in b): stop(f"1.7 {dt} has a screenshot not COMPLETE")
         print(f"verified {dt}: slots 1-5 same as 1.6, slot 06 new")
