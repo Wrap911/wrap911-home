@@ -16,8 +16,10 @@
   var PRODUCTS = {
     "com.wrap911.trainer.pack.12mo": { sku: "pack", seats: 5, duration: YEAR },
     "com.wrap911.trainer.seat.12mo": { sku: "seat", seats: 1, duration: YEAR },
-    "com.wrap911.trainer.pass.7d": { sku: "pass", seats: 1, duration: WEEK }
+    "com.wrap911.trainer.pass.7d": { sku: "pass", seats: 1, duration: WEEK },
+    "com.wrap911.trainer.trial.7d": { sku: "trial", seats: 1, duration: WEEK }
   };
+  var TRIAL_ID = "com.wrap911.trainer.trial.7d";
 
   function isNativeApp() {
     try {
@@ -69,12 +71,24 @@
     };
   }
 
-  /* Shop Pack wins the label, then Seat, then the 7-Day Pass. Expiry is the
+  /* The free trial is a non-consumable, so StoreKit keeps it for this Apple ID
+     forever. True when any trial transaction exists, active or expired. One
+     trial per Apple ID. */
+  function trialUsed(list) {
+    var rows = list || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (productIdOf(rows[i]) === TRIAL_ID) return true;
+    }
+    return false;
+  }
+
+  /* Shop Pack wins the label, then Seat, then the 7-Day Pass, then the free trial. Expiry is the
      later of the active purchases so a shorter pass does not shorten this phone. */
   function pickEntitlement(list, now) {
     var pack = null;
     var seat = null;
     var pass = null;
+    var trial = null;
     var rows = list || [];
     for (var i = 0; i < rows.length; i++) {
       var row = rowFrom(rows[i], now);
@@ -82,16 +96,17 @@
       if (row.sku === "pack" && (!pack || row.expiresAt > pack.expiresAt)) pack = row;
       if (row.sku === "seat" && (!seat || row.expiresAt > seat.expiresAt)) seat = row;
       if (row.sku === "pass" && (!pass || row.expiresAt > pass.expiresAt)) pass = row;
+      if (row.sku === "trial" && (!trial || row.expiresAt > trial.expiresAt)) trial = row;
     }
-    if (!pack && !seat && !pass) return null;
-    var primary = pack || seat || pass;
+    if (!pack && !seat && !pass && !trial) return null;
+    var primary = pack || seat || pass || trial;
     return {
       tx: primary.tx,
-      sku: pack ? "pack" : (seat ? "seat" : "pass"),
+      sku: pack ? "pack" : (seat ? "seat" : (pass ? "pass" : "trial")),
       seats: pack ? 5 : 1,
       productId: primary.productId,
       unlockedAt: primary.unlockedAt,
-      expiresAt: Math.max(pack ? pack.expiresAt : 0, seat ? seat.expiresAt : 0, pass ? pass.expiresAt : 0)
+      expiresAt: Math.max(pack ? pack.expiresAt : 0, seat ? seat.expiresAt : 0, pass ? pass.expiresAt : 0, trial ? trial.expiresAt : 0)
     };
   }
 
@@ -115,7 +130,7 @@
     if (!existing || existing.expired) return false;
     if (existing.expiresAt && Number(existing.expiresAt) <= now) return false;
     if (existing.plan === "pro" || existing.plan === "trial") return true;
-    if (existing.sku === "pack" || existing.sku === "seat" || existing.sku === "pass") return true;
+    if (existing.sku === "pack" || existing.sku === "seat" || existing.sku === "pass" || existing.sku === "trial") return true;
     return false;
   }
 
@@ -164,6 +179,8 @@
     YEAR: YEAR,
     WEEK: WEEK,
     PRODUCTS: PRODUCTS,
+    TRIAL_ID: TRIAL_ID,
+    trialUsed: trialUsed,
     isNativeApp: isNativeApp,
     isUsStorefront: isUsStorefront,
     pickEntitlement: pickEntitlement,

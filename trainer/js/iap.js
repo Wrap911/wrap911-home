@@ -11,7 +11,10 @@
   var PACK = "com.wrap911.trainer.pack.12mo";
   var SEAT = "com.wrap911.trainer.seat.12mo";
   var PASS = "com.wrap911.trainer.pass.7d";
-  var IDS = [PACK, SEAT, PASS];
+  var TRIAL = "com.wrap911.trainer.trial.7d";
+  var IDS = [PACK, SEAT, PASS, TRIAL];
+  var TRIAL_USED_KEY = "wrap911_trial_used";
+  var trialSeen = false;
   var API = "https://wrap911-coach-proxy.wrap911.workers.dev";
   var CREW_KEY = "wrap911_crew_code";
   var CLAIM_TRY = "wrap911_apple_claim_tried";
@@ -106,6 +109,8 @@
       ".iap-card .iap-lead{margin:0 0 8px;line-height:1.4}" +
       ".iap-card button,.iap-card .iap-web{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;border-radius:12px;padding:14px 12px;font-weight:800;margin-top:10px}" +
       ".iap-card button.buy{background:linear-gradient(100deg,#ff2d8c,#ffb000);color:#fff;border:0;box-shadow:0 0 0 1px rgba(255,176,0,.35),0 10px 24px rgba(255,45,140,.32);font-size:1.05rem}" +
+      ".iap-card button.buy.trial{background:#ffb000 !important;color:#161018 !important;border:0;box-shadow:0 10px 24px rgba(255,176,0,.3);font-size:1.1rem}" +
+      ".iap-card .trial-fine{margin:6px 0 4px}" +
       ".iap-card button.buy.seat{background:#24182a;color:#fff6ee;border:1px solid #ffb000;box-shadow:none}" +
       ".iap-card button.restore{background:transparent;color:#ffb000;border:1px solid #4a2a44;box-shadow:none;font-weight:700}" +
       ".iap-card .iap-web{background:transparent;color:#fff6ee;border:1px solid #4a2a44;font-weight:700;font-size:.95rem}" +
@@ -118,6 +123,17 @@
       ".iap-card input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border-radius:12px;border:1px solid #4a2a44;background:#100c12;color:#fff6ee;font-size:1rem}";
     document.head.appendChild(s);
   }
+  /* One free trial per Apple ID. StoreKit keeps the non-consumable trial in
+     Transaction.all, so this survives a reinstall once the store is read. */
+  function trialWasUsed() {
+    if (trialSeen) return true;
+    try { return localStorage.getItem(TRIAL_USED_KEY) === "1"; } catch (e) { return false; }
+  }
+  function markTrial(list) {
+    if (!Logic.trialUsed || !Logic.trialUsed(list)) return;
+    trialSeen = true;
+    try { localStorage.setItem(TRIAL_USED_KEY, "1"); } catch (e) {}
+  }
   function buyLabel(id, name) {
     var price = priceText(id);
     return price ? ("Buy " + name + " · " + price) : ("Buy " + name);
@@ -125,18 +141,20 @@
   function shortId(id) {
     if (id === SEAT) return "seat";
     if (id === PASS) return "pass";
+    if (id === TRIAL) return "trial";
     return "pack";
   }
   function planName(sku) {
     if (sku === "pack") return "Shop Pack";
     if (sku === "pass") return "7-Day Pass";
+    if (sku === "trial") return "Free trial";
     return "Seat";
   }
   function activeLicense() {
     var lic = readLic();
     if (!lic || lic.source !== "apple") return null;
     if (lic.expiresAt && Date.now() > Number(lic.expiresAt)) return null;
-    if (lic.sku !== "pack" && lic.sku !== "seat" && lic.sku !== "pass") return null;
+    if (lic.sku !== "pack" && lic.sku !== "seat" && lic.sku !== "pass" && lic.sku !== "trial") return null;
     return lic;
   }
   function rememberCode(code) {
@@ -210,12 +228,13 @@
       var stamped = tx || {};
       if (!stamped.purchaseDate) stamped.purchaseDate = new Date().toISOString();
       if (!stamped.productIdentifier) stamped.productIdentifier = id;
+      if (id === TRIAL) markTrial([stamped]);
       var row = Logic.pickEntitlement([stamped], Date.now());
       if (row) grantRow(row, true);
       return readOnDevice();
     }).then(function () {
       finishBuying(btn);
-      setMsg("This phone is unlocked.");
+      setMsg(id === TRIAL ? "Your free 7-day trial has started. Every feature is open on this phone." : "This phone is unlocked.");
       render();
     }).catch(function (e) {
       finished = true;
@@ -257,6 +276,7 @@
         if (part.error) errors.push(part.error);
         for (var i = 0; i < part.purchases.length; i++) list.push(part.purchases[i]);
       });
+      markTrial(list);
       return { list: list, error: errors.length === parts.length ? errors[0] : "" };
     });
   }
@@ -439,7 +459,7 @@
     stripPricingChrome();
     exposePaywall();
     var lead = screen.querySelector(".lead");
-    if (lead) lead.textContent = "7-Day Pass is one phone for 7 days. Shop Pack is 5 seats for 12 months. Seat is 1 tech for 12 months. One payment. It does not auto-renew.";
+    if (lead) lead.textContent = "Seat is 1 tech for 12 months. Shop Pack is 5 seats for 12 months. 7-Day Pass is one phone for 7 days. One payment. It does not auto-renew.";
     var card = document.getElementById("iap-card");
     if (!card) {
       card = document.createElement("div");
@@ -456,16 +476,31 @@
     if (lic) {
       var when = new Date(Number(lic.expiresAt)).toLocaleDateString();
       var name = planName(lic.sku);
-      status = '<p class="msg"><b>' + name + " is active</b> until " + escapeText(when) + ".</p>";
+      status = lic.sku === "trial"
+        ? '<p class="msg"><b>Free trial is active</b> until ' + escapeText(when) + ". Buy a plan any time to keep going after that.</p>"
+        : '<p class="msg"><b>' + name + " is active</b> until " + escapeText(when) + ".</p>";
     }
     var buttons = "";
+    var paidButtons =
+      '<button type="button" class="buy" data-iap="' + SEAT + '">' + escapeText(buyLabel(SEAT, "Seat")) + "</button>" +
+      '<button type="button" class="buy seat" data-iap="' + PACK + '">' + escapeText(buyLabel(PACK, "Shop Pack")) + "</button>" +
+      '<button type="button" class="buy seat" data-iap="' + PASS + '">' + escapeText(buyLabel(PASS, "7-Day Pass")) + "</button>";
+    var trialNote = "";
     if (!NP) {
       buttons = '<p class="msg">App Store purchasing is not available in this build.</p>';
     } else if (!lic) {
-      buttons =
-        '<button type="button" class="buy" data-iap="' + PACK + '">' + escapeText(buyLabel(PACK, "Shop Pack")) + "</button>" +
-        '<button type="button" class="buy seat" data-iap="' + SEAT + '">' + escapeText(buyLabel(SEAT, "Seat")) + "</button>" +
-        '<button type="button" class="buy seat" data-iap="' + PASS + '">' + escapeText(buyLabel(PASS, "7-Day Pass")) + "</button>";
+      var canTrial = !!products[TRIAL] && !trialWasUsed();
+      if (canTrial) {
+        buttons =
+          '<button type="button" class="buy trial" data-iap="' + TRIAL + '">Start 7-day free trial</button>' +
+          '<p class="fine trial-fine">Free for 7 days. No charge. It does not turn into a paid plan. One trial per Apple ID.</p>' +
+          paidButtons;
+      } else {
+        if (trialWasUsed()) trialNote = '<p class="msg">Your free trial has ended. Pick a plan to keep every feature on this phone.</p>';
+        buttons = trialNote + paidButtons;
+      }
+    } else if (lic.sku === "trial") {
+      buttons = paidButtons;
     } else if (lic.sku === "seat") {
       buttons = '<button type="button" class="buy" data-iap="' + PACK + '">' + escapeText(buyLabel(PACK, "Shop Pack")) + "</button>";
     } else if (lic.sku === "pass") {
@@ -482,13 +517,13 @@
       : "";
     card.innerHTML =
       "<h2>Buy with Apple</h2>" +
-      '<p class="iap-lead">Full trainer on this phone. A 7-Day Pass lasts 7 days. Shop Pack and Seat last 12 months. Shop Pack is this phone plus four more.</p>' +
+      '<p class="iap-lead">Full trainer on this phone. The free trial and the 7-Day Pass last 7 days. Seat and Shop Pack last 12 months. Shop Pack is this phone plus four more.</p>' +
       buttons +
       status +
       restore +
       '<p class="msg" id="iap-msg"></p>' +
       '<p class="fine">' + escapeText(priceLine) +
-      "One-time purchase. It does not auto-renew. A 7-Day Pass lasts 7 days from the purchase date. Shop Pack and Seat last 12 months from the purchase date. " +
+      "One-time purchase. It does not auto-renew. The free trial lasts 7 days from the day you start it and costs nothing. A 7-Day Pass lasts 7 days from the purchase date. Shop Pack and Seat last 12 months from the purchase date. " +
       "Payment is charged to your Apple ID. " +
       '<a href="' + TERMS + '" target="_blank" rel="noopener">Terms of Use (EULA)</a> · ' +
       '<a href="' + PRIVACY + '" target="_blank" rel="noopener">Privacy policy</a></p>';

@@ -495,7 +495,7 @@
         if (lic.expiresAt) {
           extra = " Expires: " + new Date(lic.expiresAt).toLocaleDateString() + ".";
         }
-        el.textContent = "Active: " + (lic.sku === "pack" ? "Shop pack" : lic.sku === "pass" ? "7-Day Pass" : lic.sku === "seat" ? "Seat" : lic.code) + "." + extra + " " + meta.detail;
+        el.textContent = "Active: " + (lic.sku === "pack" ? "Shop pack" : lic.sku === "pass" ? "7-Day Pass" : lic.sku === "trial" ? "Free trial" : lic.sku === "seat" ? "Seat" : lic.code) + "." + extra + " " + meta.detail;
       }
     }
     if (clearBtn) {

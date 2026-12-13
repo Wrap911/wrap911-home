@@ -151,15 +151,15 @@
   /* Hotfix 2.6.4: one plan label for every chip. app-core planMeta() calls this too, so the header chip
      no longer flips between PACK (painted here) and PRO (painted by app-core on other screens). */
   function planLabel(lic) {
-    if (!lic || lic.expired || (lic.sku !== "seat" && lic.sku !== "pack" && lic.sku !== "pass" && lic.sku !== "field")) return null;
+    if (!lic || lic.expired || (lic.sku !== "seat" && lic.sku !== "pack" && lic.sku !== "pass" && lic.sku !== "trial" && lic.sku !== "field")) return null;
     if (lic.expiresAt && Date.now() > Number(lic.expiresAt)) return null;
     var left = daysLeft(lic);
-    var badge = lic.sku === "pack" ? "PACK" : (lic.sku === "field" ? "FIELD" : (lic.sku === "pass" ? "PASS" : "SEAT"));
+    var badge = lic.sku === "pack" ? "PACK" : (lic.sku === "field" ? "FIELD" : (lic.sku === "pass" ? "PASS" : (lic.sku === "trial" ? "TRIAL" : "SEAT")));
     var detail = lic.sku === "pack"
       ? "Shop pack · 5 phones · " + left
       : (lic.sku === "field"
         ? "Field monthly · this phone · " + left
-        : (lic.sku === "pass" ? "7-day pass · this phone · " + left : "1 seat · this phone · " + left));
+        : (lic.sku === "pass" ? "7-day pass · this phone · " + left : (lic.sku === "trial" ? "Free trial · this phone · " + left : "1 seat · this phone · " + left)));
     return { badge: badge, detail: detail };
   }
   window.WRAP911_PLAN_LABEL = planLabel;
@@ -213,6 +213,8 @@
       }
     } else if (lic.sku === "pass") {
       card.innerHTML = "<strong>7-Day Pass</strong><p>This phone is unlocked for 7 days from the purchase. It does not cover a second phone and it does not auto-renew.</p>";
+    } else if (lic.sku === "trial") {
+      card.innerHTML = "<strong>Free 7-day trial</strong><p>Every feature is open on this phone for 7 days from the day you started. No charge. When it ends, pick a Seat, Shop Pack, or 7-Day Pass on the Pricing screen.</p>";
     } else if (lic.sku === "field") {
       card.innerHTML = iosApp()
         ? "<strong>Field monthly</strong><p>This phone is unlocked month to month.</p>"
@@ -237,10 +239,10 @@
       else home.appendChild(card);
     }
     var lic = read();
-    if (lic && !lic.expired && (lic.sku === "seat" || lic.sku === "pack" || lic.sku === "pass" || lic.sku === "field")) return;
+    if (lic && !lic.expired && (lic.sku === "seat" || lic.sku === "pack" || lic.sku === "pass" || lic.sku === "trial" || lic.sku === "field")) return;
     if (lic && !lic.expired && lic.plan === "free" && !lic.expiresAt) { if (card.parentNode) card.parentNode.removeChild(card); return; }
     if (iosApp()) {
-      card.innerHTML = "<strong>7-Day Pass, Shop Pack, or Seat</strong><p>7-Day Pass is this phone for 7 days. Shop Pack is five phones for 12 months. Seat is this phone for 12 months. Buy with Apple on the Pricing screen. No account. Restore purchases is on the same screen.</p>";
+      card.innerHTML = "<strong>Try it free for 7 days</strong><p>New here? Start a free 7-day trial on the Pricing screen. After that, Seat is this phone for 12 months, Shop Pack is five phones for 12 months, and 7-Day Pass is this phone for 7 days. Buy with Apple on the Pricing screen. No account. Restore purchases is on the same screen.</p>";
       return;
     }
     if (window.WRAP911_SANDBOX_NO_CHECKOUT) {
