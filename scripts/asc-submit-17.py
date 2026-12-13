@@ -335,10 +335,19 @@ def verify_shots(vid):
 def submissions():
     return pages("reviewSubmissions", {"filter[app]": APP_ID, "limit": 20})
 
+def item_targets(iid):
+    rel = {}
+    for name in ("appStoreVersion", "inAppPurchaseVersion"):
+        s, p = call("GET", f"reviewSubmissionItems/{iid}/relationships/{name}")
+        d = p.get("data") if isinstance(p, dict) else None
+        if isinstance(d, dict) and d.get("id"): rel[name] = d["id"]
+    return rel
+
 def items(sub):
     out = []
     for x in pages(f"reviewSubmissions/{sub}/items", {"limit": 50}):
-        rel = {k: (v.get("data") or {}).get("id") for k, v in (x.get("relationships") or {}).items() if isinstance(v, dict) and v.get("data")}
+        rel = {k: (v.get("data") or {}).get("id") for k, v in (x.get("relationships") or {}).items() if isinstance(v, dict) and isinstance(v.get("data"), dict)}
+        if not rel: rel = item_targets(x["id"])
         out.append((x["id"], (x.get("attributes") or {}).get("state"), rel))
     return out
 
@@ -348,6 +357,8 @@ def add_item(sub, rel_name, rel_type, rid):
     print(f"add {rel_name} {rid} -> {s} {d[:300]}")
     return s in (200, 201) or ("already" in d.lower() and "another" not in d.lower())
 
+ADDED = {}
+
 def submit(vid):
     draft = None
     for r in submissions():
@@ -355,7 +366,9 @@ def submit(vid):
         its = items(r["id"]) if a.get("state") in ("READY_FOR_REVIEW", "UNRESOLVED_ISSUES") else []
         print(f"submission {r['id']} {a.get('state')} submitted {a.get('submittedDate')} items {[(i[1], i[2]) for i in its]}")
         if a.get("state") == "READY_FOR_REVIEW" and not a.get("submittedDate") and draft is None:
-            foreign = [i for i in its if vid not in str(i[2]) and TRIAL_VERSION not in str(i[2]) and TRIAL_IAP not in str(i[2])]
+            foreign = [i for i in its if i[2] and vid not in str(i[2]) and TRIAL_VERSION not in str(i[2]) and TRIAL_IAP not in str(i[2])]
+            unknown = [i for i in its if not i[2]]
+            if unknown and len(its) > 2: foreign = foreign or unknown
             if foreign:
                 print("draft has unrelated items; not using it"); continue
             draft = r
@@ -369,13 +382,27 @@ def submit(vid):
         for n in range(1, 7):
             have = items(sub)
             if any(rid in str(i[2]) for i in have): ok = True; break
-            if add_item(sub, rel_name, rel_type, rid): ok = True; break
+            if add_item(sub, rel_name, rel_type, rid):
+                ok = True; ADDED["v" if rel_name == "appStoreVersion" else "t"] = True; break
             print(f"{label}: attempt {n} failed; waiting 45s"); time.sleep(45)
         if not ok: stop(f"could not add {label} to the submission; nothing submitted")
     have = items(sub)
     print("draft items before submit:", [(i[1], i[2]) for i in have])
-    if not (any(vid in str(i[2]) for i in have) and any(TRIAL_VERSION in str(i[2]) or TRIAL_IAP in str(i[2]) for i in have)):
-        stop("draft is missing the version or the trial IAP; not submitting")
+    # Apple's item list often omits relationship ids; confirm each item by reading its relationship links.
+    found_v = found_t = False
+    for iid, st, rel in have:
+        s1, pv = call("GET", f"reviewSubmissionItems/{iid}/relationships/appStoreVersion")
+        s2, pt = call("GET", f"reviewSubmissionItems/{iid}/relationships/inAppPurchaseVersion")
+        idv = ((pv.get("data") or {}) if isinstance(pv.get("data"), dict) else {}).get("id")
+        idt = ((pt.get("data") or {}) if isinstance(pt.get("data"), dict) else {}).get("id")
+        print(f"item {iid} appStoreVersion {idv} inAppPurchaseVersion {idt}")
+        found_v = found_v or idv == vid or vid in str(rel)
+        found_t = found_t or idt == TRIAL_VERSION or TRIAL_VERSION in str(rel)
+    if not found_v or not found_t:
+        if len(have) == 2 and ADDED.get("v") and ADDED.get("t"):
+            print("relationship reads not available; both adds returned 201 and the draft has exactly 2 items")
+        else:
+            stop("draft is missing the version or the trial IAP; not submitting")
     for n in range(1, 5):
         s, p = call("PATCH", f"reviewSubmissions/{sub}", body={"data": {"type": "reviewSubmissions", "id": sub, "attributes": {"submitted": True}}})
         print(f"submit -> {s} {((p.get('data') or {}).get('attributes') or {}).get('state')}")
