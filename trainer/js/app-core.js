@@ -290,7 +290,7 @@
         plan: "locked",
         badge: "FREE",
         chipClass: "",
-        detail: "Free look is open. Pack $149 or seat $49 unlocks the rest on this phone."
+        detail: "Free look is open. Pack $149 or seat $24.99 unlocks the rest on this phone."
       };
     }
     /* Hotfix 2.6.4: Seat/Pack/Field licenses use the same label plan-fix.js paints on Home (was PRO here). */
@@ -461,7 +461,7 @@
     var clearBtn = $("btn-clear-license");
     if (el) {
       if (!lic) {
-        el.textContent = "No license — training is locked. Shop pack $149 (5 phones, 12 months) or seat $49 (this phone, 12 months). Buy on this same phone.";
+        el.textContent = "No license — training is locked. Shop pack $149 (5 phones, 12 months) or seat $24.99 (this phone, 12 months). Buy on this same phone.";
       } else if (lic.expired) {
         el.textContent = "License expired (" + lic.code + "). Buy again on this phone.";
       } else {
@@ -485,9 +485,9 @@
     var modeBanner = $("pricing-mode-banner");
     if (modeBanner) {
       if (cfg.stripeTestMode) {
-        modeBanner.innerHTML = "<strong>SANDBOX / TEST MODE</strong> — live checkout is off here. Pack $149 (5 seats, 12 months) · Seat $49 (1 tech, 12 months).";
+        modeBanner.innerHTML = "<strong>SANDBOX / TEST MODE</strong> — live checkout is off here. Pack $149 (5 seats, 12 months) · Seat $24.99 (1 tech, 12 months).";
       } else {
-        modeBanner.innerHTML = "<strong>Checkout</strong> — Pack $149 (5 seats, 12 months) · Seat $49 (1 tech, 12 months)" + (cfg.fieldSkuLive ? " · Field $29/mo" : "") + ". One-time for Pack and Seat.";
+        modeBanner.innerHTML = "<strong>Checkout</strong> — Pack $149 (5 seats, 12 months) · Seat $24.99 (1 tech, 12 months)" + (cfg.fieldSkuLive ? " · Field $29/mo" : "") + ". One-time for Pack and Seat.";
       }
     }
     var input = $("unlock-code");

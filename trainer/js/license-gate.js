@@ -141,7 +141,7 @@
 
   function wipePayCopy() {
     var locked = "That part is paid. Shop pack $149 or seat $49. Buy on this phone.";
-    var none = "No license. Shop pack $149 (5 phones, 12 months) or seat $49 (this phone). Buy on this same phone.";
+    var none = "No license. Shop pack $149 (5 phones, 12 months) or seat $24.99 (this phone). Buy on this same phone.";
     var chip = document.getElementById("plan-chip");
     if (chip && /LOCKED/i.test(chip.textContent || "")) chip.textContent = "FREE";
     var badge = document.getElementById("home-plan-badge");
@@ -151,7 +151,7 @@
     var fb = document.getElementById("unlock-feedback");
     if (fb && /forever|WRAP911-HOME|That section is locked/i.test(fb.textContent || "")) fb.textContent = locked;
     var detail = document.getElementById("home-plan-detail");
-    if (detail && /forever|WRAP911-HOME|Training is locked/i.test(detail.textContent || "")) detail.textContent = "Free look is open. Pack $149 or seat $49 unlocks the rest.";
+    if (detail && /forever|WRAP911-HOME|Training is locked/i.test(detail.textContent || "")) detail.textContent = "Free look is open. Pack $149 or seat $24.99 unlocks the rest.";
   }
 
   function hideCodeBlocks() {
@@ -255,7 +255,7 @@
     if (!list.querySelector(".teaser-paywall")) {
       var pay = document.createElement("div");
       pay.className = "card tap teaser-paywall";
-      pay.innerHTML = '<div class="photo-caption">More bay photos in the pack</div><div class="photo-meta">$149 pack · $49 seat · Tap to unlock</div>';
+      pay.innerHTML = '<div class="photo-caption">More bay photos in the pack</div><div class="photo-meta">$149 pack · $24.99 seat · Tap to unlock</div>';
       pay.addEventListener("click", goPay);
       list.appendChild(pay);
     }
@@ -276,7 +276,7 @@
     if (!list.querySelector(".teaser-paywall")) {
       var pay = document.createElement("div");
       pay.className = "card tap teaser-paywall";
-      pay.innerHTML = '<div class="card-title">Rest of the bay videos</div><div class="card-sub">Pack $149 (5 seats) · Seat $49 · Tap to unlock</div>';
+      pay.innerHTML = '<div class="card-title">Rest of the bay videos</div><div class="card-sub">Pack $149 (5 seats) · Seat $24.99 · Tap to unlock</div>';
       pay.addEventListener("click", goPay);
       list.appendChild(pay);
     }

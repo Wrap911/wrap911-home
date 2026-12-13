@@ -52,7 +52,7 @@
     return '' +
       '<div class="plan-row">' +
       '<div class="card default"><strong>W911-PACK · $149 one-time</strong><p>5 seats. 12 months. For a crew. Best value.</p><p><a href="?buy=pack"><button type="button">Buy the Shop Pack</button></a></p></div>' +
-      '<div class="card"><strong>W911-SEAT · $49 one-time</strong><p>1 tech. 12 months. One phone.</p><p><a href="?buy=seat">Buy 1 seat</a></p></div>' +
+      '<div class="card"><strong>W911-SEAT · $24.99 one-time</strong><p>1 tech. 12 months. One phone.</p><p><a href="?buy=seat">Buy 1 seat</a></p></div>' +
       field +
       '</div>' +
       '<p class="muted">One-time plans do not auto-renew. Pay with Stripe on the phone you will train on.</p>' +

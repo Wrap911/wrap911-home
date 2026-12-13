@@ -1,4 +1,4 @@
-/* Seat $49 is one phone. Shop pack $149 is five phones and a crew code. */
+/* Seat $24.99 is one phone. Shop pack $149 is five phones and a crew code. */
 (function () {
   var KEY = "wrap911_license";
   var PENDING = "wrap911_pending_plan";
@@ -218,14 +218,14 @@
     }
     if (stripeReturn) {
       var mail2 = (window.WRAP911_CONFIG && window.WRAP911_CONFIG.contactEmail) || "";
-      card.innerHTML = "<strong>Just paid?</strong><p>This return link does not unlock the trainer by itself. Email " + (mail2 ? "<a href=\"mailto:" + mail2 + "?subject=WRAP%20911%20unlock\">" + mail2 + "</a>" : "us") + " with your Stripe receipt and we send your unlock code.</p><p><a href=\"?buy=seat\">Buy 1 seat · $49</a> · <a href=\"?buy=pack\">Buy shop pack · $149</a></p>";
+      card.innerHTML = "<strong>Just paid?</strong><p>This return link does not unlock the trainer by itself. Email " + (mail2 ? "<a href=\"mailto:" + mail2 + "?subject=WRAP%20911%20unlock\">" + mail2 + "</a>" : "us") + " with your Stripe receipt and we send your unlock code.</p><p><a href=\"?buy=seat\">Buy 1 seat · $24.99</a> · <a href=\"?buy=pack\">Buy shop pack · $149</a></p>";
       return;
     }
     if (missed) {
-      card.innerHTML = "<strong>Checkout did not stick to this phone</strong><p>Start again from the buy button on this same phone. A shared return link does not open the trainer by itself.</p><p><a href=\"?buy=seat\">Buy 1 seat · $49</a> · <a href=\"?buy=pack\">Buy shop pack · $149</a></p>";
+      card.innerHTML = "<strong>Checkout did not stick to this phone</strong><p>Start again from the buy button on this same phone. A shared return link does not open the trainer by itself.</p><p><a href=\"?buy=seat\">Buy 1 seat · $24.99</a> · <a href=\"?buy=pack\">Buy shop pack · $149</a></p>";
       return;
     }
-    card.innerHTML = "<strong>Two different buys</strong><p>$49 unlocks this phone only. $149 unlocks this phone and gives you a crew code for four more.</p><p><a href=\"?buy=seat\">Buy 1 seat · $49</a> · <a href=\"?buy=pack\">Buy shop pack · $149</a></p>";
+    card.innerHTML = "<strong>Two different buys</strong><p>$24.99 unlocks this phone only. $149 unlocks this phone and gives you a crew code for four more.</p><p><a href=\"?buy=seat\">Buy 1 seat · $24.99</a> · <a href=\"?buy=pack\">Buy shop pack · $149</a></p>";
   }
 
   document.addEventListener("click", function (e) {
