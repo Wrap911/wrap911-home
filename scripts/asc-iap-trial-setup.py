@@ -437,7 +437,7 @@ def ensure_price(api: Asc, iap_id: str, target: Decimal) -> str:
 def ensure_iap_us_only(api: Asc, iap_id: str) -> str:
     status, current = api.request(
         "GET",
-        f"/v2/inAppPurchases/{iap_id}/inAppPurchaseAvailability?include=availableTerritories&limit[availableTerritories]=200",
+        f"/v2/inAppPurchases/{iap_id}/inAppPurchaseAvailability?include=availableTerritories&limit[availableTerritories]=50",
         ok=(200, 404),
     )
     if status == 200:
@@ -580,6 +580,11 @@ def upload_screenshot(api: Asc, iap_id: str, image: Path) -> str:
         print(f"screenshot already present on {iap_id} state={state.get('state')}")
         if state.get("state") in ("COMPLETE", "UPLOAD_COMPLETE"):
             return str(state.get("state"))
+        old_id = (existing.get("data") or {}).get("id")
+        if old_id:
+            # Our own earlier upload failed (wrong size). Remove it so a new one can be reserved.
+            dstatus, _ = api.request("DELETE", f"/v1/inAppPurchaseAppStoreReviewScreenshots/{old_id}", ok=(204, 404))
+            print(f"removed failed screenshot {old_id} status={dstatus}")
     data = image.read_bytes()
     checksum = hashlib.md5(data).hexdigest()
     status, reserved = api.request(
