@@ -6,8 +6,8 @@
      sandbox can never send a real card to live checkout. */
   var CFG = window.WRAP911_CONFIG || {};
   var TEST = CFG.stripeTestMode === true;
-  var SEAT_URL = TEST ? (CFG.stripeTestSeatLink || "") : (CFG.stripeSeatLink || "https://buy.stripe.com/eVq8wQ1EDc9643nanD9ws04");
-  var PACK_URL = TEST ? (CFG.stripeTestPackLink || "") : (CFG.stripePaymentLink || "https://buy.stripe.com/3cI6oI3ML8WU2ZjdzP9ws03");
+  var SEAT_URL = TEST ? (CFG.stripeTestSeatLink || "") : (CFG.stripeSeatLink || "https://buy.stripe.com/7sY3cw8312ywbvPfHX9ws06");
+  var PACK_URL = TEST ? (CFG.stripeTestPackLink || "") : (CFG.stripePaymentLink || "https://buy.stripe.com/14A4gA9752ywfM5gM19ws07");
   var FIELD_URL = CFG.fieldSkuLive ? (TEST ? (CFG.stripeTestFieldLink || "") : (CFG.stripeFieldLink || "")) : "";
   var YEAR = 365 * 86400000;
 
@@ -235,8 +235,8 @@
     var a = t.closest("a");
     if (!a) return;
     var href = a.getAttribute("href") || "";
-    if (/buy=pack/i.test(href) || /3cI6oI3ML8WU2ZjdzP9ws03/.test(href)) remember("pack");
-    if (/buy=seat/i.test(href) || /eVq8wQ1EDc9643nanD9ws04/.test(href)) remember("seat");
+    if (/buy=pack/i.test(href) || /3cI6oI3ML8WU2ZjdzP9ws03|14A4gA9752ywfM5gM19ws07/.test(href)) remember("pack");
+    if (/buy=seat/i.test(href) || /eVq8wQ1EDc9643nanD9ws04|7sY3cw8312ywbvPfHX9ws06/.test(href)) remember("seat");
   }, true);
 
   function arm() {
