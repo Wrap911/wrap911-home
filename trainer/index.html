@@ -77,7 +77,7 @@
       display:block; width:100%; max-width:100%; min-width:0; box-sizing:border-box; }
     #coach-file-input { overflow:hidden; text-overflow:ellipsis; }
     #coach-catalog-pick { text-overflow:ellipsis; }
-    /* Hotfix 2.6.1: pricing label/value spacing ("PLAN Free", "PRICE $149"). */
+    /* Hotfix 2.6.1: pricing label/value spacing ("PLAN Free", "PRICE $89.99"). */
     .price-example .ex-tag { display:inline-block; margin-right:.45rem; padding:.1rem .4rem; border-radius:6px;
       font-size:.7rem; letter-spacing:.08em; font-weight:700; background:rgba(255,176,0,.15); color:#ffb000; vertical-align:middle; }
     /* Hotfix 2.6.4: flashcard back (tip) stays hidden until the card is tapped (hub deck and module deck). */
@@ -187,7 +187,7 @@
     </details>
     <details class="home-secondary" id="home-pricing-collapse">
       <summary>Unlock & pricing</summary>
-      <div class="plan-status-card" id="home-plan-status"><span class="plan-badge" id="home-plan-badge">Free</span><p class="plan-status-detail" id="home-plan-detail">Pack $149</p></div>
+      <div class="plan-status-card" id="home-plan-status"><span class="plan-badge" id="home-plan-badge">Free</span><p class="plan-status-detail" id="home-plan-detail">Pack $89.99</p></div>
       <div class="card tap" id="goto-pricing" role="button" tabindex="0"><div class="card-body"><div class="card-title">Pricing & unlock</div></div></div>
     </details>
   </section>
@@ -341,7 +341,7 @@
     <div class="quiz-feedback" id="problem-upload-fb"></div>
     <div id="problem-upload-wrap"></div>
   </section>
-  <section id="screen-pricing" class="screen"><h1>Pricing</h1><p class="lead">Shop Pack $149 one-time (5 seats, 12 months) · Seat $49 one-time (1 tech, 12 months).</p><p class="example-banner" id="pricing-mode-banner"></p><div id="pricing-plans" class="pricing-plans"></div><div id="stripe-link-wrap" class="hidden"><button type="button" id="btn-stripe-pay">Buy shop pack · $149</button> <a href="?buy=seat" id="btn-stripe-seat" class="buy-seat-cta">Buy 1 seat · $49</a></div><div class="unlock-box"><input type="text" id="unlock-code" placeholder="Unlock code" autocomplete="off"><button type="button" id="btn-unlock">Unlock</button></div><div class="quiz-feedback" id="unlock-feedback"></div><div class="card license-card" id="license-status-card"><p id="license-status-text"></p><button type="button" class="secondary hidden" id="btn-clear-license">Clear license</button></div></section>
+  <section id="screen-pricing" class="screen"><h1>Pricing</h1><p class="lead">Shop Pack $89.99 one-time (5 seats, 12 months) · Seat $24.99 one-time (1 tech, 12 months).</p><p class="example-banner" id="pricing-mode-banner"></p><div id="pricing-plans" class="pricing-plans"></div><div id="stripe-link-wrap" class="hidden"><button type="button" id="btn-stripe-pay">Buy shop pack · $89.99</button> <a href="?buy=seat" id="btn-stripe-seat" class="buy-seat-cta">Buy 1 seat · $24.99</a></div><div class="unlock-box"><input type="text" id="unlock-code" placeholder="Unlock code" autocomplete="off"><button type="button" id="btn-unlock">Unlock</button></div><div class="quiz-feedback" id="unlock-feedback"></div><div class="card license-card" id="license-status-card"><p id="license-status-text"></p><button type="button" class="secondary hidden" id="btn-clear-license">Clear license</button></div></section>
   <section id="screen-coach" class="screen"><button type="button" class="back-link" id="btn-back-coach">← Back to home</button><h1>WRAP 911 Coach</h1><p class="doctor-entry"><button type="button" class="secondary" id="goto-problem-doctor-coach">Problem Doctor</button> Photo or short video of a vinyl problem.</p><div class="coach-chat" id="coach-chat-log"></div><div class="coach-compose"><textarea id="coach-input" rows="2" placeholder="Ask about a wrap step or vehicle part…"></textarea><button type="button" id="coach-send">Send</button></div><div class="coach-prompts"><button type="button" class="chip" data-coach-prompt="Where do I start?">Where do I start?</button><button type="button" class="chip" data-coach-prompt="Prep">Prep</button><button type="button" class="chip" data-coach-prompt="Rivets">Rivets</button><button type="button" class="chip" data-coach-prompt="Recesses">Recesses</button><button type="button" class="chip" data-coach-prompt="Seams">Seams</button><button type="button" class="chip" data-coach-prompt="Doors">Doors</button><button type="button" class="chip" data-coach-prompt="Post-heat">Post-heat</button><button type="button" class="chip" data-coach-prompt="QC">QC</button></div><div class="card coach-media-panel hidden" hidden><input type="file" id="coach-file-input" accept="image/*,video/*"><select id="coach-catalog-pick"></select><button type="button" id="coach-auto-cat">Auto-categorize</button></div><div id="coach-result-card" class="card coach-result hidden"></div></section>
   <section id="screen-about" class="screen" aria-label="About WRAP 911">
     <button type="button" class="back-link" id="btn-back-about">← Back to home</button>

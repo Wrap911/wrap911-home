@@ -431,7 +431,7 @@
       var fb = $("unlock-feedback");
       if (fb) {
         fb.className = "quiz-feedback bad";
-        fb.textContent = "That clip is in the pack. Pack $149 or seat $49.";
+        fb.textContent = "That clip is in the pack. Pack $89.99 or seat $24.99.";
       }
       c.showScreen("pricing");
       return;

@@ -316,7 +316,7 @@
 
   /* ---------- Lesson detail + 3Q quiz ---------- */
   function lessonUnlockCopy() {
-    return "That lesson is in the pack. Free look has 3 sample lessons. Pack $149 (5 seats) or seat $49.";
+    return "That lesson is in the pack. Free look has 3 sample lessons. Pack $89.99 (5 seats) or seat $24.99.";
   }
   function setLessonTeaser(on, lesson) {
     var screen = $("screen-lesson");
@@ -506,7 +506,7 @@
     }
     if (practiceLocked(id)) {
       var pfb = $("unlock-feedback");
-      if (pfb) { pfb.className = "quiz-feedback bad"; pfb.textContent = "That practice drill is in the pack. Free look has 2 practice drills. Pack $149 (5 seats) or seat $49."; }
+      if (pfb) { pfb.className = "quiz-feedback bad"; pfb.textContent = "That practice drill is in the pack. Free look has 2 practice drills. Pack $89.99 (5 seats) or seat $24.99."; }
       if (c && c.showScreen) c.showScreen("pricing");
       return;
     }

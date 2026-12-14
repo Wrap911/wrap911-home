@@ -637,7 +637,7 @@ input, select, textarea {
 .plan-chip { color: #fff; background: #ff2d8c; border-color: #ff2d8c; }
 
 
-/* 2.7.8: Seat $49 buy was a dark .secondary button nested inside an inline link, so on a phone it sat
+/* 2.7.8: Seat $24.99 buy was a dark .secondary button nested inside an inline link, so on a phone it sat
    behind the unlock box and read as missing. Now a full-width CTA under the Pack button. */
 #stripe-link-wrap { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.8rem 0 1rem; }
 #stripe-link-wrap.hidden { display: none; }

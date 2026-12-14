@@ -1,6 +1,6 @@
 /* WRAP 911 Trainer — shop config (LIVE)
-   Offer lock (pack-first): W911-PACK $149 one-time (5 seats, 12 months, default sell)
-   · W911-SEAT $49 one-time (1 tech, 12 months). Field monthly plan is retired and hidden (fieldSkuLive false).
+   Offer lock (pack-first): W911-PACK $89.99 one-time (5 seats, 12 months, default sell)
+   · W911-SEAT $24.99 one-time (1 tech, 12 months). Field monthly plan is retired and hidden (fieldSkuLive false).
    Lead CTA (2026-11-25): the App Store page (appStoreUrl). Stripe stays as the web checkout.
    Free look: rules, Coach, 14 shop photos, 8 sample videos, 3 sample lessons.
    Live: stripeTestMode false, live Payment Links. Pack/Seat links return to /trainer/?session_id={CHECKOUT_SESSION_ID};
@@ -15,10 +15,10 @@ window.WRAP911_CONFIG = {
   brands: ["3M", "Avery Dennison", "BriteLine"],
   version: "2.9.4",
   defaultSku: "W911-PACK",
-  proPriceUsd: 149,
-  proPriceLabel: "W911-PACK $149",
-  seatPriceUsd: 49,
-  seatPriceLabel: "W911-SEAT $49 one-time",
+  proPriceUsd: 89.99,
+  proPriceLabel: "W911-PACK $89.99",
+  seatPriceUsd: 24.99,
+  seatPriceLabel: "W911-SEAT $24.99 one-time",
   fieldPriceUsd: 29,
   fieldPriceLabel: "W911-FIELD $29/mo",
   /* Field plan is retired (off since 2026-09-27). Keep false; it hides Field everywhere in the app. */
@@ -27,8 +27,8 @@ window.WRAP911_CONFIG = {
   audience: "other-shops-first",
   aiEndpoint: "https://wrap911-coach-proxy.wrap911.workers.dev",
   hostedUrl: "https://wrap911.github.io/wrap911-home",
-  stripePaymentLink: "https://buy.stripe.com/3cI6oI3ML8WU2ZjdzP9ws03",
-  stripeSeatLink: "https://buy.stripe.com/eVq8wQ1EDc9643nanD9ws04",
+  stripePaymentLink: "https://buy.stripe.com/14A4gA9752ywfM5gM19ws07",
+  stripeSeatLink: "https://buy.stripe.com/7sY3cw8312ywbvPfHX9ws06",
   stripeFieldLink: "https://buy.stripe.com/fZueVe5UT6OM9nH2Vb9ws05",
   stripeTestMode: false,
   shopPhoneOpen: false,
@@ -70,14 +70,14 @@ window.WRAP911_CONFIG = {
     {
       id: "w911-pack",
       name: "W911-PACK (default)",
-      priceExample: "$149",
+      priceExample: "$89.99",
       status: "locked-price",
       blurb: "Full trainer for the crew. 5 seats, 12 months, one-time. All lessons, photos, Problems, videos, drills, jobs, and calculator. This is the default sell."
     },
     {
       id: "w911-seat",
       name: "W911-SEAT",
-      priceExample: "$49 one-time",
+      priceExample: "$24.99 one-time",
       status: "locked-price",
       blurb: "One tech, 12 months, one-time. Same library as the pack."
     }
