@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="css/field-bg.css?v=bg1calc">
   <link rel="stylesheet" href="css/polish.css?v=295beginner">
   <!-- 2.6.2 perf: app-core.js is injected later by app.js; preload so it downloads in parallel -->
-  <link rel="preload" href="js/app-core.min.js?v=295beginner" as="script">
+  <link rel="preload" href="js/app-core.js?v=295beginner" as="script">
   <style>
     .passion-note { margin: 0 0 0.9rem; padding: 0.75rem 0.85rem; border-radius: 12px; background: rgba(255,176,0,.08); box-shadow: inset 3px 0 0 #ffb000; }
     .passion-note strong { display: block; letter-spacing: .08em; text-transform: uppercase; color: #ffb000; font-size: 0.78rem; margin-bottom: 0.35rem; }
@@ -129,6 +129,16 @@
       <div class="gamify-stat"><span class="gamify-val" id="home-streak">0</span><span class="gamify-lbl">Day streak</span></div>
       <div class="gamify-stat"><span class="gamify-val" id="home-drills-done">0</span><span class="gamify-lbl">Drills done</span></div>
     </div>
+    <div class="card" id="first-session-card" style="border: 2px solid #ffb000; margin: 1rem 0;" hidden>
+      <div class="card-body">
+        <div class="card-title" id="first-session-title">Got a wrap problem?</div>
+        <div class="card-sub" id="first-session-sub">Get help with wrinkles, lifting, rivets, recesses and more.</div>
+        <p class="muted" id="first-session-note" style="margin:0.4rem 0 0.6rem">No purchase required for your free daily diagnosis.</p>
+        <button type="button" id="first-session-doctor" class="primary">Try Problem Doctor — Free</button>
+        <button type="button" id="first-session-learn" class="secondary" style="margin-left:0.4rem">Browse free lessons</button>
+        <button type="button" id="first-session-dismiss" class="secondary" style="margin-left:0.4rem">Dismiss</button>
+      </div>
+    </div>
     <div class="home-progress" id="home-progress-wrap">
       <div class="home-progress-label" id="home-progress-label">0% overall</div>
       <div class="home-progress-track"><div class="home-progress-fill" id="home-progress-fill"></div></div>
@@ -142,7 +152,7 @@
     </div>
     <div class="home-primary" id="home-primary-actions">
       <div class="card tap primary-action" id="goto-learn-job" role="button" tabindex="0">
-        <div class="card-body"><div class="card-title">Learn a job</div><div class="card-sub">Vehicles · Interior</div></div>
+        <div class="card-body"><div class="card-title">Learn</div><div class="card-sub">Lessons by job type</div></div>
       </div>
       <div class="card tap primary-action" id="goto-coach" role="button" tabindex="0">
         <div class="card-body"><div class="card-title">Ask Coach</div></div>
@@ -162,11 +172,6 @@
         <source src="media/tips/recess-lift-quick-tip.mp4" type="video/mp4">
       </video>
     </section>
-    <div class="home-job-types hidden" id="home-job-types">
-      <h2>Job types</h2>
-      <div class="job-type-grid" id="job-type-grid"></div>
-      <button type="button" class="secondary" id="btn-hide-job-types">Hide job types</button>
-    </div>
     <div id="home-nav-cards" class="home-nav-grid hidden"></div>
     <div class="card tap hidden" id="goto-photo-fix" role="button" tabindex="0" hidden>
       <div class="card-body"><div class="card-title">Photo Fix</div><div class="card-sub">Photo or short video of the vinyl problem, then a diagnosis and a fix</div></div>
@@ -404,14 +409,14 @@
   <script src="js/data_extra.min.js?v=296story"></script>
   <script src="js/problems-db.min.js?v=285min"></script>
   <script src="js/labels-fix.min.js?v=296story"></script>
-  <script src="js/app_extra.min.js?v=295beginner"></script>
+  <script src="js/app_extra.js?v=295beginner"></script>
   <script src="js/problem-upload.min.js?v=293polish"></script>
   <script src="js/coach.min.js?v=285min"></script>
   <script src="js/app.min.js?v=295beginner"></script>
   <script src="js/video-fix.min.js?v=293polish"></script>
   <script src="js/license-gate.min.js?v=296story"></script>
   <script src="js/captions-fix.min.js?v=296story"></script>
-  <script src="js/jobs-trim.min.js?v=291sf"></script>
+  <script src="js/jobs-trim.js?v=291sf"></script>
   <script src="js/photos-unique.min.js?v=296story"></script>
   <script src="js/practice-fix.min.js?v=285min"></script>
   <script src="js/about.min.js?v=296story"></script>
@@ -440,5 +445,6 @@
     } catch (e) {}
   })();
   </script>
+  <script src="js/growth.js?v=1"></script>
 </body>
 </html>

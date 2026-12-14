@@ -570,7 +570,12 @@
       pending = session.frames.slice();
       pendingMeta = session.meta;
       showThumbs(pending, pendingMeta);
-      if (session.result) paint(session.result);
+      if (session.result) {
+        paint(session.result);
+        if (window.WRAP911_GROWTH && typeof window.WRAP911_GROWTH.recordSuccess === "function") {
+          window.WRAP911_GROWTH.recordSuccess();
+        }
+      }
       syncSubmit();
     }
   }
