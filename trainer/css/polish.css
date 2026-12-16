@@ -247,3 +247,8 @@ button.w9-clear { background: #3a2636 !important; }
 .lesson-teaser .muted { margin: 0 0 0.7rem; }
 #lesson-teaser-unlock { margin-top: 0.4rem; width: 100%; }
 #screen-lesson.is-teaser .lesson-full { display: none; }
+
+/* Preview fix: workflow phase tag rendered as a small pill instead of plain stray text */
+.type-pill { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #ffb000; border: 1px solid rgba(255,176,0,.55); vertical-align: middle; }
+/* Preview fix: photo detail cards do not show the raw scene description */
+#photo-visual { display: none !important; }

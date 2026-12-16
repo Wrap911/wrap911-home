@@ -269,7 +269,7 @@ window.WRAP911_DATA.trainingLessons = [
   {
     "id": "bt-swing-door",
     "vehicleId": "box-truck",
-    "title": "Swing Door Workflow",
+    "title": "Cab Door Workflow",
     "goal": "Graphic lines up across both doors. Hinge cuts are clean. Doors slam without lift.",
     "timeBox": "45 min per door pair (starting target — set your own)",
     "badgeId": "badge-bt-swing",
@@ -1521,7 +1521,7 @@ window.WRAP911_DATA.workflowSteps = {
       "id": "btw-qc",
       "title": "Post-Heat & QC",
       "type": "Post-Heat",
-      "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
+      "media": "",
       "instructions": "Post-heat edges and rivets per TDS. Walk for tents/silvering. Door cycle. Photo for job ticket.",
       "tools": [
         "Heat tool",

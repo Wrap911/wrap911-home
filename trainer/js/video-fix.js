@@ -15,7 +15,7 @@
       if (links) host.insertBefore(p, links);
       else host.appendChild(p);
     }
-    if (btn) btn.hidden = false;
+    if (btn) btn.hidden = true;
   }
 
   function youtubeId(src) {

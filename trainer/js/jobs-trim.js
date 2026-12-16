@@ -67,7 +67,7 @@
     var sub = document.querySelector("#goto-learn-job .card-sub");
     var d = window.WRAP911_DATA;
     if (sub && d && d.vehicles && d.vehicles.length) {
-      sub.textContent = d.vehicles.map(function (v) { return v.title; }).join(" · ");
+      sub.textContent = "All lessons";
     }
   }
 
