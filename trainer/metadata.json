@@ -58,7 +58,7 @@
   },
   "freeLook": {
    "lessons": [
-    "bt-rivet-mastery",
+    "tr-rivet-rows",
     "van-deep-recess",
     "sf-wet-install"
    ],
@@ -144,62 +144,6 @@
  ],
  "lessons": [
   {
-   "id": "bt-rivet-mastery",
-   "title": "Rivet Mastery",
-   "category": "box-truck",
-   "access": "free",
-   "goal": "One rivet row seated head by head. No tents or silvering after cool-down.",
-   "timeBox": "30 min drill: one rivet row on a scrap panel (starting target \u2014 set your own)",
-   "tools": 5,
-   "steps": 5,
-   "quiz": 3,
-   "media": {
-    "path": "media/videos/trailer/wrapping-around-trailer-marking-light.jpg",
-    "local": true,
-    "live": true
-   },
-   "failPhoto": null,
-   "passPhoto": null,
-   "missing": [
-    "failPhoto",
-    "passPhoto"
-   ],
-   "related": {
-    "vehicle": "box-truck",
-    "practice": "prac-rivet",
-    "badge": "badge-bt-rivet",
-    "video": "v-mid-6788"
-   }
-  },
-  {
-   "id": "bt-oversized-panels",
-   "title": "Oversized Panel Handling",
-   "category": "box-truck",
-   "access": "paid",
-   "goal": "Hang one tall panel level with two people. Nobody stretches off a ladder.",
-   "timeBox": "45 min, two techs (starting target \u2014 set your own)",
-   "tools": 5,
-   "steps": 5,
-   "quiz": 3,
-   "media": {
-    "path": "media/photos/gallery/magenta-box-corner-tuck-top-lip.jpg",
-    "local": true,
-    "live": true
-   },
-   "failPhoto": null,
-   "passPhoto": null,
-   "missing": [
-    "failPhoto",
-    "passPhoto"
-   ],
-   "related": {
-    "vehicle": "box-truck",
-    "practice": "prac-panel-align",
-    "badge": "badge-bt-panels",
-    "video": "v-mid-8962"
-   }
-  },
-  {
    "id": "bt-rollup-door",
    "title": "Class C RV Panel Walkaround",
    "category": "rv-bus",
@@ -225,34 +169,6 @@
     "practice": "prac-seam",
     "badge": "badge-bt-rollup",
     "video": "v-mid-1039"
-   }
-  },
-  {
-   "id": "bt-swing-door",
-   "title": "Cab Door Workflow",
-   "category": "box-truck",
-   "access": "paid",
-   "goal": "Graphic lines up across both doors. Hinge cuts are clean. Doors slam without lift.",
-   "timeBox": "45 min per door pair (starting target \u2014 set your own)",
-   "tools": 4,
-   "steps": 5,
-   "quiz": 3,
-   "media": {
-    "path": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
-    "local": true,
-    "live": false
-   },
-   "failPhoto": null,
-   "passPhoto": null,
-   "missing": [
-    "failPhoto",
-    "passPhoto"
-   ],
-   "related": {
-    "vehicle": "box-truck",
-    "practice": "prac-seam",
-    "badge": "badge-bt-swing",
-    "video": "v-named-architectural-wrap-cutting-a-1otK4E"
    }
   },
   {
@@ -705,44 +621,6 @@
  ],
  "workflows": [
   {
-   "id": "box-truck",
-   "title": "Box Truck",
-   "category": "workflow",
-   "access": "paid",
-   "summary": "Rivet fields, oversized panels, roll-up and swing doors.",
-   "steps": [
-    {
-     "id": "btw-prep",
-     "title": "Prep & Cleaning"
-    },
-    {
-     "id": "btw-measure",
-     "title": "Panel Measurement"
-    },
-    {
-     "id": "btw-side",
-     "title": "Side Panel Install"
-    },
-    {
-     "id": "btw-rivets",
-     "title": "Rivet Row Install"
-    },
-    {
-     "id": "btw-rear",
-     "title": "Rear Door Workflow"
-    },
-    {
-     "id": "btw-qc",
-     "title": "Post-Heat & QC"
-    }
-   ],
-   "lessons": [
-    "bt-rivet-mastery",
-    "bt-oversized-panels",
-    "bt-swing-door"
-   ]
-  },
-  {
    "id": "van",
    "title": "Van",
    "category": "workflow",
@@ -905,7 +783,6 @@
    "checklist": 5,
    "quiz": 3,
    "lessons": [
-    "bt-rivet-mastery",
     "tr-rivet-rows",
     "fl-qc"
    ]
@@ -924,7 +801,6 @@
    "quiz": 3,
    "lessons": [
     "bt-rollup-door",
-    "bt-swing-door",
     "van-rear-hinge",
     "sf-perf-film",
     "tr-door-hinge"
@@ -943,7 +819,6 @@
    "checklist": 5,
    "quiz": 3,
    "lessons": [
-    "bt-oversized-panels",
     "van-sliding-door",
     "van-roof-safety",
     "sf-multipane",
@@ -2003,24 +1878,9 @@
  ],
  "badges": [
   {
-   "id": "badge-bt-rivet",
-   "title": "Rivet Master",
-   "lessonId": "bt-rivet-mastery"
-  },
-  {
-   "id": "badge-bt-panels",
-   "title": "Panel Handler",
-   "lessonId": "bt-oversized-panels"
-  },
-  {
    "id": "badge-bt-rollup",
    "title": "Class C Walkaround",
    "lessonId": "bt-rollup-door"
-  },
-  {
-   "id": "badge-bt-swing",
-   "title": "Swing Door Pro",
-   "lessonId": "bt-swing-door"
   },
   {
    "id": "badge-bt-prep",
@@ -2434,7 +2294,7 @@
     "live": true
    },
    "related": {
-    "lesson": "bt-rivet-mastery",
+    "lesson": "tr-rivet-rows",
     "workflowStep": "tw-rivets",
     "practice": "prac-rivet"
    }
@@ -3665,15 +3525,15 @@
  ],
  "counts": {
   "modules": 8,
-  "lessons": 20,
+  "lessons": 17,
   "lessonsFree": 3,
-  "workflows": 6,
-  "workflowSteps": 25,
+  "workflows": 5,
+  "workflowSteps": 19,
   "practice": 4,
   "photoLessons": 72,
   "photoLessonsFree": 14,
   "problemLessons": 8,
-  "badges": 24,
+  "badges": 21,
   "videos": 67,
   "videosFree": 8,
   "videosShownInApp": 33,

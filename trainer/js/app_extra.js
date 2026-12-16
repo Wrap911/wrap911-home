@@ -773,7 +773,7 @@
         card.setAttribute("tabindex", "0");
         card.innerHTML =
           '<div class="card-icon">' + escapeHtml(v ? v.icon : "📋") + "</div>" +
-          '<div class="card-body"><div class="card-title">' + escapeHtml((v ? v.title : job.jobType) + " — " + (job.coverage || "Job")) + "</div>" +
+          '<div class="card-body"><div class="card-title">' + escapeHtml((v ? v.title : "Job") + " — " + (job.coverage || "Job")) + "</div>" +
           '<div class="card-sub">' + escapeHtml(job.materialBrand || "") + (job.completed ? " · Done" : " · In progress") + "</div>" +
           '<span class="badge">Edit</span></div>';
         card.addEventListener("click", function () { openJobEdit(job.id); });
@@ -796,7 +796,7 @@
         updatedAt: Date.now(),
         workflowDone: {},
         materialBrand: "3M",
-        jobType: "box-truck",
+        jobType: "van",
         coverage: "Partial sides + rear"
       });
     }

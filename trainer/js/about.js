@@ -35,7 +35,7 @@
       '<h2>Built by an installer</h2>' +
       '<p>Right after I finished training, my trainer took another job, and suddenly I was on my own with installs I wasn\'t ready for. I ruined vinyl, wasted money, and had nobody to call when things went wrong. Every lesson came the hard way, through my own mistakes. I built WRAP 911 so you don\'t have to learn it alone.</p>' +
       '<h2>Trains the jobs that walk in</h2>' +
-      '<ul><li>Box trucks and trailers: rivets, seams, rollup doors.</li>' +
+      '<ul><li>Trailers: rivets, seams, rollup doors.</li>' +
       '<li>Vans and fleet: deep recesses, handles, lights.</li>' +
       '<li>Walls, storefront glass, cabinets.</li></ul>' +
       '<h2>Real bay footage</h2>' +

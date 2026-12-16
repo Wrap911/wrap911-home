@@ -154,9 +154,8 @@
 
   /* Hotfix 2.6.5: vehicles with a complete workflow, in list order. rv-bus steps use the list schema
      ({title, media, steps[]}); app_extra.js renders that as a checklist. */
-  var OPEN_VEHICLES = ["box-truck", "van", "trailer", "rv-bus", "fleet", "storefront"];
+  var OPEN_VEHICLES = ["van", "trailer", "rv-bus", "fleet", "storefront"];
   var VEH_LABEL = {
-    "box-truck": { title: "Box Truck", summary: "Rivet fields, oversized panels, roll-up and swing doors." },
     storefront: { title: "Storefront", summary: "Walls, cabinets, glass, fixtures." }
   };
   window.WRAP911_OPEN_VEHICLES = OPEN_VEHICLES.slice();

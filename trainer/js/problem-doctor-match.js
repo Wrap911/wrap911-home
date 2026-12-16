@@ -115,8 +115,8 @@
   }
 
   /* Rivet reads show only vehicle, trailer, and rivet items (no storefront, wall, prep, or QC clips). */
-  var VEHICLE_IDS = { "box-truck": 1, van: 1, trailer: 1, "rv-bus": 1, fleet: 1 };
-  var VEHICLE_CATS = { van: 1, fleet: 1, trailer: 1, "rv/bus": 1, "box truck": 1 };
+  var VEHICLE_IDS = { van: 1, trailer: 1, "rv-bus": 1, fleet: 1 };
+  var VEHICLE_CATS = { van: 1, fleet: 1, trailer: 1, "rv/bus": 1 };
   function rivetText(text) { return /\brivets?\b/.test(norm(text)); }
   function vehicleLesson(lesson) {
     return !!VEHICLE_IDS[String(lesson.vehicleId || "").toLowerCase()] || rivetText(lesson.title);
@@ -127,7 +127,7 @@
 
   /* Surface words (bumper, recess, rivet...) decide what fits. A clip that only shares a process word
      (post-heat, seam, panel) with the answer is a weak match and is dropped. */
-  var SURFACE = /bumper|fascia|recess|pocket|taillight|liftgate|plate|rivet|channel|corrugat|roll ?up|door|hinge|mirror|handle|glass|window|storefront|wall|cabinet|cubby|trailer|box truck|van|hood|roof|fender|pillar|marker|emblem|tailgate/;
+  var SURFACE = /bumper|fascia|recess|pocket|taillight|liftgate|plate|rivet|channel|corrugat|roll ?up|door|hinge|mirror|handle|glass|window|storefront|wall|cabinet|cubby|trailer|van|hood|roof|fender|pillar|marker|emblem|tailgate/;
   var MIN_SCORE = 20;
   function surfaceKeys(pack) {
     var out = [];

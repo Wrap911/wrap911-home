@@ -42,7 +42,7 @@ window.WRAP911_CONFIG = {
   freePhotoSamples: 14,
   freeVideoSamples: 8,
   /* Lessons open on the free look. Empty array = every lesson open. */
-  freeLessonIds: ["bt-rivet-mastery", "van-deep-recess", "sf-wet-install"],
+  freeLessonIds: ["tr-rivet-rows", "van-deep-recess", "sf-wet-install"],
   /* Hotfix 2.6.1: ONE list of screens a free phone may open. app-core.js showScreen and
      license-gate.js both read this. Paid content inside stays gated (photo cap, video cap,
      lesson lock, practice lock, game rounds). module, scenarios, flashcards, jobs, calc, badges stay paid. */
