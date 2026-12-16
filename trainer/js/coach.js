@@ -695,7 +695,7 @@
         if (hit.kind === "video") {
           lines.push("• Video: " + hit.item.title + " (" + hit.item.category + " / " + hit.item.subcategory + ")");
         } else if (hit.kind === "lesson") {
-          lines.push("• Lesson: " + hit.item.title + (hit.item.id ? " [" + hit.item.id + "]" : ""));
+          lines.push("• Lesson: " + hit.item.title);
         } else {
           lines.push("• Photo lesson: " + hit.item.title);
         }
@@ -1218,7 +1218,7 @@
          fallback prefix so the tech knows they are on local SOP — do not silently swap. */
       function finishLocal(reason) {
         var localReply = answer(q);
-        var header = "— Local SOP fallback —";
+        var header = "Live coach is offline. Here's what the trainer has on this.";
         var prefix = reason
           ? reason + "\n\n" + header + "\n\n"
           : header + "\n\n";
@@ -1236,7 +1236,7 @@
       answerCloud(q)
         .then(function (cloudReply) {
           if (!cloudReply) {
-            finishLocal("Cloud coach returned nothing.");
+            finishLocal("");
             return;
           }
           var liveReply = "Live Grok:\n\n" + cloudReply;
@@ -1245,11 +1245,7 @@
           pushHistory("assistant", cloudReply);
         })
         .catch(function (err) {
-          var msg =
-            "Live AI unreachable (" +
-            (err && err.message ? err.message : String(err)) +
-            "). Using local SOP library.";
-          finishLocal(msg);
+          finishLocal("");
         });
       return true;
     } catch (err2) {

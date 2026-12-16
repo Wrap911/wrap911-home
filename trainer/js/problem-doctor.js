@@ -543,7 +543,7 @@
     }).catch(function (err) {
       done();
       var timedOut = err && err.name === "AbortError";
-      say("bad", timedOut ? "The read took too long. Try again." : "The phone lost the connection. Try again.");
+      say("bad", timedOut ? "The read took too long. Try again." : "Could not reach the AI service. Try again.");
       syncSubmit();
     });
   }
@@ -570,7 +570,12 @@
       pending = session.frames.slice();
       pendingMeta = session.meta;
       showThumbs(pending, pendingMeta);
-      if (session.result) paint(session.result);
+      if (session.result) {
+        paint(session.result);
+        if (window.WRAP911_GROWTH && typeof window.WRAP911_GROWTH.recordSuccess === "function") {
+          window.WRAP911_GROWTH.recordSuccess();
+        }
+      }
       syncSubmit();
     }
   }
