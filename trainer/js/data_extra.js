@@ -3,12 +3,6 @@
   if (!window.WRAP911_DATA) window.WRAP911_DATA = {};
 window.WRAP911_DATA.vehicles = [
   {
-    "id": "box-truck",
-    "title": "Box Truck",
-    "icon": "🚛",
-    "summary": "Rivet fields, oversized panels, roll-up and swing doors."
-  },
-  {
     "id": "van",
     "title": "Van",
     "icon": "🚐",
@@ -62,142 +56,6 @@ window.WRAP911_DATA.brands = [
   "BriteLine"
 ];
 window.WRAP911_DATA.trainingLessons = [
-  {
-    "id": "bt-rivet-mastery",
-    "vehicleId": "box-truck",
-    "title": "Rivet Mastery",
-    "goal": "One rivet row seated head by head. No tents or silvering after cool-down.",
-    "timeBox": "30 min drill: one rivet row on a scrap panel (starting target — set your own)",
-    "badgeId": "badge-bt-rivet",
-    "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
-    "mediaType": "photo",
-    "practiceId": "prac-rivet",
-    "keyTechniques": [
-      "Identify rivet/weld lines before final commitment",
-      "Warm film per product TDS — never invent a temperature",
-      "Set each rivet individually: press and purge air around the head",
-      "Work from the flat into the seam; do not force a whole row in one stretch"
-    ],
-    "tools": [
-      "Felt/soft squeegee",
-      "Foam pad or rivet brush",
-      "Heat gun or torch (stable base)",
-      "Knifeless tape / fresh blades",
-      "IPA & microfiber"
-    ],
-    "commonMistakes": [
-      "Leaving film bridged over rivets (tents that lift)",
-      "Scorching film with held heat instead of following TDS",
-      "Stretching the entire rivet field in one heroic pull"
-    ],
-    "steps": [
-      "Prep and mark rivet rows; confirm film is 3M, Avery Dennison, or BriteLine cast suitable for commercial sides.",
-      "Glass the flat field first; leave rivet lines staged, not crushed.",
-      "Soften film per the exact product TDS, then set rivets one by one.",
-      "Post-heat edges and rivets so the film remembers the shape.",
-      "QC: walk the row for tents, silvering, and dirty bases."
-    ],
-    "quiz": [
-      {
-        "q": "Why articulate film around each rivet instead of bridging?",
-        "choices": [
-          "Bridging tents over rivet heads, trapping air and raising lift risk.",
-          "Bridging uses less film and hides the rivet completely.",
-          "Rivets never need attention on box trucks."
-        ],
-        "answer": 0
-      },
-      {
-        "q": "What heat guidance should you follow for rivet work?",
-        "choices": [
-          "Use one fixed heat number for every brand.",
-          "Follow the film maker's TDS for the exact 3M, Avery Dennison, or BriteLine product.",
-          "Hold the torch until the film looks melted and glossy."
-        ],
-        "answer": 1
-      },
-      {
-        "q": "Correct rivet-setting approach?",
-        "choices": [
-          "Stretch the whole row once, then ignore individual heads.",
-          "Warm, press, and purge air around each rivet head individually.",
-          "Pierce every rivet with the knife so air escapes through holes."
-        ],
-        "answer": 1
-      }
-    ],
-    "relatedVideoId": "v-mid-6788",
-    "failPhoto": "",
-    "passPhoto": ""
-  },
-  {
-    "id": "bt-oversized-panels",
-    "vehicleId": "box-truck",
-    "title": "Oversized Panel Handling",
-    "goal": "Hang one tall panel level with two people. Nobody stretches off a ladder.",
-    "timeBox": "45 min, two techs (starting target — set your own)",
-    "badgeId": "badge-bt-panels",
-    "media": "media/photos/gallery/magenta-box-corner-tuck-top-lip.jpg",
-    "mediaType": "photo",
-    "practiceId": "prac-panel-align",
-    "keyTechniques": [
-      "Stage/hinge large panels from the ground when possible",
-      "Two-person hang on tall sides; ladder stable before squeegee",
-      "Glass the main field, then work excess to edges",
-      "Plan seams to shed water: upper panel laps over lower"
-    ],
-    "tools": [
-      "Extension ladder (locked)",
-      "Hinge tape / masking tape",
-      "Magnet holders",
-      "Wide soft squeegee",
-      "Second installer"
-    ],
-    "commonMistakes": [
-      "Climbing while wrestling a full loose sheet",
-      "Overreaching instead of moving the ladder",
-      "Crooked horizontal registration on tall graphics"
-    ],
-    "steps": [
-      "Measure and dry-fit; mark hinge line.",
-      "Stage the panel on a hinge-tape line; clear the floor under the ladder.",
-      "Set and lock the platform, then climb to squeegee.",
-      "Glass the field from the hinge; manage fingers laterally; lap seams upper over lower.",
-      "QC level lines from a distance before committing recesses."
-    ],
-    "quiz": [
-      {
-        "q": "Safest way to handle a full-height box-side panel?",
-        "choices": [
-          "Stage/hinge the panel, keep ladder stable, avoid climbing while wrestling loose film.",
-          "Stand on the top cap to stretch the seam in one pass.",
-          "Climb with the full panel in both hands to save a trip."
-        ],
-        "answer": 0
-      },
-      {
-        "q": "When do you glass the main field on an oversized panel?",
-        "choices": [
-          "After all recesses and rivets are finished.",
-          "First — secure the main plane, then feed edges and hardware.",
-          "Never — only wet-install oversized panels."
-        ],
-        "answer": 1
-      },
-      {
-        "q": "On a tall box side, a horizontal seam between two panels should lap which way?",
-        "choices": [
-          "Upper panel over lower, so water runs over the seam, not into it.",
-          "Lower over upper so wind cannot lift.",
-          "Overlaps are optional on box trucks."
-        ],
-        "answer": 0
-      }
-    ],
-    "relatedVideoId": "v-mid-8962",
-    "failPhoto": "",
-    "passPhoto": ""
-  },
   {
     "id": "bt-rollup-door",
     "vehicleId": "rv-bus",
@@ -263,73 +121,6 @@ window.WRAP911_DATA.trainingLessons = [
       }
     ],
     "relatedVideoId": "v-mid-1039",
-    "failPhoto": "",
-    "passPhoto": ""
-  },
-  {
-    "id": "bt-swing-door",
-    "vehicleId": "box-truck",
-    "title": "Cab Door Workflow",
-    "goal": "Graphic lines up across both doors. Hinge cuts are clean. Doors slam without lift.",
-    "timeBox": "45 min per door pair (starting target — set your own)",
-    "badgeId": "badge-bt-swing",
-    "media": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
-    "mediaType": "photo",
-    "practiceId": "prac-seam",
-    "keyTechniques": [
-      "Map hinges and latch before layout",
-      "Keep graphic continuous across paired doors when design requires",
-      "Cut hinge lines intentionally — don't tear at knuckles",
-      "Post-heat edges that see slam cycles"
-    ],
-    "tools": [
-      "Hinge marks / tape",
-      "Knifeless or sharp blade",
-      "Soft squeegee",
-      "Heat per TDS"
-    ],
-    "commonMistakes": [
-      "Wrapping through hinges without planned cuts",
-      "Misaligned left/right door graphics",
-      "Skipping edge lock on latch side"
-    ],
-    "steps": [
-      "Open doors; clean hinge barrels and latch faces.",
-      "Dry-fit for graphic continuity across both doors.",
-      "Install field, then cut and tuck at hinge line.",
-      "Feed recesses; heat-set edges per TDS.",
-      "Slam-cycle QC both doors."
-    ],
-    "quiz": [
-      {
-        "q": "Before committing swing-door film, what should you map?",
-        "choices": [
-          "Hinges, latch, and whether graphics must read across both doors.",
-          "Only the tire brand.",
-          "Nothing — swing doors are always solid color."
-        ],
-        "answer": 0
-      },
-      {
-        "q": "Best approach at hinge knuckles?",
-        "choices": [
-          "Planned cut and tuck — do not tear film through the hinge.",
-          "Stretch film continuously through the hinge forever.",
-          "Glue hinge shut so it never moves."
-        ],
-        "answer": 0
-      },
-      {
-        "q": "Why post-heat swing-door edges?",
-        "choices": [
-          "Slam cycles stress edges — lock film per TDS to reduce peel.",
-          "To change the pantone of the print.",
-          "Post-heat is never used on doors."
-        ],
-        "answer": 0
-      }
-    ],
-    "relatedVideoId": "v-named-architectural-wrap-cutting-a-1otK4E",
     "failPhoto": "",
     "passPhoto": ""
   },
@@ -1409,135 +1200,6 @@ window.WRAP911_DATA.trainingLessons = [
   }
 ];
 window.WRAP911_DATA.workflowSteps = {
-  "box-truck": [
-    {
-      "id": "btw-measure",
-      "title": "Panel Measurement",
-      "type": "Layout",
-      "media": "media/photos/gallery/cabinet-measure.jpg",
-      "instructions": "Measure panel heights/widths, note rivet rows and door type. Mark hinge lines and seam plan for water shed. Confirm roll width (54 or 60) vs panel.",
-      "tools": [
-        "Tape measure",
-        "Notepad",
-        "Level",
-        "Straightedge"
-      ],
-      "safety": [
-        "Three points of contact if measuring high"
-      ],
-      "technique": "Write measurements on the job ticket; don't trust memory on oversized sides.",
-      "mistakes": [
-        "Assuming factory sides are square",
-        "No seam plan"
-      ]
-    },
-    {
-      "id": "btw-prep",
-      "title": "Prep & Cleaning",
-      "type": "Prep",
-      "media": "media/videos/prep/magenta-strip-prep-alcohol-wipe-ready.jpg",
-      "instructions": "Degrease box sides and rear top-to-bottom. Detail rivets, channels, door seals, and plate pocket. Finish with two-cloth IPA (mix per the film maker’s cleaning guide). Do not hang film on residue or wet surfaces.",
-      "tools": [
-        "Degreaser",
-        "IPA",
-        "Microfiber",
-        "Detail brushes"
-      ],
-      "safety": [
-        "Keep ladder clear of wet floors",
-        "PPE for cleaners per label"
-      ],
-      "technique": "Chase dirt traps at every rivet base and hardware edge before any 3M / Avery Dennison / BriteLine film goes down.",
-      "mistakes": [
-        "Skipping rivet bases",
-        "Wrapping over awning/seal runoff"
-      ]
-    },
-    {
-      "id": "btw-side",
-      "title": "Side Panel Install",
-      "type": "Install",
-      "media": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
-      "instructions": "Stage/hinge oversized panel. Glass main field. Walk fingers out. Lap seams upper over lower to shed water. Keep horizontal graphics level.",
-      "tools": [
-        "Soft squeegee",
-        "Magnets",
-        "Ladder",
-        "Second installer"
-      ],
-      "safety": [
-        "Stage from ground; don't climb wrestling loose film",
-        "Clear liner under ladder"
-      ],
-      "technique": "Platform first, then glass, then edges — never reverse that order on tall sides.",
-      "mistakes": [
-        "Overreaching",
-        "Crooked band lines"
-      ]
-    },
-    {
-      "id": "btw-rivets",
-      "title": "Rivet Row Install",
-      "type": "Heat",
-      "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
-      "instructions": "Soften per product TDS. Set each rivet: press and purge air. Work flat into seam. Soft tools around texture.",
-      "tools": [
-        "Heat gun/torch",
-        "Foam pad",
-        "Soft squeegee"
-      ],
-      "safety": [
-        "Torch on stable base when idle",
-        "Liner away from flame"
-      ],
-      "technique": "Follow TDS — never invent temperatures. Individual rivets beat one heroic stretch.",
-      "mistakes": [
-        "Bridging rivet rows",
-        "Held heat scorching film"
-      ]
-    },
-    {
-      "id": "btw-rear",
-      "title": "Rear Door Workflow",
-      "type": "Cut",
-      "media": "",
-      "instructions": "Glass rear field. Feed plate recess and channels. Planned cuts at roll-up slats or swing hinges. Trim after seating.",
-      "tools": [
-        "Tucking tool",
-        "Fresh blades",
-        "Soft squeegee"
-      ],
-      "safety": [
-        "Cut into voids",
-        "Watch door springs/struts"
-      ],
-      "technique": "Bridge then feed recesses; cycle door before final lock.",
-      "mistakes": [
-        "Drum-tight stretch over plate pocket",
-        "Trim before seat"
-      ]
-    },
-    {
-      "id": "btw-qc",
-      "title": "Post-Heat & QC",
-      "type": "Post-Heat",
-      "media": "",
-      "instructions": "Post-heat edges and rivets per TDS. Walk for tents/silvering. Door cycle. Photo for job ticket.",
-      "tools": [
-        "Heat tool",
-        "Checklist",
-        "Camera"
-      ],
-      "safety": [
-        "Clear scraps before heat pass"
-      ],
-      "technique": "Post-heat is memory and adhesion — not color change or melting.",
-      "mistakes": [
-        "Skipping rivet lock-down",
-        "No door cycle"
-      ]
-    }
-  ],
   /* 2.6.6: steps in job order (prep, layout, heat, cut/post-heat/QC). Was Heat, Layout, Prep, Cut. Step text unchanged. */
   "van": [
     {
@@ -2179,28 +1841,10 @@ window.WRAP911_DATA.practiceScenarios = [
 ];
 window.WRAP911_DATA.badges = [
   {
-    "id": "badge-bt-rivet",
-    "title": "Rivet Master",
-    "icon": "🔩",
-    "lessonId": "bt-rivet-mastery"
-  },
-  {
-    "id": "badge-bt-panels",
-    "title": "Panel Handler",
-    "icon": "📦",
-    "lessonId": "bt-oversized-panels"
-  },
-  {
     "id": "badge-bt-rollup",
     "title": "Class C Walkaround",
     "icon": "🚪",
     "lessonId": "bt-rollup-door"
-  },
-  {
-    "id": "badge-bt-swing",
-    "title": "Swing Door Pro",
-    "icon": "🔄",
-    "lessonId": "bt-swing-door"
   },
   {
     "id": "badge-bt-prep",
@@ -2529,7 +2173,7 @@ window.WRAP911_DATA.VIDEO_CATALOG = [
     "src": "media/videos/trailer/magenta-rivet-field-tented-heads.mp4",
     "still": "media/videos/trailer/magenta-rivet-field-tented-heads.jpg",
     "driveId": "1kl1IJtrS_u21qfn8E1GevF0rtrMOBq1T",
-    "recommendedModule": "bt-rivet-mastery",
+    "recommendedModule": "tr-rivet-rows",
     "recommendedWorkflow": "tw-rivets",
     "recommendedPractice": "prac-rivet",
     "note": "Shop clip (~8s). Close-up of printed pink/orange/grey stripe film over rivet heads; yellow crescent magnet sweeps the field. Follow the film TDS for any heat."
@@ -3388,21 +3032,6 @@ window.WRAP911_DATA.VIDEO_CATALOG = [
     "recommendedWorkflow": "fw-brand",
     "recommendedPractice": "prac-recess",
     "note": "Shop clip (~30s). Dusty-rose film over the raised GMC OEM tailgate emblem; heat gun, red tuck tool, and knife work the letter recesses. Follow the film TDS for any heat."
-  },
-  {
-    "id": "v-271-blue-panel-e450",
-    "access": "paid",
-    "title": "Ford E-450 cab door — blue panel hang",
-    "category": "Box Truck",
-    "subcategory": "Cab door",
-    "type": "clip",
-    "src": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.mp4",
-    "still": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
-    "driveId": "",
-    "recommendedModule": "bt-rivets",
-    "recommendedWorkflow": "",
-    "recommendedPractice": "prac-panel-align",
-    "note": "Shop clip (~25s). Installer hangs a large blue panel on the driver cab door of a white Ford E-450 cutaway, peeling liner and smoothing top-to-bottom. Follow the film TDS for any heat."
   }
 ];
 window.WRAP911_DATA.panels = [
@@ -3434,7 +3063,7 @@ window.WRAP911_DATA.panels = [
 window.WRAP911_DATA.defaultJob = {
   "id": "",
   "vehiclePhoto": "",
-  "jobType": "box-truck",
+  "jobType": "van",
   "coverage": "Partial sides + rear",
   "materialBrand": "3M",
   "notes": "",

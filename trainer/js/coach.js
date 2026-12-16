@@ -9,17 +9,15 @@
   var DRAFTS_KEY = "wrap911_media_drafts";
   var ENDPOINT_KEY = "wrap911_ai_endpoint";
 
-  var CATEGORIES = ["Box Truck", "Van", "Trailer", "Storefront", "Fleet", "Prep", "QC"];
+  var CATEGORIES = ["Van", "Trailer", "Storefront", "Fleet", "Prep", "QC"];
   var SUBCATEGORIES = [
     "Rivets", "Recesses", "Doors", "Panels", "Trim", "Prep", "QC",
     "Walkaround", "Layout", "Seams", "Post-Heat", "Material Prep"
   ];
 
   var MODULE_MAP = {
-    rivet: "bt-rivet-mastery",
-    rivets: "bt-rivet-mastery",
-    "box truck": "bt-rivet-mastery",
-    "box-truck": "bt-rivet-mastery",
+    rivet: "tr-rivet-rows",
+    rivets: "tr-rivet-rows",
     recess: "van-deep-recess",
     recesses: "van-deep-recess",
     corrugat: "van-deep-recess",
@@ -47,27 +45,27 @@
     "wet install": "sf-wet-install",
     dry: "sf-multipane",
     alignment: "fl-alignment",
-    panel: "bt-oversized-panels",
-    panels: "bt-oversized-panels",
-    layout: "bt-oversized-panels",
-    trim: "bt-swing-door",
-    edge: "bt-swing-door",
+    panel: "tr-panel-seg",
+    panels: "tr-panel-seg",
+    layout: "tr-panel-seg",
+    trim: "tr-door-hinge",
+    edge: "tr-door-hinge",
     weather: "sf-weather",
     outdoor: "sf-weather",
     perf: "sf-perf-film",
     perforated: "sf-perf-film",
     acm: "sf-multipane",
     glass: "sf-multipane",
-    bumper: "bt-swing-door",
-    fascia: "bt-swing-door",
-    chrome: "bt-swing-door",
-    knifeless: "bt-swing-door",
+    bumper: "tr-door-hinge",
+    fascia: "tr-door-hinge",
+    chrome: "tr-door-hinge",
+    knifeless: "tr-door-hinge",
     removal: "bt-prep-cleaning",
     remove: "bt-prep-cleaning",
     marine: "sf-weather",
     boat: "sf-weather",
-    mirror: "bt-swing-door",
-    handle: "bt-swing-door",
+    mirror: "tr-door-hinge",
+    handle: "tr-door-hinge",
     stretch: "van-deep-recess",
     curve: "van-deep-recess",
     wall: "sf-multipane",
@@ -245,7 +243,7 @@
     },
     {
       id: "commercial-overview",
-      keys: ["commercial", "box truck", "boxtruck", "vehicle wrap", "wrap a truck", "van wrap", "trailer wrap"],
+      keys: ["commercial", "vehicle wrap", "wrap a truck", "van wrap", "trailer wrap"],
       topic: "Commercial vehicle overview",
       answer:
         "Commercial vehicle flow: (1) prep/clean dirt traps, (2) layout & hinge large panels, (3) glass flats first, (4) set rivets/corrugation without tenting, (5) feed deep recesses, (6) manage seams, (7) finish edges/trim, (8) doors & hardware reliefs, (9) post-heat discipline, (10) QC walkaround. Use 3M · Avery Dennison · BriteLine only. Ask the coach about any step by name."
@@ -259,7 +257,7 @@
       ],
       topic: "Getting started",
       answer:
-        "Where to begin: pick the job type first — Box truck, Van, Trailer, or Storefront — then work the process in order: prep/clean → layout/hinge → glass flats → set rivets/channels → feed recesses → seams → edges/trim → doors & hardware → post-heat → QC walkaround. Tap Coach chips (Rivets, Prep, QC, Post-heat…) for focused answers, or ask about a vehicle part (bumper, door handle, recess, seam). This trainer covers commercial + architectural process with 3M · Avery Dennison · BriteLine only — open the film maker’s TDS for any number (temp, dwell, stretch)."
+        "Where to begin: pick the job type first — Van, Trailer, or Storefront — then work the process in order: prep/clean → layout/hinge → glass flats → set rivets/channels → feed recesses → seams → edges/trim → doors & hardware → post-heat → QC walkaround. Tap Coach chips (Rivets, Prep, QC, Post-heat…) for focused answers, or ask about a vehicle part (bumper, door handle, recess, seam). This trainer covers commercial + architectural process with 3M · Avery Dennison · BriteLine only — open the film maker’s TDS for any number (temp, dwell, stretch)."
     },
     {
       id: "bumper-fascia",
@@ -637,7 +635,7 @@
 
   function relatedJobTypesBlurb() {
     return (
-      "Related job types: Box truck · Van · Trailer · Storefront / architectural. " +
+      "Related job types: Van · Trailer · Storefront / architectural. " +
       "Rephrase with a vehicle part or step (bumper, rivets, recess, seam, post-heat, prep) or tap a Coach chip."
     );
   }
@@ -645,7 +643,6 @@
   function helpfulMiniMenu() {
     return (
       "Pick a path:\n" +
-      "• Box truck — rivets, roll-up doors, long-panel seams\n" +
       "• Van — deep recesses, corrugation, sliding doors\n" +
       "• Trailer — rivet rows, roofline, seams\n" +
       "• Storefront — multipane glass, wet vs dry, walls / ACM\n" +
@@ -744,11 +741,7 @@
     var titleBits = [];
     var narration = "Heuristic sort from filename/title/notes.";
 
-    if (/\bbox\b|\bboxtruck\b|box truck|commercial panel|rollup|swing door/.test(n)) {
-      category = "Box Truck";
-      confidence = 0.72;
-      titleBits.push("Box truck");
-    } else if (/\bvan\b|transit|promaster|sprinter|sliding door/.test(n)) {
+    if (/\bvan\b|transit|promaster|sprinter|sliding door/.test(n)) {
       category = "Van";
       confidence = 0.72;
       titleBits.push("Van");
@@ -780,9 +773,9 @@
       titleBits.push("rivets");
       narration = "Rivet / weld-line cues in the name or notes.";
       if (category === "Fleet" && !/\bfleet\b|multi.?vehicle/.test(n)) {
-        category = "Box Truck";
+        category = "Trailer";
         confidence = Math.min(0.95, confidence + 0.08);
-        titleBits.unshift("Box truck");
+        titleBits.unshift("Trailer");
       }
     } else if (/\brecess|channel|corrugat|tunnel/.test(n)) {
       subcategory = "Recesses";
@@ -871,8 +864,7 @@
 
     var moduleId = pickModule(n + " " + category + " " + subcategory);
     if (!moduleId) {
-      if (category === "Box Truck" && subcategory === "Rivets") moduleId = "bt-rivet-mastery";
-      else if (category === "Van" && subcategory === "Recesses") moduleId = "van-deep-recess";
+      if (category === "Van" && subcategory === "Recesses") moduleId = "van-deep-recess";
       else if (category === "Trailer") moduleId = "tr-rivet-rows";
       else if (category === "Storefront") moduleId = "sf-multipane";
       else if (category === "Fleet" || category === "QC") moduleId = "fl-qc";

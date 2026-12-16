@@ -1540,7 +1540,7 @@
       }, 80);
     });
     wire("stuck-goto-rivets", function () {
-      if (window.WRAP911_APP && window.WRAP911_APP.openLesson) window.WRAP911_APP.openLesson("bt-rivet-mastery");
+      if (window.WRAP911_APP && window.WRAP911_APP.openLesson) window.WRAP911_APP.openLesson("tr-rivet-rows");
     });
     wire("stuck-goto-recess", function () {
       if (window.WRAP911_APP && window.WRAP911_APP.openLesson) window.WRAP911_APP.openLesson("van-deep-recess");
