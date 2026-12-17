@@ -378,7 +378,7 @@ export const DOCTOR_KB = [
  },
  {
   "id": "rivets",
-  "title": "Rivets on box trucks and trailers",
+  "title": "Rivets on trailers and riveted panels",
   "strong": [
    "rivet"
   ],
@@ -394,7 +394,7 @@ export const DOCTOR_KB = [
    "domes"
   ],
   "digest": "Rivets: plan the layout so no film edge lands on a rivet and the film runs past the rivet row. Work the film into and around each head with a rivet brush or felt-edge tool, pinning air release holes around the head with a pin or 3M multi-pin tool, brushing in shrinking circles. Then post-heat each rivet per the film TDS. Do not slit or cut at rivets.",
-  "situation": "Film tented or bridged over rows of rivet heads on aluminum boxes and trailers.",
+  "situation": "Film tented or bridged over rows of rivet heads on trailers and other riveted aluminum panels.",
   "tools": [
    "3M rivet brush (RBA-1)",
    "3M multi-pin rivet air release tool or 391X",
@@ -440,7 +440,7 @@ export const DOCTOR_KB = [
    "valley"
   ],
   "digest": "Corrugation: fix the film along the top edges of each corrugation first, then work the deepest part of each valley, then the center, with low heat and a wet glove (Avery Dennison IB 4.08), or bridge, heat and stretch for wide corrugations (3M Method C). Never leave film bridged across ribs. Roll-up doors: apply across the closed door, then cut at every slat joint and wrap each slat edge.",
-  "situation": "Ribbed box sides, van roofs and roll-up rear doors.",
+  "situation": "Ribbed trailer and truck sides, van roofs and roll-up rear doors.",
   "tools": [
    "wrap glove",
    "spray bottle with mild soap solution",
@@ -481,7 +481,7 @@ export const DOCTOR_KB = [
  },
  {
   "id": "fleet-layout",
-  "title": "Box truck, van and trailer panel layout",
+  "title": "Van and trailer panel layout",
   "strong": [
    "key panel",
    "layout"
@@ -507,7 +507,7 @@ export const DOCTOR_KB = [
    "3M Knifeless Tape"
   ],
   "film": [
-   "3M IJ180mC, Avery Dennison MPI 1105, BriteLine WrapCast for curves and rivets; BriteLine IM330 (high performance calendered) only for flat box sides and partials."
+   "3M IJ180mC, Avery Dennison MPI 1105, BriteLine WrapCast for curves and rivets; BriteLine IM330 (high performance calendered) only for flat sides and partials."
   ],
   "mistakes": [
    "Leveling off the ground.",
@@ -735,7 +735,7 @@ export const DOCTOR_KB = [
    "material",
    "laminate"
   ],
-  "digest": "Film choice: cast film for curves, rivets, corrugation and recesses (3M IJ180mC or 2080, Avery Dennison MPI 1105 or SW900, BriteLine WrapCast). High performance calendered (BriteLine IM330) for flat box sides and partials only. Perf for windows (3M 8170, Avery Dennison MPI 2528, BriteLine perf). Always pair with that maker's laminate and follow that film's TDS.",
+  "digest": "Film choice: cast film for curves, rivets, corrugation and recesses (3M IJ180mC or 2080, Avery Dennison MPI 1105 or SW900, BriteLine WrapCast). High performance calendered (BriteLine IM330) for flat sides and partials only. Perf for windows (3M 8170, Avery Dennison MPI 2528, BriteLine perf). Always pair with that maker's laminate and follow that film's TDS.",
   "situation": "Picking the film for the surface.",
   "tools": [],
   "film": [
@@ -748,7 +748,7 @@ export const DOCTOR_KB = [
   "steps": [
    "Deep recesses, bumpers, rivets, corrugation: cast film with its matched laminate.",
    "Color change: 3M 2080 or Avery Dennison SW900.",
-   "Flat box sides and partial graphics: high performance calendered such as BriteLine IM330 is fine.",
+   "Flat sides and partial graphics: high performance calendered such as BriteLine IM330 is fine.",
    "Vehicle windows: 50/50 perf with optically clear laminate where the maker requires it.",
    "Read that film's TDS for application temp, conform range and post-heat target."
   ]
