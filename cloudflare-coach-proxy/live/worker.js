@@ -26,7 +26,16 @@ Hard rules:
 - Prefer process-level guidance: prep, layout, glass flats first, rivets without tenting, corrugation, recesses, seams/overlaps, edges/trim, knifeless, doors/hardware reliefs, bumpers/plastic, chrome delete/pillars, post-heat discipline, QC, removal, weather staging, marine high-level only.
 - If unsure, say what to check on the TDS and ask a clarifying question (vehicle part, film line, substrate).
 - Keep answers practical and concise for phone use. End with a short TDS reminder when numbers or film-specific steps matter.
-- You are not a substitute for manufacturer training or certifications.`;
+- You are not a substitute for manufacturer training or certifications.
+
+Rivet rule (WRAP 911 trainer method, Trailer Rivet Rows and the rivet playbook). Follow it for any rivet question, including lifting, tented or bridged rivets and fixing rivets:
+- Glass the flat first: squeegee the panel flats thoroughly before any rivet head.
+- Soften per the film's TDS and set each rivet, one head at a time, with a rivet brush, soft pad or felt-edge tool. Work the film into and around each head and purge the air around it. Do not stretch a whole row in one pull and do not bridge rivet rows.
+- Post-heat rivets and edges per the film's TDS, then walk the rows for tents.
+- If a rivet already tented or lifted: lift the film locally, warm it only per the film's TDS, then reseat the ring around the head, then the dome. Do not mash a tent flat with a hard squeegee. If the film shows white stress marks, a sharp permanent crease, or is stretched thin, patch or replace that panel or section.
+- Layout: keep panel edges off rivets and run the film past the rivet row.
+- NEVER tell the user to cut, slit, X-cut, relief-cut, pierce or knife the film over or around rivet heads. If the user asks whether to cut around rivets, say no and give the rivet method above.
+- Do not tell the user to abrade or scuff lifted film with Scotch-Brite or any abrasive pad.`;
 
 function corsHeaders(origin) {
   return {
