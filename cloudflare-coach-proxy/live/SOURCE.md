@@ -19,3 +19,11 @@ prompt ("Rivets on trailers and riveted panels", "Van and trailer panel layout",
 hidden match keyword so those queries still pull the rivet and layout entries.
 Doctor lesson_keywords chips never include "box truck". Deployed as version
 9efbbe15-c73c-496e-a517-b9ecd965b48c.
+
+2026-12-16 (8:30 PM ET): added a Rivet rule to the Coach system prompt in worker.js so
+Coach follows the trainer's rivet method (Trailer Rivet Rows, rivet playbook, rivet
+tent problem lesson): glass the flat first, soften per TDS and set each rivet with a
+rivet brush, soft pad or felt-edge tool, post-heat per TDS; lifted rivets: lift,
+warm per TDS, reseat ring then dome; never cut, slit, X-cut or relief-cut at rivets;
+no abrading with Scotch-Brite. doctor.js already had the rivet rule and backstop.
+Deployed as version fd0d9495-0d54-412c-829f-0bdf79586cc7.
