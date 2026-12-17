@@ -754,6 +754,144 @@ export const DOCTOR_KB = [
   ]
  },
  {
+  "id": "paint-outgas-check",
+  "title": "Paint that fails the tape test, and bubbles from sides that give off gas",
+  "strong": [
+   "outgas",
+   "fiberglass",
+   "tape test",
+   "paint pulled",
+   "paint came off"
+  ],
+  "match": [
+   "outgas",
+   "gas",
+   "frp",
+   "fiberglass",
+   "gel coat",
+   "gelcoat",
+   "foam",
+   "fresh paint",
+   "repaint",
+   "clear coat",
+   "peeling",
+   "paint",
+   "bubbles came back",
+   "new bubbles"
+  ],
+  "digest": "Paint and gas: tape-test paint before wrapping. FRP, foam walls and fresh paint can give off gas; an overnight test patch that bubbles means wait.",
+  "situation": "Bubbles that keep coming back on fiberglass or foam-filled trailer sides, or paint lifting off with film.",
+  "tools": [
+   "strong tape",
+   "plastic applicator",
+   "scrap of the job film",
+   "marker",
+   "phone camera"
+  ],
+  "film": [
+   "Use the job film for the test patch: 3M, Avery Dennison or BriteLine as specified."
+  ],
+  "mistakes": [
+   "Pinning the same bubbles every day instead of finding the cause.",
+   "Wrapping fresh repair paint before it cures.",
+   "No photo record of bad paint before the job."
+  ],
+  "steps": [
+   "Stop adding film to that side.",
+   "Put a test patch of the job film on a clean spot and leave it at least overnight.",
+   "Bubbles under the patch mean the side is giving off gas. Wait and retest before more film.",
+   "Tape-test the paint. If paint comes off on the tape, photo it and tell the owner before going on.",
+   "Once the tests pass, pin existing bubbles at one edge with an air release tool and post-heat per the film TDS."
+  ]
+ },
+ {
+  "id": "wrinkles-creases",
+  "title": "Wrinkles and creases during install",
+  "strong": [
+   "wrinkle",
+   "crease"
+  ],
+  "match": [
+   "wrinkle",
+   "wrinkles",
+   "crease",
+   "creased",
+   "fold",
+   "pleat",
+   "locked",
+   "white marks",
+   "stress marks"
+  ],
+  "digest": "Wrinkles: never squeegee over one. Lift back past it, warm per the film TDS, re-glass with even tension. White marks: replace the piece.",
+  "situation": "Film folding or creasing while it is being glassed or squeegeed.",
+  "tools": [
+   "felt-edge squeegee",
+   "heat gun with an IR thermometer",
+   "wrap glove"
+  ],
+  "film": [
+   "Cast film recovers best when it is lifted early: 3M IJ180mC or 2080, Avery Dennison MPI 1105 or SW900, BriteLine WrapCast."
+  ],
+  "mistakes": [
+   "Squeegeeing a wrinkle flat.",
+   "Pulling one corner only, which makes new wrinkles.",
+   "Overheating to force a crease out."
+  ],
+  "steps": [
+   "Stop squeegeeing as soon as the wrinkle forms.",
+   "Lift the film back past the start of the wrinkle.",
+   "Warm it only per the film TDS so it relaxes.",
+   "Spread tension from two sides and re-glass it.",
+   "If white marks or a hard crease remain, replace that piece."
+  ]
+ },
+ {
+  "id": "old-graphic-removal",
+  "title": "Removing old graphics and leftover adhesive",
+  "strong": [
+   "removal",
+   "remove old",
+   "adhesive residue",
+   "glue left"
+  ],
+  "match": [
+   "removal",
+   "remove",
+   "old graphic",
+   "old wrap",
+   "old film",
+   "residue",
+   "glue",
+   "adhesive left",
+   "tearing",
+   "chipping",
+   "peel off"
+  ],
+  "digest": "Removal: pull slow and low, warm per the removal guide, plastic blades on paint, approved adhesive remover. Never wrap over failing film.",
+  "situation": "Old fleet graphics tearing into chips or leaving adhesive behind.",
+  "tools": [
+   "plastic razor blades",
+   "heat gun",
+   "adhesive remover approved by the film maker",
+   "microfiber towels"
+  ],
+  "film": [
+   "Check the removal guide for the film being removed: 3M, Avery Dennison or BriteLine."
+  ],
+  "mistakes": [
+   "Pulling straight up fast.",
+   "Steel blade on paint.",
+   "Wrapping over cracking old film."
+  ],
+  "steps": [
+   "Photo the unit and any paint damage first.",
+   "Lift a corner with a plastic blade and test the pull.",
+   "Warm per the removal guide if it tears or leaves glue.",
+   "Pull slow and low along the panel.",
+   "Clean leftover adhesive with an approved remover, then full prep before new film."
+  ]
+ },
+ {
   "id": "ppf-method",
   "title": "PPF (clear or color change paint protection film): install method",
   "strong": [
