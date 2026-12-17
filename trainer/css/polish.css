@@ -248,6 +248,9 @@ button.w9-clear { background: #3a2636 !important; }
 #lesson-teaser-unlock { margin-top: 0.4rem; width: 100%; }
 #screen-lesson.is-teaser .lesson-full { display: none; }
 
+/* Directive 004: photo detail cards do not show the raw scene description. */
+#photo-visual { display: none !important; }
+
 
 /* Build 32: last cards were landing under the tab bar (I'm stuck Quick Fix, long Quick Fix results). */
 body {

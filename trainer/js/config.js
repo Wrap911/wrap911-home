@@ -1,11 +1,7 @@
-/* WRAP 911 Trainer — shop config (LIVE)
-   Offer lock (pack-first): W911-PACK $89.99 one-time (5 seats, 12 months, default sell)
-   · W911-SEAT $24.99 one-time (1 tech, 12 months) · W911-FIELD $29/mo (trainer only). No per-seat monthly price.
-   Free look: rules, Coach, 14 shop photos, 8 sample videos, 3 sample lessons.
-   Live: stripeTestMode false, live Payment Links. Pack/Seat links return to /trainer/?session_id={CHECKOUT_SESSION_ID};
-   ios-license-bridge.js claims a W911 code from the license Worker, and falls back to an honor unlock for cs_live_
-   sessions while the Worker cannot read Stripe. ?license=STRIPE no longer unlocks (2026-09-27). Field is off
-   (fieldSkuLive false, 2026-09-27). Do not print owner codes. */
+/* WRAP 911 Trainer. Shop config for the iOS app.
+   Shop Pack $89.99 one-time (5 seats, 12 months). Seat $24.99 one-time (1 tech, 12 months).
+   7-Day Pass $4.99. Free trial is com.wrap911.trainer.trial.7d.
+   Purchases are StoreKit only. Field is off (fieldSkuLive false). Do not print owner codes. */
 window.WRAP911_CONFIG = {
   shopName: "WRAP 911",
   contactName: "Gerardo",
@@ -25,9 +21,10 @@ window.WRAP911_CONFIG = {
   audience: "other-shops-first",
   aiEndpoint: "https://wrap911-coach-proxy.wrap911.workers.dev",
   hostedUrl: "https://wrap911.github.io/wrap911-home",
-  stripePaymentLink: "https://buy.stripe.com/3cI6oI3ML8WU2ZjdzP9ws03",
-  stripeSeatLink: "https://buy.stripe.com/eVq8wQ1EDc9643nanD9ws04",
-  stripeFieldLink: "https://buy.stripe.com/fZueVe5UT6OM9nH2Vb9ws05",
+  /* iOS branch: StoreKit only. No Payment Links in the app bundle. */
+  stripePaymentLink: "",
+  stripeSeatLink: "",
+  stripeFieldLink: "",
   stripeTestMode: false,
   shopPhoneOpen: false,
   problemUploadEndpoint: "",
@@ -35,7 +32,7 @@ window.WRAP911_CONFIG = {
   freePhotoSamples: 14,
   freeVideoSamples: 8,
   /* Lessons open on the free look. Empty array = every lesson open. */
-  freeLessonIds: ["bt-rivet-mastery", "van-deep-recess", "sf-wet-install"],
+  freeLessonIds: ["tr-rivet-rows", "van-deep-recess", "sf-wet-install"],
   /* Hotfix 2.6.1: ONE list of screens a free phone may open. app-core.js showScreen and
      license-gate.js both read this. Paid content inside stays gated (photo cap, video cap,
      lesson lock, practice lock, game rounds). module, scenarios, flashcards, jobs, calc, badges stay paid. */

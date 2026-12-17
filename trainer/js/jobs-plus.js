@@ -150,7 +150,7 @@
   }
 
   function starterNow() {
-    var type = val("job-type") || "box-truck";
+    var type = val("job-type") || "van";
     var sq = current && current.material ? current.material.adjusted : 0;
     return Logic.starterHours({ jobType: type, adjustedSqft: sq, coverage: val("job-coverage") });
   }

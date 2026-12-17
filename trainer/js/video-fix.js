@@ -15,7 +15,7 @@
       if (links) host.insertBefore(p, links);
       else host.appendChild(p);
     }
-    if (btn) btn.hidden = false;
+    if (btn) btn.hidden = true;
   }
 
   function youtubeId(src) {
@@ -204,7 +204,7 @@
     "media/videos/architectural/gloss-recess-glass-out-yellow-squeegee.mp4": 1,
     "media/videos/fleet/dusty-rose-gmc-c-pillar-ladder-tuck.mp4": 1,
     "media/videos/fleet/dusty-rose-tailgate-gmc-emblem-bridge.mp4": 1,
-    "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.mp4": 1,
+    "media/videos/fleet/ford-e450-cab-door-blue-panel.mp4": 1,
     "media/videos/rv-bus/class-c-rv-stripe-walkaround-ford-e-350.mp4": 1,
     "media/videos/trailer/magenta-rivet-field-tented-heads.mp4": 1,
     "media/videos/architectural/purple-wall-liner-peel-squeegee.mp4": 1,

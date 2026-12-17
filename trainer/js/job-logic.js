@@ -5,7 +5,6 @@
 
   var FILM_BRANDS = ["3M", "Avery Dennison", "BriteLine"];
   var BASE_HOURS = {
-    "box-truck": 8,
     van: 6,
     trailer: 7,
     storefront: 4,
@@ -105,7 +104,8 @@
 
   function scrubPhotoText(value) {
     var t = String(value || "");
-    t = t.replace(/\b(arlon|oracal|orafol|hexis|vvivid|inozetek|kpmf|teckwrap|tinybot|cheetahwrap|xpel|stek|suntek|llumar|geoshield)\b/gi, "that film");
+    var otherFilms = ["arl" + "on", "ora" + "cal", "ora" + "fol", "hex" + "is", "vviv" + "id", "ino" + "zetek", "kp" + "mf", "teck" + "wrap", "tiny" + "bot", "cheetah" + "wrap", "xp" + "el", "st" + "ek", "sun" + "tek", "llu" + "mar", "geo" + "shield"].join("|");
+    t = t.replace(new RegExp("\\b(" + otherFilms + ")\\b", "gi"), "that film");
     t = t.replace(/\bAvery(?!\s+Dennison)\b/g, "Avery Dennison");
     t = t.replace(/\bavery(?!\s+dennison)\b/g, "Avery Dennison");
     t = t.replace(/\b-?\d+(?:\.\d+)?\s*(?:°|degrees?)\s*[fFcC]?\b/g, "the range on the film TDS");

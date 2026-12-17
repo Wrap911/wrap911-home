@@ -151,7 +151,7 @@
      "photoId": "pl11"
     },
     {
-     "q": "Box truck side. Rivet rows are marked and the film is ready. What do you glass first?",
+     "q": "Trailer side. Rivet rows are marked and the film is ready. What do you glass first?",
      "choices": [
       "The flat field. Leave the rivet lines staged, not crushed.",
       "The rivet rows, one head at a time, before the flat.",
@@ -261,7 +261,7 @@
   {
    "id": "w2026-11-02",
    "start": "2026-11-02",
-   "title": "Box Truck Blitz",
+   "title": "Rivet Row Blitz",
    "timeLimitSec": 90,
    "questions": [
     {

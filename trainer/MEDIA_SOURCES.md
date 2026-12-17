@@ -3,7 +3,7 @@
 Local shop photos and video stills only. Fake illustrations and old root mockup JPGs were removed in v2.6.3-all-shop-stills.
 
 ## Video stills (`trainer/media/videos/<category>/`)
-Extracted from shop Drive MOVs / local captures. Lesson covers, drills, practice scenarios, and VIDEO_CATALOG stills all point here (e.g. `architectural/`, `fleet/`, `trailer/`, `van/`, `prep/`, `qc/`, `rv-bus/`, `box-truck/`).
+Extracted from shop Drive MOVs / local captures. Lesson covers, drills, practice scenarios, and VIDEO_CATALOG stills all point here (e.g. `architectural/`, `fleet/`, `trailer/`, `van/`, `prep/`, `qc/`, `rv-bus/`).
 
 ## Stock (`trainer/media/stock/`)
 | File | Source | License / notes | Used for |

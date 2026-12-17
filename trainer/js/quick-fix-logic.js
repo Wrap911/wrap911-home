@@ -1,5 +1,5 @@
 /* WRAP 911 — offline Quick Fix lookup (build 32).
-   Local only. No checkout, no network, no temperatures, no Arlon.
+   Local only. No checkout, no network, no temperatures, no other film brands.
    Brands named only when needed: 3M, Avery Dennison, BriteLine. Follow the film's TDS. */
 (function (root) {
   var BRANDS = "3M, Avery Dennison, or BriteLine";

@@ -31,7 +31,7 @@
     dirt: ["prep", "cleaning"], dirty: ["prep", "cleaning"], cleaning: ["prep", "clean"],
     ppf: ["clear", "edge"], window: ["storefront", "glass"], glass: ["storefront", "window"],
     wall: ["storefront", "interior", "architectural"],
-    truck: ["box truck"], camper: ["rv"], bus: ["rv"], suv: ["fleet"],
+    truck: ["trailer"], camper: ["rv"], bus: ["rv"], suv: ["fleet"],
     price: ["pricing", "calculator"], quote: ["calculator", "pricing"], estimate: ["calculator"],
     restore: ["restore purchases"], purchase: ["pricing", "restore"]
   };
@@ -44,7 +44,7 @@
     { re: /won'?t stick (?:by|at|on|to) the edge|will not stick (?:by|at|on|to) the edge|edge (?:is |keeps? )?lift|lifting at the edge|edge lift|won'?t stay (?:by|at|on) the edge/i, add: "edge lift", topics: ["edge lift"] },
     { re: /clear film|paint protection|\bppf\b|clear bra|clear wrap/i, add: "ppf edge lift", topics: ["ppf", "edge lift"] },
     { re: /rivets?[\s\w-]{0,24}trailer|trailer[\s\w-]{0,24}rivets?/i, add: "trailer rivets", vehicle: "trailer", topics: ["rivet"] },
-    { re: /rivets?[\s\w-]{0,24}(?:box\s*)?truck|(?:box\s*)?truck[\s\w-]{0,24}rivets?/i, add: "rivets box truck", vehicle: "box-truck", topics: ["rivet"] },
+    { re: /rivets?[\s\w-]{0,24}truck|truck[\s\w-]{0,24}rivets?/i, add: "rivets trailer", vehicle: "trailer", topics: ["rivet"] },
     { re: /dirt|won'?t come off|film won'?t stick|will not stick|won'?t stick after|prep|clean(?:ing)? the panel/i, add: "prep cleaning dirt", topics: ["prep", "cleaning"] },
     { re: /silvering[\s\w-]{0,24}(?:storefront|window)|(?:storefront|window)[\s\w-]{0,24}silvering/i, add: "silvering storefront", vehicle: "storefront", topics: ["silvering"] },
     { re: /storefront|window (?:film|wrap|install)|architectural/i, add: "storefront", vehicle: "storefront" },
@@ -54,7 +54,6 @@
   function detectVehicle(q) {
     var s = String(q || "").toLowerCase();
     if (/\btrailers?\b|\bsemi\b/.test(s)) return "trailer";
-    if (/box\s*trucks?|straight trucks?/.test(s)) return "box-truck";
     if (/\brvs?\b|motorhome|class\s*c|\bcampers?\b|\bbus(?:es)?\b/.test(s)) return "rv-bus";
     if (/storefront|architectural|\bwindows?\b|\bglass\b|\bwalls?\b/.test(s)) return "storefront";
     if (/\bvans?\b|sprinter|transit/.test(s)) return "van";

@@ -21,13 +21,13 @@ function item(partial) {
 var INDEX = [
   item({ id: "tr-rivet-rows", type: "lesson", title: "Trailer Rivet Rows", vehicleId: "trailer",
     keys: "Trailer rivet brush post-heat", body: "Rivet rows seated after alignment. No tents." }),
-  item({ id: "bt-rivet-mastery", type: "lesson", title: "Rivet Mastery", vehicleId: "box-truck",
-    keys: "Box truck rivet", body: "Set each rivet. No tents." }),
+  item({ id: "tr-rivet-rows-b", type: "lesson", title: "Trailer rivet field", vehicleId: "trailer",
+    keys: "Trailer rivet", body: "Set each rivet. No tents." }),
   item({ id: "van-mistake", type: "mistake", title: "Using trailer rivet slits on a van liftgate", vehicleId: "van",
     keys: "Deep Recess Van", body: "trailer rivet slits are a van liftgate mistake" }),
   item({ id: "van-deep-recess", type: "lesson", title: "Deep Recess / Liftgate Tuck", vehicleId: "van",
     keys: "Van recess finger wrinkle", body: "Tuck the liftgate recess. Work out finger wrinkles." }),
-  item({ id: "bt-prep-cleaning", type: "lesson", title: "Prep & Cleaning — Dirt Traps", vehicleId: "rv-bus",
+  item({ id: "bt-prep-cleaning", type: "lesson", title: "Prep & Cleaning. Dirt Traps", vehicleId: "rv-bus",
     keys: "Prep cleaning dirt", body: "Dirt traps keep film from sticking." }),
   item({ id: "sf-perf-film", type: "lesson", title: "Architectural Panel Hang", vehicleId: "storefront",
     keys: "Storefront architectural", body: "Hang the architectural panel." }),
@@ -62,7 +62,7 @@ assert.ok(Search.tokens("bubbles won't go away").indexOf("away") < 0, "away is a
 
 assert.strictEqual(top("bubbles won't go away").title, "Silvering");
 assert.strictEqual(top("film tore at the corner").title, "Corner Trim / Edge Finish");
-assert.ok(["Surface Prep", "Prep & Cleaning — Dirt Traps", "Architectural Panel Hang"].indexOf(top("sticky stuff left on the wall").title) >= 0,
+assert.ok(["Surface Prep", "Prep & Cleaning. Dirt Traps", "Architectural Panel Hang"].indexOf(top("sticky stuff left on the wall").title) >= 0,
   "sticky residue on a wall hits prep or storefront, got " + top("sticky stuff left on the wall").title);
 assert.strictEqual(top("it keeps wrinkling").id, "van-deep-recess");
 assert.strictEqual(top("it won't stick by the edge").title, "Edge lift");

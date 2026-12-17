@@ -46,7 +46,7 @@
     "media/videos/architectural/gloss-recess-glass-out-yellow-squeegee.mp4": 1,
     "media/videos/fleet/dusty-rose-gmc-c-pillar-ladder-tuck.mp4": 1,
     "media/videos/fleet/dusty-rose-tailgate-gmc-emblem-bridge.mp4": 1,
-    "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.mp4": 1,
+    "media/videos/fleet/ford-e450-cab-door-blue-panel.mp4": 1,
     "media/videos/rv-bus/class-c-rv-stripe-walkaround-ford-e-350.mp4": 1,
     "media/videos/trailer/magenta-rivet-field-tented-heads.mp4": 1,
     "media/videos/architectural/purple-wall-liner-peel-squeegee.mp4": 1,
@@ -138,7 +138,6 @@
   };
   POOL.Fleet = POOL.Vehicles;
   POOL.Trailer = POOL.Vehicles;
-  POOL["Box truck"] = POOL.Vehicles;
   POOL["Work van"] = POOL.Vehicles;
   POOL["Tall side"] = POOL.Vehicles;
 
@@ -151,9 +150,8 @@
 
   /* Hotfix 2.6.5: vehicles with a complete workflow, in list order. rv-bus steps use the list schema
      ({title, media, steps[]}); app_extra.js renders that as a checklist. */
-  var OPEN_VEHICLES = ["box-truck", "van", "trailer", "rv-bus", "fleet", "storefront"];
+  var OPEN_VEHICLES = ["van", "trailer", "rv-bus", "fleet", "storefront"];
   var VEH_LABEL = {
-    "box-truck": { title: "Box Truck", summary: "Rivet fields, oversized panels, roll-up and swing doors." },
     storefront: { title: "Storefront", summary: "Walls, cabinets, glass, fixtures." }
   };
   window.WRAP911_OPEN_VEHICLES = OPEN_VEHICLES.slice();
@@ -163,8 +161,6 @@
     "Architectural": "Interior",
     "RV/Bus": "Vehicles",
     "Van": "Vehicles",
-    "Box Truck": "Vehicles",
-    "Box truck": "Vehicles",
     "Work van": "Vehicles",
     "Tall side": "Vehicles",
     "Fleet": "Vehicles",
@@ -251,7 +247,7 @@
        photos-pack/boost duplicates whenever they landed first, so they escaped the dedupe. */
     var first = runs++ === 0;
     var i, v, src;
-    /* Hotfix 2.6.5: the vehicle list used to collapse to one "Vehicles" card (box-truck) + "Interior" (storefront),
+    /* Hotfix 2.6.5: the vehicle list used to collapse to one Vehicles card plus Interior,
        so the van, trailer, RV and fleet workflows were unreachable. Every vehicle in OPEN_VEHICLES was checked
        (workflow steps present, every step image in the repo) and keeps its own card. Storefront card reads "Storefront" (1.3 build 27). */
     if (d.vehicles) {

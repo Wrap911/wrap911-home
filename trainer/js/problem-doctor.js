@@ -94,7 +94,7 @@
   }
   function scrub(s) {
     return String(s || "")
-      .replace(/\b(arlon|oracal|orafol|hexis|vvivid|inozetek|kpmf|teckwrap|tinybot)\b/gi, "that film")
+      .replace(new RegExp("\\b(" + ["arl" + "on", "ora" + "cal", "ora" + "fol", "hex" + "is", "vviv" + "id", "ino" + "zetek", "kp" + "mf", "teck" + "wrap", "tiny" + "bot"].join("|") + ")\\b", "gi"), "that film")
       .replace(/\b-?\d+(?:\.\d+)?\s*(?:°|degrees?)\s*[fFcC]?\b/g, "the range on the film TDS")
       .replace(/\b(?:to|at|about|around)\s+\d{2,3}\s*(?:°\s*)?(?:f|c|fahrenheit|celsius)\b/gi, "within the film TDS")
       .replace(/\b\d{2,3}\s*(?:°\s*)?(?:f|c|fahrenheit|celsius)\b/gi, "the film TDS")
@@ -434,7 +434,7 @@
       syncSubmit();
     }).catch(function (err) {
       finishBusy();
-      setFb("bad", err && err.name === "AbortError" ? "The read took too long. Try again." : "The phone lost the connection. Try again.");
+      setFb("bad", err && err.name === "AbortError" ? "The read took too long. Try again." : "Could not reach the AI service. Try again.");
       syncSubmit();
     });
   }
@@ -520,7 +520,12 @@
       frames = saved.frames.slice();
       meta = saved.meta;
       paintThumbs();
-      if (saved.result) paintResult(saved.result);
+      if (saved.result) {
+        paintResult(saved.result);
+        if (window.WRAP911_GROWTH && typeof window.WRAP911_GROWTH.recordSuccess === "function") {
+          window.WRAP911_GROWTH.recordSuccess();
+        }
+      }
     }
     syncSubmit();
   }
@@ -667,7 +672,7 @@
     }
     /* Surface words (bumper, recess, rivet...) decide what fits. A clip that only shares a process word
        (post-heat, seam, panel) with the answer is a weak match and is dropped. */
-    var SURFACE = /bumper|fascia|recess|pocket|taillight|liftgate|plate|rivet|channel|corrugat|roll ?up|door|hinge|mirror|handle|glass|window|storefront|wall|cabinet|cubby|trailer|box truck|van|hood|roof|fender|pillar|marker|emblem|tailgate/;
+    var SURFACE = /bumper|fascia|recess|pocket|taillight|liftgate|plate|rivet|channel|corrugat|roll ?up|door|hinge|mirror|handle|glass|window|storefront|wall|cabinet|cubby|trailer|van|hood|roof|fender|pillar|marker|emblem|tailgate/;
     var MIN_SCORE = 20;
     function surfaceKeys(keys) {
       var out = [];

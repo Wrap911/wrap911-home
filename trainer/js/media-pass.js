@@ -9,7 +9,7 @@
   var JOB_ORDER = ["Problems", "Vehicles", "Interior"];
   var SUB_ORDER = {
     Problems: ["Cuts and openings", "Seams and seating", "Fingers and heat", "Channels and recesses", "Emblems", "QC", "Interior"],
-    Vehicles: ["Box trucks and vans", "Trailers", "RV and bus", "Passenger and fleet", "Graphics", "Vans and SUVs"],
+    Vehicles: ["Fleet vans", "Trailers", "RV and bus", "Passenger and fleet", "Graphics", "Vans and SUVs"],
     Interior: ["Walls", "Cabinets and kiosks", "Prep and cuts"]
   };
   var NEW_PHOTOS = [
@@ -173,7 +173,7 @@
     if (/trailer|rivet|marker|orange side/.test(s)) return "Trailers";
     if (/rv|bus|entry|inlay/.test(s)) return "RV and bus";
     if (/graphic|print|hex|circle/.test(s)) return "Graphics";
-    if (/box|cab|e-450|e450/.test(s)) return "Box trucks and vans";
+    if (/cab|e-450|e450|cutaway/.test(s)) return "Fleet vans";
     return "Passenger and fleet";
   }
 

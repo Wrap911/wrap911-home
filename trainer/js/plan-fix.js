@@ -6,8 +6,8 @@
      sandbox can never send a real card to live checkout. */
   var CFG = window.WRAP911_CONFIG || {};
   var TEST = CFG.stripeTestMode === true;
-  var SEAT_URL = TEST ? (CFG.stripeTestSeatLink || "") : (CFG.stripeSeatLink || "https://buy.stripe.com/eVq8wQ1EDc9643nanD9ws04");
-  var PACK_URL = TEST ? (CFG.stripeTestPackLink || "") : (CFG.stripePaymentLink || "https://buy.stripe.com/3cI6oI3ML8WU2ZjdzP9ws03");
+  var SEAT_URL = "";
+  var PACK_URL = "";
   var FIELD_URL = CFG.fieldSkuLive ? (TEST ? (CFG.stripeTestFieldLink || "") : (CFG.stripeFieldLink || "")) : "";
   var YEAR = 365 * 86400000;
 
@@ -209,7 +209,7 @@
       } else if (lic.source === "apple") {
         card.innerHTML = "<strong>Shop pack · 5 phones</strong><p>This phone is unlocked for 12 months. Your extra seat codes will appear here. Until then, email " + (mail ? "<a href=\"mailto:" + mail + "?subject=WRAP%20911%20Apple%20crew%20code\">" + mail + "</a>" : "us") + " and we will send the codes for the other four phones.</p>";
       } else {
-        card.innerHTML = "<strong>Shop pack · 5 phones</strong><p>This phone is in for 12 months. For the other four phones, email " + (mail ? "<a href=\"mailto:" + mail + "?subject=WRAP%20911%20crew%20code\">" + mail + "</a>" : "us") + " with your Stripe receipt and we send your crew code.</p>";
+        card.innerHTML = "<strong>Shop pack · 5 phones</strong><p>This phone is in for 12 months. For the other four phones, email " + (mail ? "<a href=\"mailto:" + mail + "?subject=WRAP%20911%20crew%20code\">" + mail + "</a>" : "us") + " and we send the codes. Do not type a code in this app.</p>";
       }
     } else if (lic.sku === "pass") {
       card.innerHTML = "<strong>7-Day Pass</strong><p>This phone is unlocked for 7 days from the purchase. It does not cover a second phone and it does not auto-renew.</p>";
@@ -246,19 +246,19 @@
       return;
     }
     if (window.WRAP911_SANDBOX_NO_CHECKOUT) {
-      card.innerHTML = "<strong>Sandbox: checkout is off</strong><p>This is the local test copy. Add a Stripe test-mode link in config.js (stripeTestPackLink / stripeTestSeatLink) to test checkout. No live charge was started.</p>";
+      card.innerHTML = "<strong>Checkout is off</strong><p>This copy sells with Apple on the Pricing screen. No live charge was started.</p>";
       return;
     }
     if (stripeReturn) {
       var mail2 = (window.WRAP911_CONFIG && window.WRAP911_CONFIG.contactEmail) || "";
-      card.innerHTML = "<strong>Just paid?</strong><p>This return link does not unlock the trainer by itself. Email " + (mail2 ? "<a href=\"mailto:" + mail2 + "?subject=WRAP%20911%20unlock\">" + mail2 + "</a>" : "us") + " with your Stripe receipt and we send your unlock code.</p><p><a href=\"?buy=seat\">Buy 1 seat · $24.99</a> · <a href=\"?buy=pack\">Buy shop pack · $89.99</a></p>";
+      card.innerHTML = "<strong>Just paid?</strong><p>This return link does not unlock the trainer by itself. Email " + (mail2 ? "<a href=\"mailto:" + mail2 + "?subject=WRAP%20911%20unlock\">" + mail2 + "</a>" : "us") + " with your receipt. Buy with Apple on the Pricing screen.</p>";
       return;
     }
     if (missed) {
-      card.innerHTML = "<strong>Checkout did not stick to this phone</strong><p>Start again from the buy button on this same phone. A shared return link does not open the trainer by itself.</p><p><a href=\"?buy=seat\">Buy 1 seat · $24.99</a> · <a href=\"?buy=pack\">Buy shop pack · $89.99</a></p>";
+      card.innerHTML = "<strong>Checkout did not stick to this phone</strong><p>Open Pricing and buy with Apple on this phone.</p>";
       return;
     }
-    card.innerHTML = "<strong>Two different buys</strong><p>$24.99 unlocks this phone only. $89.99 unlocks this phone and gives you a crew code for four more.</p><p><a href=\"?buy=seat\">Buy 1 seat · $24.99</a> · <a href=\"?buy=pack\">Buy shop pack · $89.99</a></p>";
+    card.innerHTML = "<strong>Two different buys</strong><p>$24.99 unlocks this phone only. $89.99 unlocks this phone and covers four more. Buy with Apple on the Pricing screen.</p>";
   }
 
   document.addEventListener("click", function (e) {

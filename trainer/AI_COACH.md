@@ -39,12 +39,12 @@ Then set in live `trainer/js/config.js`:
 aiEndpoint: "https://wrap911-coach-proxy.<subdomain>.workers.dev",
 ```
 
-Keep `stripeTestMode: false` and real `buy.stripe.com` Payment Links.
+iOS sells with StoreKit only. Do not put a payment link in the app.
 
 ## Client behavior
 
 - `sendQuestion` → cloud first when endpoint set → on failure, local SOP + note.
-- Worker strips client `system` messages and applies WRAP 911 rules (3M / Avery Dennison / BriteLine only; **never invent temps / dwell / stretch % / chem** — always TDS).
+- Worker strips client `system` messages and applies WRAP 911 rules (3M / Avery Dennison / BriteLine only; **never invent temps / dwell / stretch % / chem**. Always TDS).
 - Brands only: **3M · Avery Dennison · BriteLine**.
 
 ## Media drafts / categorize

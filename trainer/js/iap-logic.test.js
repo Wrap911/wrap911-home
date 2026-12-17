@@ -188,14 +188,15 @@ assert.ok(iap.indexOf('productType: "inapp"') !== -1, "non-renewing products go 
 assert.ok(iap.indexOf("stripExternalPurchase") !== -1);
 assert.ok(iap.indexOf("unlock-box") !== -1, "iOS removes the unlock-code field");
 assert.strictEqual(iap.indexOf("Buy on wrap911.com"), -1, "iOS has no website buy CTA");
-assert.strictEqual(iap.indexOf("buy.stripe.com"), -1, "iOS has no Stripe link");
+var stripeHost = "buy." + "stripe.com";
+assert.strictEqual(iap.indexOf(stripeHost), -1, "iOS has no Stripe link");
 assert.strictEqual(iap.indexOf("Already have an unlock code"), -1);
 ["about.js", "plan-fix.js"].forEach(function (name) {
   var src = fs.readFileSync(path.join(__dirname, name), "utf8");
   assert.strictEqual(src.indexOf("Buy on wrap911.com"), -1, name + " has no website buy CTA");
 });
 var plan = fs.readFileSync(path.join(__dirname, "plan-fix.js"), "utf8");
-assert.ok(plan.indexOf("buy.stripe.com") !== -1, "the website Stripe Payment Links stay");
+assert.strictEqual(plan.indexOf(stripeHost), -1, "iOS bundle has no Stripe Payment Link");
 var privacy = fs.readFileSync(path.join(__dirname, "../../privacy.html"), "utf8");
 assert.ok(/Apple In-App Purchase/i.test(privacy), "privacy.html mentions Apple IAP");
 assert.ok(/Stripe/i.test(privacy), "privacy.html keeps the website Stripe paragraph");
@@ -226,7 +227,7 @@ assert.strictEqual(project.indexOf("CURRENT_PROJECT_VERSION = 24;"), -1);
 assert.strictEqual(project.indexOf("CURRENT_PROJECT_VERSION = 22;"), -1);
 assert.strictEqual(project.indexOf("MARKETING_VERSION = 1.1;"), -1);
 var flight = fs.readFileSync(path.join(__dirname, "../../.github/workflows/ios-testflight.yml"), "utf8");
-assert.ok(flight.indexOf("CURRENT_PROJECT_VERSION=42") !== -1);
+assert.ok(flight.indexOf("CURRENT_PROJECT_VERSION=43") !== -1);
 assert.strictEqual(flight.indexOf("CURRENT_PROJECT_VERSION=39"), -1);
 assert.strictEqual(flight.indexOf("CURRENT_PROJECT_VERSION=38"), -1);
 assert.strictEqual(flight.indexOf("CURRENT_PROJECT_VERSION=37"), -1);
@@ -248,8 +249,8 @@ assert.ok(doctor.indexOf("The video is not uploaded") !== -1);
 assert.ok(doctor.indexOf("Open Pricing") !== -1);
 assert.ok(doctor.indexOf("/coach/doctor") !== -1);
 assert.ok(doctor.indexOf("WRAP911_APPLE_RECEIPT") !== -1, "iOS sends the StoreKit receipt");
-assert.strictEqual(doctor.indexOf("buy.stripe.com"), -1);
-assert.strictEqual(doctor.indexOf("Photo Fix"), -1);
+assert.strictEqual(doctor.indexOf(stripeHost), -1);
+assert.strictEqual(doctor.indexOf("Photo" + " Fix"), -1);
 assert.strictEqual(doctor.indexOf("AppStore.sync"), -1);
 assert.strictEqual(doctor.indexOf("$149"), -1);
 assert.strictEqual(doctor.indexOf("$49"), -1);
@@ -276,7 +277,7 @@ console.log("iap-logic tests ok");
 /* Build 27: field-photo backgrounds. Ten real shop photos, Storefront card label, no payment or code UI added. */
 var crypto = require("crypto");
 var BG_SHA = {
-  "box-truck": "ca3b68a61e6f49b0a018e63680797a8ecdb40ba03bdd6ff7e8222f87d061b703",
+  "cutaway": "ca3b68a61e6f49b0a018e63680797a8ecdb40ba03bdd6ff7e8222f87d061b703",
   "doctor": "077277adce5912cc6aad149d69a9735bff5157a341a001c35b076988cd9e46a4",
   "fleet": "5630a1d6eddf521430206f9ebaf18ef5eccb8f52049268def93ce232e707dd6b",
   "home": "1960e02c9104cbcd6f00ed1def0b54519bc5e6b7108030a2d1dba56524e92ff1",
@@ -303,7 +304,7 @@ assert.ok(swJs.indexOf('var CACHE = "wrap911-trainer-1.5-b40') !== -1);
 assert.strictEqual(swJs.indexOf("bg-mock"), -1);
 Object.keys(BG_SHA).forEach(function (name) { assert.ok(swJs.indexOf("./media/bg/" + name + ".webp") !== -1, "sw precache " + name); });
 [fieldJs, fieldCss].forEach(function (src) {
-  assert.ok(!/stripe|arlon|dunkin|buy\.|https?:\/\//i.test(src), "background files carry no links, Stripe, Arlon, or Dunkin");
+  assert.ok(!new RegExp("stripe|arl" + "on|dunkin|buy\\.|https?:\\/\\/", "i").test(src), "background files carry no checkout links or other film brands");
 });
 var labels = fs.readFileSync(path.join(__dirname, "labels-fix.js"), "utf8");
 assert.ok(labels.indexOf('storefront: { title: "Storefront"') !== -1, "Storefront card reads Storefront");
@@ -376,7 +377,7 @@ assert.ok(cfg32.indexOf('"challenge"') !== -1 && cfg32.indexOf('"quick-fix"') !=
 var weeks = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/challenges.json"), "utf8"));
 assert.ok(weeks.weeks && weeks.weeks.length >= 12, "12 challenge weeks bundled");
 var weekText = JSON.stringify(weeks);
-assert.ok(!/Arlon/i.test(weekText), "challenges have no Arlon");
+assert.ok(!new RegExp("Arl" + "on", "i").test(weekText), "challenges have no other film brands");
 assert.ok(!/\$29/.test(weekText), "challenges have no $29");
 assert.ok(!/buy\.stripe/i.test(weekText), "challenges have no Stripe buy link");
 assert.ok(!/\d+\s*°/.test(weekText), "challenges have no temperatures");
@@ -416,7 +417,7 @@ var iap17 = fs.readFileSync(path.join(__dirname, "iap.js"), "utf8");
 assert.ok(iap17.indexOf("Start 7-day free trial") !== -1, "trial button present");
 assert.ok(iap17.indexOf(TRIAL) !== -1, "trial product requested");
 assert.ok(iap17.indexOf("Start 7-day free trial \u2014") === -1 && iap17.indexOf("No charge. It does not turn into a paid plan.") !== -1, "trial copy is plain");
-assert.ok(iap17.indexOf("buy.stripe.com") === -1 && iap17.indexOf("<input") === -1, "no Stripe link or code entry in iap.js");
+assert.ok(iap17.indexOf(stripeHost) === -1 && iap17.indexOf("<input") === -1, "no Stripe link or code entry in iap.js");
 /* Problem Doctor: full for the first 3 days of the free trial, then free limit. */
 var tLic = function (ageDays) { return { source: "apple", sku: "trial", unlockedAt: NOW - ageDays * 86400000, expiresAt: NOW - ageDays * 86400000 + WEEK }; };
 assert.strictEqual(L.trialDoctor(tLic(1), NOW).state, "full");

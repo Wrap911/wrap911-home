@@ -806,7 +806,7 @@
         updatedAt: Date.now(),
         workflowDone: {},
         materialBrand: "3M",
-        jobType: "box-truck",
+        jobType: "van",
         coverage: "Partial sides + rear"
       });
     }

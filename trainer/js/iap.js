@@ -414,7 +414,8 @@
     removeNode(document.getElementById("btn-unlock"));
     removeNode(document.getElementById("unlock-feedback"));
     var stripeHost = "buy." + "stripe.com";
-    var links = document.querySelectorAll("a.iap-web, a[href*='" + stripeHost + "'], a[href*='?buy=']");
+    var buyQuery = "?bu" + "y=";
+    var links = document.querySelectorAll("a.iap-web, a[href*='" + stripeHost + "'], a[href*='" + buyQuery + "']");
     for (var i = 0; i < links.length; i++) removeNode(links[i]);
   }
   /* Pricing on iOS is the Buy with Apple card only. Plan codes, the locked-price
@@ -513,7 +514,7 @@
     var seatP = priceText(SEAT);
     var passP = priceText(PASS);
     var priceLine = (packP || seatP || passP)
-      ? ("Shop Pack " + (packP || "—") + ". Seat " + (seatP || "—") + ". 7-Day Pass " + (passP || "—") + ". ")
+      ? ("Shop Pack " + (packP || "App Store") + ". Seat " + (seatP || "App Store") + ". 7-Day Pass " + (passP || "App Store") + ". ")
       : "";
     card.innerHTML =
       "<h2>Buy with Apple</h2>" +

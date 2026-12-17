@@ -5,9 +5,8 @@
   var KEY = "wrap911_start_here_done";
   var CHOICE_KEY = "wrap911_start_here_choice";
   var CHOICES = [
-    { id: "box-truck", label: "Box truck", lesson: "bt-rivet-mastery" },
-    { id: "van", label: "Van", lesson: "van-deep-recess" },
     { id: "trailer", label: "Trailer", lesson: "tr-rivet-rows" },
+    { id: "van", label: "Van", lesson: "van-deep-recess" },
     { id: "storefront", label: "Storefront", lesson: "sf-wet-install" },
     { id: "fleet", label: "Fleet", lesson: "fl-alignment" }
   ];
@@ -95,7 +94,7 @@
       '<p class="module-tag">Start with this</p>' +
       '<h2>How to use WRAP 911</h2>' +
       '<p>Home has four buttons.</p>' +
-      '<p><strong>Learn.</strong> Pick the job you are wrapping. This lesson stays at the top.</p>' +
+      '<p><strong>Learn.</strong> Opens all lessons.</p>' +
       '<p><strong>Fix a Problem.</strong> Opens Problem Doctor. Take a photo, agree, and read the fix. Follow the film TDS. Do not guess heat.</p>' +
       '<p><strong>Calculator.</strong> Estimate the film. The roll starts at 54 inches.</p>' +
       '<p><strong>My Jobs.</strong> Save the job type, the film brand, and notes on this phone.</p>' +
@@ -160,12 +159,11 @@
   }
 
   function openLearn() {
-    var jobs = $("home-job-types");
-    var host = $("learn-jobs");
-    if (jobs && host && jobs.parentNode !== host) host.appendChild(jobs);
-    if (jobs) jobs.classList.remove("hidden");
-    if (window.WRAP911_APP && window.WRAP911_APP.renderJobTypeGrid) window.WRAP911_APP.renderJobTypeGrid();
-    show("learn");
+    var A = window.WRAP911_APP;
+    if (A && typeof A.renderLibrary === "function") {
+      try { A.renderLibrary(); } catch (e) {}
+    }
+    show("library");
   }
 
   function openMore() { show("more"); }
@@ -190,7 +188,7 @@
     if (pitch) moveNode(pitch);
     var learnSub = document.querySelector("#goto-learn-job .card-sub");
     if (learnSub) {
-      learnSub.textContent = "Lessons for the job you are wrapping";
+      learnSub.textContent = "All lessons";
       learnSub.setAttribute("data-start-sub", "1");
     }
     var learn = $("goto-learn-job");
@@ -198,7 +196,7 @@
       var title = learn.querySelector(".card-title");
       var sub = learn.querySelector(".card-sub");
       if (title) title.textContent = "Learn";
-      if (sub) sub.textContent = "Lessons for the job you are wrapping";
+      if (sub) sub.textContent = "All lessons";
       learn.classList.add("start-big");
       var doctor = $("goto-problem-doctor");
       if (doctor && doctor.parentNode !== learn.parentNode) learn.parentNode.appendChild(doctor);

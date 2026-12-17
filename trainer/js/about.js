@@ -35,7 +35,7 @@
       '<h2>Built by an installer</h2>' +
       '<p>Right after I finished training, my trainer took another job, and suddenly I was on my own with installs I wasn\'t ready for. I ruined vinyl, wasted money, and had nobody to call when things went wrong. Every lesson came the hard way, through my own mistakes. I built WRAP 911 so you don\'t have to learn it alone.</p>' +
       '<h2>Trains the jobs that walk in</h2>' +
-      '<ul><li>Box trucks and trailers: rivets, seams, rollup doors.</li>' +
+      '<ul><li>Trailers: rivets, seams, rollup doors.</li>' +
       '<li>Vans and fleet: deep recesses, handles, lights.</li>' +
       '<li>Walls, storefront glass, cabinets.</li></ul>' +
       '<h2>Real bay footage</h2>' +
@@ -53,32 +53,17 @@
   }
 
   function pricing() {
-    if (iosApp()) {
-      return '' +
-        '<div class="plan-row">' +
-        '<div class="card default"><strong>Shop Pack</strong><p>5 seats. 12 months. One-time. This phone plus four more.</p></div>' +
-        '<div class="card"><strong>Seat</strong><p>1 tech. 12 months. One-time. This phone only.</p></div>' +
-        '</div>' +
-        '<p class="muted">Buy with Apple on the Pricing screen. The App Store shows the price. It does not auto-renew. No account.</p>' +
-        '<p><button type="button" class="secondary" data-about-go="pricing-screen">Open Pricing</button></p>';
-    }
-    var field = CFG.fieldSkuLive ? '<div class="card"><strong>W911-FIELD · $29/mo</strong><p>One tech, month to month. To cancel, contact us.</p><p><a href="?buy=field">Start Field</a></p></div>' : "";
     return '' +
       '<div class="plan-row">' +
-      '<div class="card default"><strong>W911-PACK · $89.99 one-time</strong><p>5 seats. 12 months. For a crew. Best value.</p><p><a href="?buy=pack"><button type="button">Buy the Shop Pack</button></a></p></div>' +
-      '<div class="card"><strong>W911-SEAT · $24.99 one-time</strong><p>1 tech. 12 months. One phone.</p><p><a href="?buy=seat">Buy 1 seat</a></p></div>' +
-      field +
+      '<div class="card default"><strong>Shop Pack · $89.99</strong><p>5 seats. 12 months. One-time. This phone plus four more.</p></div>' +
+      '<div class="card"><strong>Seat · $24.99</strong><p>1 tech. 12 months. One-time. This phone only.</p></div>' +
       '</div>' +
-      '<p class="muted">One-time plans do not auto-renew. Pay with Stripe on the phone you will train on.</p>' +
-      (CFG.stripeTestMode ? '<p class="example-banner">Sandbox copy: checkout is off unless a Stripe test link is set.</p>' : "") +
-      '<p><button type="button" class="secondary" data-about-go="pricing-screen">Enter an unlock code</button></p>';
+      '<p class="muted">Buy with Apple on the Pricing screen. The App Store shows the price. It does not auto-renew. No account.</p>' +
+      '<p><button type="button" class="secondary" data-about-go="pricing-screen">Open Pricing</button></p>';
   }
 
   function shops() {
-    var crew = iosApp()
-      ? '<li>One Shop Pack covers 5 phones for 12 months. Buy it with Apple on the Pricing screen.</li>'
-      : '<li>One Shop Pack covers 5 phones for 12 months.</li>' +
-        '<li>Buy on the lead phone. Type the crew code on up to 4 more phones.</li>';
+    var crew = '<li>One Shop Pack covers 5 phones for 12 months. Buy it with Apple on the Pricing screen.</li>';
     return '' +
       '<h2>For shop owners and crew leads</h2>' +
       '<ul>' + crew +
@@ -93,13 +78,9 @@
     var L = n(D.trainingLessons), W = n(D.vehicles), P = n(D.practiceScenarios), PH = n(D.photoLessons), V = (D.VIDEO_CATALOG || []).length;
     var q = [
       ["What do I get?", "About " + L + " lessons, " + W + " job workflows, " + P + " practice runs, " + PH + " photo lessons, " + V + " video clips, drills, Coach and a material calculator. Everything opens after unlock."],
-      ["How does unlock work?", iosApp()
-        ? "Buy with Apple on the Pricing screen. No account. This phone unlocks for 12 months from the StoreKit purchase. Restore purchases (in Settings, or on the Pricing screen) reads your Apple purchases on this phone. It does not ask for an Apple Account."
-        : "Buy with Stripe on the phone you train on. Stripe sends you back and that phone unlocks. A Shop Pack also gives a crew code for 4 more phones."],
+      ["How does unlock work?", "Buy with Apple on the Pricing screen. No account. This phone unlocks for 12 months from the StoreKit purchase. Restore purchases (in Settings, or on the Pricing screen) reads your Apple purchases on this phone. It does not ask for an Apple Account."],
       ["How long does it last?", "Seat and Pack: 12 months from unlock, one payment, no auto-renew."],
-      ["Refunds?", iosApp()
-        ? ("Ask first: " + contactLine() + ". Apple bills the purchase.")
-        : ("Ask first: " + contactLine() + ". Send your Stripe receipt.")],
+      ["Refunds?", "Ask first: " + contactLine() + ". Apple bills the purchase."],
       ["I cleared my browser and lost access.", iosApp()
         ? "Open Settings, then Restore purchases. It reads your Apple purchases on this phone."
         : "The unlock lives on the phone. Contact " + contactLine() + " with your receipt."],

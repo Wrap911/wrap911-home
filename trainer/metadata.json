@@ -24,7 +24,7 @@
    "seats": 5,
    "termMonths": 12,
    "default": true,
-   "buyParam": "?buy=pack"
+   "buyParam": ""
   },
   {
    "sku": "W911-SEAT",
@@ -33,7 +33,7 @@
    "billing": "one-time",
    "seats": 1,
    "termMonths": 12,
-   "buyParam": "?buy=seat"
+   "buyParam": ""
   },
   {
    "sku": "W911-FIELD",
@@ -41,7 +41,7 @@
    "currency": "USD",
    "billing": "monthly",
    "seats": 1,
-   "buyParam": "?buy=field",
+   "buyParam": "",
    "note": "Off in the trainer since 2026-09-27 (fieldSkuLive false). Not on the sales page. The Stripe link is still live and returns to ?license=STRIPE, which no longer unlocks."
   }
  ],
@@ -146,7 +146,7 @@
   {
    "id": "bt-rivet-mastery",
    "title": "Rivet Mastery",
-   "category": "box-truck",
+   "category": "fleet",
    "access": "free",
    "goal": "One rivet row seated head by head. No tents or silvering after cool-down.",
    "timeBox": "30 min drill: one rivet row on a scrap panel (starting target \u2014 set your own)",
@@ -165,7 +165,7 @@
     "passPhoto"
    ],
    "related": {
-    "vehicle": "box-truck",
+    "vehicle": "fleet",
     "practice": "prac-rivet",
     "badge": "badge-bt-rivet",
     "video": "v-mid-6788"
@@ -174,7 +174,7 @@
   {
    "id": "bt-oversized-panels",
    "title": "Oversized Panel Handling",
-   "category": "box-truck",
+   "category": "fleet",
    "access": "paid",
    "goal": "Hang one tall panel level with two people. Nobody stretches off a ladder.",
    "timeBox": "45 min, two techs (starting target \u2014 set your own)",
@@ -193,7 +193,7 @@
     "passPhoto"
    ],
    "related": {
-    "vehicle": "box-truck",
+    "vehicle": "fleet",
     "practice": "prac-panel-align",
     "badge": "badge-bt-panels",
     "video": "v-mid-8962"
@@ -230,7 +230,7 @@
   {
    "id": "bt-swing-door",
    "title": "Swing Door Workflow",
-   "category": "box-truck",
+   "category": "fleet",
    "access": "paid",
    "goal": "Graphic lines up across both doors. Hinge cuts are clean. Doors slam without lift.",
    "timeBox": "45 min per door pair (starting target \u2014 set your own)",
@@ -238,7 +238,7 @@
    "steps": 5,
    "quiz": 3,
    "media": {
-    "path": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
+    "path": "media/videos/fleet/ford-e450-cab-door-blue-panel.jpg",
     "local": true,
     "live": false
    },
@@ -249,7 +249,7 @@
     "passPhoto"
    ],
    "related": {
-    "vehicle": "box-truck",
+    "vehicle": "fleet",
     "practice": "prac-seam",
     "badge": "badge-bt-swing",
     "video": "v-named-architectural-wrap-cutting-a-1otK4E"
@@ -705,8 +705,8 @@
  ],
  "workflows": [
   {
-   "id": "box-truck",
-   "title": "Box Truck",
+   "id": "fleet",
+   "title": "Fleet",
    "category": "workflow",
    "access": "paid",
    "summary": "Rivet fields, oversized panels, roll-up and swing doors.",

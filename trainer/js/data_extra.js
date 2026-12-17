@@ -1,13 +1,7 @@
-/* WRAP 911 — full system spec data (vehicles, lessons, workflows, practice, badges, VIDEO_CATALOG) */
+/* WRAP 911. Full system spec data (vehicles, lessons, workflows, practice, badges, VIDEO_CATALOG) */
 (function () {
   if (!window.WRAP911_DATA) window.WRAP911_DATA = {};
 window.WRAP911_DATA.vehicles = [
-  {
-    "id": "box-truck",
-    "title": "Box Truck",
-    "icon": "🚛",
-    "summary": "Rivet fields, oversized panels, roll-up and swing doors."
-  },
   {
     "id": "van",
     "title": "Van",
@@ -62,142 +56,6 @@ window.WRAP911_DATA.brands = [
   "BriteLine"
 ];
 window.WRAP911_DATA.trainingLessons = [
-  {
-    "id": "bt-rivet-mastery",
-    "vehicleId": "box-truck",
-    "title": "Rivet Mastery",
-    "goal": "One rivet row seated head by head. No tents or silvering after cool-down.",
-    "timeBox": "30 min drill: one rivet row on a scrap panel (starting target. Set your own)",
-    "badgeId": "badge-bt-rivet",
-    "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
-    "mediaType": "photo",
-    "practiceId": "prac-rivet",
-    "keyTechniques": [
-      "Identify rivet/weld lines before final commitment",
-      "Warm film per product TDS. Never invent a temperature",
-      "Set each rivet individually: press and purge air around the head",
-      "Work from the flat into the seam; do not force a whole row in one stretch"
-    ],
-    "tools": [
-      "Felt/soft squeegee",
-      "Foam pad or rivet brush",
-      "Heat gun or torch (stable base)",
-      "Knifeless tape / fresh blades",
-      "IPA & microfiber"
-    ],
-    "commonMistakes": [
-      "Leaving film bridged over rivets (tents that lift)",
-      "Scorching film with held heat instead of following TDS",
-      "Stretching the entire rivet field in one heroic pull"
-    ],
-    "steps": [
-      "Prep and mark rivet rows; confirm film is 3M, Avery Dennison, or BriteLine cast suitable for commercial sides.",
-      "Glass the flat field first; leave rivet lines staged, not crushed.",
-      "Soften film per the exact product TDS, then set rivets one by one.",
-      "Post-heat edges and rivets so the film remembers the shape.",
-      "QC: walk the row for tents, silvering, and dirty bases."
-    ],
-    "quiz": [
-      {
-        "q": "Why articulate film around each rivet instead of bridging?",
-        "choices": [
-          "Bridging tents over rivet heads, trapping air and raising lift risk.",
-          "Bridging uses less film and hides the rivet completely.",
-          "Rivets never need attention on box trucks."
-        ],
-        "answer": 0
-      },
-      {
-        "q": "What heat guidance should you follow for rivet work?",
-        "choices": [
-          "Use one fixed heat number for every brand.",
-          "Follow the film maker's TDS for the exact 3M, Avery Dennison, or BriteLine product.",
-          "Hold the torch until the film looks melted and glossy."
-        ],
-        "answer": 1
-      },
-      {
-        "q": "Correct rivet-setting approach?",
-        "choices": [
-          "Stretch the whole row once, then ignore individual heads.",
-          "Warm, press, and purge air around each rivet head individually.",
-          "Pierce every rivet with the knife so air escapes through holes."
-        ],
-        "answer": 1
-      }
-    ],
-    "relatedVideoId": "v-mid-6788",
-    "failPhoto": "",
-    "passPhoto": ""
-  },
-  {
-    "id": "bt-oversized-panels",
-    "vehicleId": "box-truck",
-    "title": "Oversized Panel Handling",
-    "goal": "Hang one tall panel level with two people. Nobody stretches off a ladder.",
-    "timeBox": "45 min, two techs (starting target. Set your own)",
-    "badgeId": "badge-bt-panels",
-    "media": "media/photos/gallery/magenta-box-corner-tuck-top-lip.jpg",
-    "mediaType": "photo",
-    "practiceId": "prac-panel-align",
-    "keyTechniques": [
-      "Stage/hinge large panels from the ground when possible",
-      "Two-person hang on tall sides; ladder stable before squeegee",
-      "Glass the main field, then work excess to edges",
-      "Plan seams to shed water: upper panel laps over lower"
-    ],
-    "tools": [
-      "Extension ladder (locked)",
-      "Hinge tape / masking tape",
-      "Magnet holders",
-      "Wide soft squeegee",
-      "Second installer"
-    ],
-    "commonMistakes": [
-      "Climbing while wrestling a full loose sheet",
-      "Overreaching instead of moving the ladder",
-      "Crooked horizontal registration on tall graphics"
-    ],
-    "steps": [
-      "Measure and dry-fit; mark hinge line.",
-      "Stage the panel on a hinge-tape line; clear the floor under the ladder.",
-      "Set and lock the platform, then climb to squeegee.",
-      "Glass the field from the hinge; manage fingers laterally; lap seams upper over lower.",
-      "QC level lines from a distance before committing recesses."
-    ],
-    "quiz": [
-      {
-        "q": "Safest way to handle a full-height box-side panel?",
-        "choices": [
-          "Stage/hinge the panel, keep ladder stable, avoid climbing while wrestling loose film.",
-          "Stand on the top cap to stretch the seam in one pass.",
-          "Climb with the full panel in both hands to save a trip."
-        ],
-        "answer": 0
-      },
-      {
-        "q": "When do you glass the main field on an oversized panel?",
-        "choices": [
-          "After all recesses and rivets are finished.",
-          "First, secure the main plane, then feed edges and hardware.",
-          "Never, only wet-install oversized panels."
-        ],
-        "answer": 1
-      },
-      {
-        "q": "On a tall box side, a horizontal seam between two panels should lap which way?",
-        "choices": [
-          "Upper panel over lower, so water runs over the seam, not into it.",
-          "Lower over upper so wind cannot lift.",
-          "Overlaps are optional on box trucks."
-        ],
-        "answer": 0
-      }
-    ],
-    "relatedVideoId": "v-mid-8962",
-    "failPhoto": "",
-    "passPhoto": ""
-  },
   {
     "id": "bt-rollup-door",
     "vehicleId": "rv-bus",
@@ -263,73 +121,6 @@ window.WRAP911_DATA.trainingLessons = [
       }
     ],
     "relatedVideoId": "v-mid-1039",
-    "failPhoto": "",
-    "passPhoto": ""
-  },
-  {
-    "id": "bt-swing-door",
-    "vehicleId": "box-truck",
-    "title": "Swing Door Workflow",
-    "goal": "Graphic lines up across both doors. Hinge cuts are clean. Doors slam without lift.",
-    "timeBox": "45 min per door pair (starting target. Set your own)",
-    "badgeId": "badge-bt-swing",
-    "media": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
-    "mediaType": "photo",
-    "practiceId": "prac-seam",
-    "keyTechniques": [
-      "Map hinges and latch before layout",
-      "Keep graphic continuous across paired doors when design requires",
-      "Cut hinge lines intentionally, don't tear at knuckles",
-      "Post-heat edges that see slam cycles"
-    ],
-    "tools": [
-      "Hinge marks / tape",
-      "Knifeless or sharp blade",
-      "Soft squeegee",
-      "Heat per TDS"
-    ],
-    "commonMistakes": [
-      "Wrapping through hinges without planned cuts",
-      "Misaligned left/right door graphics",
-      "Skipping edge lock on latch side"
-    ],
-    "steps": [
-      "Open doors; clean hinge barrels and latch faces.",
-      "Dry-fit for graphic continuity across both doors.",
-      "Install field, then cut and tuck at hinge line.",
-      "Feed recesses; heat-set edges per TDS.",
-      "Slam-cycle QC both doors."
-    ],
-    "quiz": [
-      {
-        "q": "Before committing swing-door film, what should you map?",
-        "choices": [
-          "Hinges, latch, and whether graphics must read across both doors.",
-          "Only the tire brand.",
-          "Nothing, swing doors are always solid color."
-        ],
-        "answer": 0
-      },
-      {
-        "q": "Best approach at hinge knuckles?",
-        "choices": [
-          "Planned cut and tuck. Do not tear film through the hinge.",
-          "Stretch film continuously through the hinge forever.",
-          "Glue hinge shut so it never moves."
-        ],
-        "answer": 0
-      },
-      {
-        "q": "Why post-heat swing-door edges?",
-        "choices": [
-          "Slam cycles stress edges, lock film per TDS to reduce peel.",
-          "To change the pantone of the print.",
-          "Post-heat is never used on doors."
-        ],
-        "answer": 0
-      }
-    ],
-    "relatedVideoId": "v-named-architectural-wrap-cutting-a-1otK4E",
     "failPhoto": "",
     "passPhoto": ""
   },
@@ -1407,137 +1198,1028 @@ window.WRAP911_DATA.trainingLessons = [
     "failPhoto": "",
     "passPhoto": ""
   }
+,
+{
+    "id": "van-squeegee-strokes",
+    "vehicleId": "van",
+    "title": "Squeegee Strokes: Tack, Then Commit",
+    "goal": "Every inch of the panel bonded. No missed strips, no scratches, no trapped air.",
+    "timeBox": "15 min on a flat practice panel (starting target, set your own)",
+    "badgeId": "badge-van-squeegee",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Light strokes first to place and glass the film, firm strokes only once it sits right",
+      "Felt edge on the film face so the squeegee does not scratch it",
+      "Overlap every stroke by about half the blade so nothing gets skipped",
+      "Work from the hinge or center out to the edges, one section at a time"
+    ],
+    "tools": [
+      "Felt-edge squeegee",
+      "Spare felt sleeves",
+      "Masking tape for a hinge",
+      "Microfiber towel"
+    ],
+    "commonMistakes": [
+      "Pressing hard while the film is still being positioned",
+      "Side-by-side strokes with gaps between them",
+      "A bare or dirty squeegee edge on gloss or printed film",
+      "Pushing air toward a spot that is already stuck down"
+    ],
+    "steps": [
+      "Hinge or tack the film where it belongs. Do not bond anything yet.",
+      "Glass the section with light strokes so it lies flat with no wrinkles.",
+      "Bond it with firm strokes from the hinge or center out, each one overlapping the last by about half.",
+      "Keep the air moving toward an open edge, never toward a tacked area.",
+      "Re-squeegee every edge and overlap before you move on."
+    ],
+    "quiz": [
+      {
+        "q": "You are still positioning the film. How hard do you squeegee?",
+        "choices": [
+          "Firm, so it does not slide.",
+          "Light, just enough to place and glass it.",
+          "Do not touch it until it is trimmed."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Why overlap each stroke by about half the blade?",
+        "choices": [
+          "It looks better on video.",
+          "So no strip is missed. Missed strips become bubbles and lifts.",
+          "It makes the film stretch more."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Which way do you push trapped air?",
+        "choices": [
+          "Toward an open edge.",
+          "Toward the middle of the panel.",
+          "Toward a tacked corner."
+        ],
+        "answer": 0
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "fl-paint-check",
+    "vehicleId": "fleet",
+    "title": "Paint Check Before You Wrap",
+    "goal": "Know if the paint will survive the wrap and the removal before film goes on.",
+    "timeBox": "10 min per unit (starting target, set your own)",
+    "badgeId": "badge-fl-paint",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-seam",
+    "keyTechniques": [
+      "Run a quick tape test on each panel you will wrap",
+      "Look for chalky, peeling, or cracked paint and fresh body work",
+      "Repair paint must be fully cured per the paint maker and the film TDS",
+      "Write down what you found and show the owner before you start"
+    ],
+    "tools": [
+      "Strong masking or packing tape",
+      "Plastic applicator",
+      "Flashlight",
+      "Phone camera",
+      "Job notes"
+    ],
+    "commonMistakes": [
+      "Wrapping over peeling clear coat and getting blamed when it comes off with the wrap",
+      "Wrapping fresh repair paint before it has cured",
+      "Skipping the check because the unit looks clean"
+    ],
+    "steps": [
+      "Clean a small test spot on each panel you will wrap.",
+      "Press a strip of strong tape down hard with an applicator.",
+      "Rip it back fast, folded back on itself.",
+      "Look at the tape. Paint, clear coat, or chalk on it means that paint will not survive removal.",
+      "Photo the result, note it on the job, and tell the owner before any film goes on."
+    ],
+    "quiz": [
+      {
+        "q": "Paint comes off on the tape. What now?",
+        "choices": [
+          "Wrap it anyway. The film will hold it on.",
+          "Stop. Document it and tell the owner before you wrap.",
+          "Sand it and wrap the same day."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "The side was repainted two days ago. Wrap it?",
+        "choices": [
+          "Yes, if it feels dry.",
+          "Only after the paint is fully cured per the paint maker and the film TDS.",
+          "Yes, post-heat will cure it."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Why photo the tape test?",
+        "choices": [
+          "So the record shows the paint was bad before you started.",
+          "For social media.",
+          "It is not needed."
+        ],
+        "answer": 0
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "tr-outgas-check",
+    "vehicleId": "trailer",
+    "title": "Trailer Side Gas Check (FRP and Foam-Filled)",
+    "goal": "No bubbles showing up days after the install from a side that gives off gas.",
+    "timeBox": "5 min to set the test, check it the next day (starting target, set your own)",
+    "badgeId": "badge-tr-outgas",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Know which sides can give off gas: fiberglass (FRP), foam-filled walls, fresh paint, some plastics",
+      "Put a small test patch on before the job and leave it at least overnight",
+      "Bubbles under the patch mean wait and test again, do not wrap",
+      "Chalky gel coat needs cleaning down to a sound surface first"
+    ],
+    "tools": [
+      "Small scrap of the job film",
+      "Marker",
+      "Phone camera",
+      "Cleaning kit"
+    ],
+    "commonMistakes": [
+      "Wrapping a fresh FRP or foam-filled side the same day you see it",
+      "Pinning bubbles for days instead of finding the cause",
+      "Ignoring chalky gel coat"
+    ],
+    "steps": [
+      "Clean a small area on the trailer side.",
+      "Apply a scrap of the job film and squeegee it down well. Mark the date on it.",
+      "Leave it at least overnight.",
+      "Check for bubbles under the patch. None: go. Bubbles: the side is giving off gas.",
+      "If it bubbles, wait and retest. Tell the owner the job waits until the test passes."
+    ],
+    "quiz": [
+      {
+        "q": "Bubbles show up under the test patch the next morning. What does it mean?",
+        "choices": [
+          "The film is bad.",
+          "The side is giving off gas. Wait and retest.",
+          "Nothing. Wrap it."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Which side needs the gas check most?",
+        "choices": [
+          "Fiberglass or foam-filled trailer walls.",
+          "Window glass.",
+          "Painted steel that is years old."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Bubbles keep coming back on a finished FRP trailer. Best first move?",
+        "choices": [
+          "Keep pinning them every day.",
+          "Stop and check if the side is giving off gas before more film goes on.",
+          "Torch the panel."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "tr-seam-moisture",
+    "vehicleId": "trailer",
+    "title": "Dry the Seams and Rivet Lines",
+    "goal": "No water hiding in seams, rivet lines, or lower lips when film goes on.",
+    "timeBox": "10 min per side after washing (starting target, set your own)",
+    "badgeId": "badge-tr-dry",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-rivet",
+    "keyTechniques": [
+      "Water hides in rivet lines, panel seams, door bottoms and lower lips after a wash",
+      "Blow it out with air, then wipe the lips dry",
+      "Wrap a plastic applicator in a clean towel to reach into seam lips",
+      "Cold trailer into a warm bay sweats. Let it warm up and wipe again"
+    ],
+    "tools": [
+      "Air blower or compressed air",
+      "Plastic applicator",
+      "Lint-free towels",
+      "IPA wipe"
+    ],
+    "commonMistakes": [
+      "Wiping the face and leaving water in the seams",
+      "Starting right after a cold trailer rolls into a warm bay",
+      "Squeegeeing film over a wet rivet line"
+    ],
+    "steps": [
+      "Wash and rinse the side.",
+      "Blow out every seam, rivet line and lower lip, top to bottom.",
+      "Run a towel-wrapped applicator along each seam lip.",
+      "Final IPA wipe and let it flash off.",
+      "Run a dry finger along the lowest seam lip. Still wet: dry it again before film."
+    ],
+    "quiz": [
+      {
+        "q": "Where does water hide after a wash?",
+        "choices": [
+          "Only on the flat face.",
+          "Rivet lines, seams, door bottoms and lower lips.",
+          "Nowhere if you towel dry."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "A cold trailer just came into the warm bay and the side fogs up. Next?",
+        "choices": [
+          "Start right away.",
+          "Let it warm up, then wipe it dry again.",
+          "Post-heat the bare metal."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Best way to dry inside a seam lip?",
+        "choices": [
+          "Applicator wrapped in a clean towel.",
+          "Your bare finger.",
+          "Leave it, film will push the water out."
+        ],
+        "answer": 0
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "sf-knifeless-lead",
+    "vehicleId": "storefront",
+    "title": "Knifeless Tape: Lead, Tail and Pull",
+    "goal": "Clean cut lines with no blade on the surface and no wandering cut.",
+    "timeBox": "15 min on a practice panel (starting target, set your own)",
+    "badgeId": "badge-sf-knifeless",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-seam",
+    "keyTechniques": [
+      "Run the tape past the cut line on both ends so you have a lead and a tail to grab",
+      "Lay the film over the tape relaxed, not stretched",
+      "Pull the filament back low and along the line, not up and away",
+      "Pull out both halves of the carrier tape after the cut"
+    ],
+    "tools": [
+      "3M Knifeless Tape (the line made for the film you are cutting)",
+      "Felt-edge squeegee",
+      "Microfiber towel"
+    ],
+    "commonMistakes": [
+      "No lead left, so there is nothing to grab",
+      "Pulling the filament straight up, so it tears or wanders",
+      "Leaving carrier tape under the edge, so the edge lifts",
+      "Stretching film tight over the tape line"
+    ],
+    "steps": [
+      "Lay the tape where the cut goes, with several inches past each end.",
+      "Lay the film over it relaxed and press it onto the tape with a soft stroke.",
+      "Lift the lead out through the film.",
+      "Pull the filament back low and steady along the line.",
+      "Pull away the waste, then both carrier strips, and re-squeegee the new edge."
+    ],
+    "quiz": [
+      {
+        "q": "Why leave tape past both ends of the cut?",
+        "choices": [
+          "To save tape.",
+          "So you have a lead and a tail to grab and finish the cut.",
+          "It does not matter."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "How do you pull the filament?",
+        "choices": [
+          "Straight up, fast.",
+          "Back low and along the line, steady.",
+          "Across the line."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "The cut is done. What is left to remove?",
+        "choices": [
+          "Nothing.",
+          "Both halves of the carrier tape under the film.",
+          "The whole panel."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "van-wrinkle-recovery",
+    "vehicleId": "van",
+    "title": "Wrinkle and Crease Recovery",
+    "goal": "Wrinkles lifted and re-laid before they lock into the film.",
+    "timeBox": "10 min on a practice curve (starting target, set your own)",
+    "badgeId": "badge-van-wrinkle",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-recess",
+    "keyTechniques": [
+      "Never squeegee over a wrinkle. It locks into a crease",
+      "Lift the film back past where the wrinkle starts",
+      "Warm per the film's TDS so it relaxes, then re-glass with even tension",
+      "White marks or a sharp crease that will not relax means replace that piece"
+    ],
+    "tools": [
+      "Felt-edge squeegee",
+      "Heat gun, set per the film TDS",
+      "Wrap glove",
+      "Knifeless tape for a patch if needed"
+    ],
+    "commonMistakes": [
+      "Squeegeeing a wrinkle flat and calling it done",
+      "Pulling only one corner, which makes new wrinkles",
+      "Overheating film to force a crease out"
+    ],
+    "steps": [
+      "Stop squeegeeing as soon as a wrinkle forms.",
+      "Lift the film back past the start of the wrinkle.",
+      "Warm it only per the film's TDS so it relaxes.",
+      "Spread the tension evenly from two sides and re-glass it.",
+      "If it still shows white marks or a hard crease, replace that piece."
+    ],
+    "quiz": [
+      {
+        "q": "A wrinkle forms as you squeegee. First move?",
+        "choices": [
+          "Squeegee harder.",
+          "Stop and lift the film back past the wrinkle.",
+          "Cut it out with a blade on the paint."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "How hot do you heat to relax it?",
+        "choices": [
+          "Until it smokes.",
+          "Only as hot as the film's TDS says.",
+          "Heat does nothing."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "White stress marks stay after you re-lay it. Now?",
+        "choices": [
+          "Leave it.",
+          "Replace that piece.",
+          "Post-heat it until it shines."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "rv-emergency-exits",
+    "vehicleId": "rv-bus",
+    "title": "Bus Emergency Exits and Window Rules",
+    "goal": "Every emergency exit opens and stays marked after the wrap.",
+    "timeBox": "10 min check before release (starting target, set your own)",
+    "badgeId": "badge-rv-exits",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Find every emergency exit window, roof hatch and door before layout",
+      "Never cover or glue down an exit's rubber gasket, release handle or exit label",
+      "Trim the film back off the gasket so the window can open",
+      "Check local rules before putting window perf where the driver looks"
+    ],
+    "tools": [
+      "Marker or tape to flag exits",
+      "Knifeless tape",
+      "Felt-edge squeegee",
+      "QC checklist"
+    ],
+    "commonMistakes": [
+      "Wrapping right over the exit gasket",
+      "Covering exit labels or handles",
+      "Putting perf on windows the driver needs without checking local rules"
+    ],
+    "steps": [
+      "Walk the bus and flag every emergency exit with tape before layout.",
+      "Plan seams and perf so no film lands on exit gaskets, handles or labels.",
+      "Trim the film back off each exit gasket.",
+      "Open and close every exit window and hatch at QC.",
+      "Log each exit as checked on the job sheet."
+    ],
+    "quiz": [
+      {
+        "q": "Film on an emergency exit window. Where does it stop?",
+        "choices": [
+          "Over the gasket, sealed down.",
+          "Trimmed back off the rubber gasket.",
+          "It covers the whole window and frame."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "When do you find the exits?",
+        "choices": [
+          "At QC only.",
+          "Before layout, and flag them.",
+          "After the customer asks."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Exit label is under where the art goes. What do you do?",
+        "choices": [
+          "Cover it, the art matters more.",
+          "Keep it uncovered and plan the art around it.",
+          "Move it with a blade."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "sf-glass-graphics",
+    "vehicleId": "storefront",
+    "title": "Storefront Glass Graphics: Method by the TDS",
+    "goal": "Clean, bubble-free glass graphics put on the way the film maker says.",
+    "timeBox": "20 min per pane (starting target, set your own)",
+    "badgeId": "badge-sf-glass",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-seam",
+    "keyTechniques": [
+      "Read the film TDS first: air-release film goes on dry, wet only if the TDS allows it",
+      "Tack in the center, rough trim to the pane, then squeegee center out",
+      "No heat gun aimed at the glass",
+      "Trim back off gaskets and silicone, then re-squeegee every edge"
+    ],
+    "tools": [
+      "Glass cleaner without wax, then IPA",
+      "Felt-edge squeegee",
+      "Fresh blade in a safety holder",
+      "Microfiber towels",
+      "Masking tape for a hinge"
+    ],
+    "commonMistakes": [
+      "Wet-applying an air-release film",
+      "Heating film on the glass so the edges shrink and curl",
+      "Running film onto the gasket or silicone",
+      "Cleaner with wax in it"
+    ],
+    "steps": [
+      "Clean the glass with a no-wax cleaner, then IPA. Dry the corners and edges.",
+      "Check the TDS for dry or wet method.",
+      "Hinge or tack the graphic in the center and rough trim it to the pane.",
+      "Squeegee from the center out with overlapping strokes.",
+      "Trim back off gaskets and silicone, then re-squeegee every edge."
+    ],
+    "quiz": [
+      {
+        "q": "The film has air-release channels. Wet or dry?",
+        "choices": [
+          "Wet.",
+          "Dry.",
+          "Either."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Edges curl after heating the film on the glass. Why?",
+        "choices": [
+          "Heat on glass shrinks the film and lifts the edges.",
+          "The glass was too clean.",
+          "Wrong blade."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Where does the film stop at the frame?",
+        "choices": [
+          "On the gasket.",
+          "Trimmed back off the gasket and silicone.",
+          "Wrapped behind the frame."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "fl-old-graphic-removal",
+    "vehicleId": "fleet",
+    "title": "Pulling Old Fleet Graphics",
+    "goal": "Old film off with the paint intact and the adhesive cleaned up.",
+    "timeBox": "Test a corner first, then time the rest (starting target, set your own)",
+    "badgeId": "badge-fl-removal",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-seam",
+    "keyTechniques": [
+      "Test a corner first to see how the film and the paint behave",
+      "Pull slow, low and close to the surface. A high angle leaves glue behind",
+      "Cold film tears. Warm it per the film maker's removal guide",
+      "Clean leftover adhesive with a remover the film maker approves, then prep as new"
+    ],
+    "tools": [
+      "Plastic razor blades",
+      "Heat gun, set per the removal guide",
+      "Adhesive remover approved by the film maker",
+      "Microfiber towels",
+      "Phone camera"
+    ],
+    "commonMistakes": [
+      "Yanking straight up and leaving all the glue on the panel",
+      "Steel blade on paint",
+      "Wrapping over old film that is failing"
+    ],
+    "steps": [
+      "Photo the unit and any paint damage before you start.",
+      "Lift a corner with a plastic blade and test the pull.",
+      "Warm per the removal guide if the film tears or leaves glue.",
+      "Pull slow and low along the panel.",
+      "Remove leftover adhesive with an approved remover, then do full prep before new film."
+    ],
+    "quiz": [
+      {
+        "q": "Glue stays on the panel as you pull. Most likely fix?",
+        "choices": [
+          "Pull faster and higher.",
+          "Lower the angle, slow down, and warm per the removal guide.",
+          "Leave the glue under the new wrap."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "What blade on paint?",
+        "choices": [
+          "Plastic.",
+          "Steel.",
+          "Any."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Old graphics are cracking and lifting. Wrap over them?",
+        "choices": [
+          "Yes, it saves time.",
+          "No. Remove them and prep the surface first.",
+          "Only on the sides."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "fl-release-aftercare",
+    "vehicleId": "fleet",
+    "title": "Release Check and Aftercare Handoff",
+    "goal": "Every unit leaves with edges sealed and a driver who knows how to treat it.",
+    "timeBox": "10 min per unit (starting target, set your own)",
+    "badgeId": "badge-fl-aftercare",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-seam",
+    "keyTechniques": [
+      "Re-squeegee every edge, seam and overlap before release",
+      "Keep the unit inside as long as the film TDS says before cold or rain",
+      "No washing until the wait in the film TDS is over",
+      "Set follow-up checks: a few days, about a week, and about a month"
+    ],
+    "tools": [
+      "Felt-edge squeegee",
+      "Heat gun, set per the film TDS",
+      "Written care sheet",
+      "QC checklist",
+      "Phone camera"
+    ],
+    "commonMistakes": [
+      "Releasing a unit with unsealed edges",
+      "Sending it straight out into rain or cold",
+      "Pressure washing at the edges right after install",
+      "No follow-up, so small lifts become big ones"
+    ],
+    "steps": [
+      "Re-squeegee all edges, seams and overlaps, and post-heat per the film TDS.",
+      "Photo every side for the job record.",
+      "Hand the driver a care sheet: hand wash, no pressure wand at edges, no wash until the TDS wait is over.",
+      "Keep it inside per the TDS before it goes into cold or rain.",
+      "Book the follow-up checks and fix small lifts early."
+    ],
+    "quiz": [
+      {
+        "q": "Last step before the unit leaves?",
+        "choices": [
+          "Re-squeegee every edge, seam and overlap.",
+          "Wash it.",
+          "Nothing."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "When can the driver wash it?",
+        "choices": [
+          "Same day.",
+          "After the wait in the film TDS.",
+          "Never."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Why do follow-up checks?",
+        "choices": [
+          "To catch small lifts before they grow.",
+          "To sell more film.",
+          "They are not useful."
+        ],
+        "answer": 0
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "rv-solo-panel-hang",
+    "vehicleId": "rv-bus",
+    "title": "Solo Big-Panel Hang on Tall Sides",
+    "goal": "One person hangs a tall printed panel straight, with no liner on the floor and no film stuck to itself.",
+    "timeBox": "30 min per panel (starting target, set your own)",
+    "badgeId": "badge-rv-solo",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Hang the panel dry with magnets and line it up before any liner comes off",
+      "Run a hinge of masking tape across the middle so the panel cannot drift",
+      "Work one half at a time: flip it over the hinge, pull that liner, cut it off, lay it down",
+      "Keep the free film off the ground and off itself while you work"
+    ],
+    "tools": [
+      "Strong magnets (plenty of them)",
+      "Masking tape",
+      "Felt-edge squeegee",
+      "Knife for the liner only",
+      "Locked ladder or platform",
+      "Bucket or bag for liner"
+    ],
+    "commonMistakes": [
+      "Pulling the whole liner at once on a tall panel",
+      "Hinging from the top so the panel drops onto itself",
+      "Letting liner pile up under the ladder",
+      "Reaching past your hips on the ladder instead of moving it"
+    ],
+    "steps": [
+      "Stage the panel on the side with magnets. Check it against your marks and the panel next to it.",
+      "Run masking tape across the middle as a hinge, from edge to edge.",
+      "Flip the top half over the hinge, peel that liner back to the hinge and cut it off.",
+      "Lay the top half down and squeegee from the hinge up and out.",
+      "Remove the hinge tape, flip the bottom half, peel, cut and squeegee from the middle down. Bag the liner as you go."
+    ],
+    "quiz": [
+      {
+        "q": "You are alone with a tall panel. When does the liner come off?",
+        "choices": [
+          "Before you climb the ladder.",
+          "After it is lined up on magnets and hinged, one half at a time.",
+          "All at once so it goes faster."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Where does the hinge go on a tall panel?",
+        "choices": [
+          "Across the middle.",
+          "At the very bottom.",
+          "No hinge is needed alone."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "The edge you need is just out of reach. What do you do?",
+        "choices": [
+          "Lean out and stretch.",
+          "Climb down and move the ladder.",
+          "Stand on the top cap."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "tr-bay-conditions",
+    "vehicleId": "trailer",
+    "title": "Bay Conditions: Cold, Damp and Dust",
+    "goal": "Film goes on in conditions the film TDS allows, with no moisture or dust trapped under it.",
+    "timeBox": "10 min check before every install (starting target, set your own)",
+    "badgeId": "badge-tr-bay",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Read the film TDS for the allowed install range and stay inside it",
+      "Let the film and the unit come to bay conditions before you start",
+      "Cold units sweat when they roll in. Wait and wipe again",
+      "Kill the dust: sweep and wet the floor, close the doors, no sanding nearby"
+    ],
+    "tools": [
+      "Infrared thermometer to read the surface",
+      "Hygrometer for the bay",
+      "Lint-free towels",
+      "Broom and water for the floor"
+    ],
+    "commonMistakes": [
+      "Installing on a cold unit because the shop air feels warm",
+      "Leaving the bay door open on a windy day",
+      "Opening a cold roll and starting right away",
+      "Sanding or grinding in the same bay"
+    ],
+    "steps": [
+      "Check the film TDS for the install range.",
+      "Read the surface of the unit with an IR thermometer, not just the air.",
+      "Let the film roll and the unit sit in the bay until both are in range.",
+      "Sweep, wet the floor and close doors to keep dust down.",
+      "Wipe the surface one last time right before film goes on."
+    ],
+    "quiz": [
+      {
+        "q": "Shop air feels fine but the trailer just came in cold. Start?",
+        "choices": [
+          "Yes.",
+          "No. Read the surface and wait until it is in the TDS range.",
+          "Yes, heat the film more."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Where do you get the allowed install range?",
+        "choices": [
+          "A forum post.",
+          "The film TDS.",
+          "Guess by feel."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Best way to keep dust out of the install?",
+        "choices": [
+          "Fan blowing across the bay.",
+          "Sweep, wet the floor, close the doors, no sanding nearby.",
+          "Work faster."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "fl-cab-door-layout",
+    "vehicleId": "fleet",
+    "title": "Cab Door Graphics: Layout and Handle",
+    "goal": "Door lettering sits level to the truck, reads clean, and clears the handle and gaps.",
+    "timeBox": "20 min per door (starting target, set your own)",
+    "badgeId": "badge-fl-cabdoor",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Line up off the body lines and door bottom, not a level or the ground",
+      "Measure both doors the same way so left and right match",
+      "Keep text, phone numbers and logos off the handle, the gaps and the body lines",
+      "Pull the handle if you can. If not, relief it so film is never stretched into the cup"
+    ],
+    "tools": [
+      "Tape measure",
+      "Masking tape for marks and hinge",
+      "Felt-edge squeegee",
+      "Knifeless tape",
+      "Plastic trim tool"
+    ],
+    "commonMistakes": [
+      "Leveling off the ground on a truck that sits crooked",
+      "Running a phone number through the door handle",
+      "Different heights left and right",
+      "Stretching film down into the handle cup"
+    ],
+    "steps": [
+      "Clean the door, including the edges and the handle area.",
+      "Measure from the door bottom or a body line and mark the top line with tape at both ends.",
+      "Hang the graphic on a tape hinge and check it from several steps back.",
+      "Peel, squeegee from the hinge out, and work around the handle without stretching into it.",
+      "Trim at the door edges, open the door to check the edges, and repeat the same marks on the other side."
+    ],
+    "quiz": [
+      {
+        "q": "What do you line door lettering up to?",
+        "choices": [
+          "A bubble level.",
+          "The door bottom or a body line.",
+          "The ground."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Phone number would cross the handle. Fix?",
+        "choices": [
+          "Run it through.",
+          "Move or resize the art so it clears the handle.",
+          "Cut the handle out of the number."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "How do you check the layout before peeling?",
+        "choices": [
+          "Step back several steps and look at the whole truck.",
+          "Look from an inch away.",
+          "Peel first and check after."
+        ],
+        "answer": 0
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "fl-prestart-walkaround",
+    "vehicleId": "fleet",
+    "title": "Pre-Install Walkaround and Photo Log",
+    "goal": "Every dent, chip, rust spot and missing part is on record before you touch the unit.",
+    "timeBox": "10 min per unit (starting target, set your own)",
+    "badgeId": "badge-fl-walk",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-seam",
+    "keyTechniques": [
+      "Walk the whole unit before you wash it or touch it",
+      "Photo every side, then close-ups of damage, rust, cracked lights and old graphics",
+      "Note what you will remove and what stays on",
+      "Get the owner or driver to see the notes before work starts"
+    ],
+    "tools": [
+      "Phone camera",
+      "Job notes or the job manager",
+      "Flashlight",
+      "Masking tape to flag spots"
+    ],
+    "commonMistakes": [
+      "Finding a dent after the wrap and getting blamed for it",
+      "No photos of the old graphics before removal",
+      "Not noting cracked lights or loose trim you will touch"
+    ],
+    "steps": [
+      "Photo all four sides and the roof if you can reach it safely.",
+      "Close-up photos of dents, chips, rust, cracked lights and loose trim.",
+      "Flag each spot with tape and note it on the job.",
+      "Note the parts you will remove and put back.",
+      "Show the notes to the owner or driver before you start."
+    ],
+    "quiz": [
+      {
+        "q": "When do you do the walkaround?",
+        "choices": [
+          "After the install.",
+          "Before you wash or touch the unit.",
+          "Only on new trucks."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Why photo old graphics before removal?",
+        "choices": [
+          "To show what was there and any damage under it.",
+          "For fun.",
+          "It is not needed."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "A cracked marker light you will remove and refit. What do you do?",
+        "choices": [
+          "Nothing.",
+          "Photo it and note it before you touch it.",
+          "Fix it for free."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+{
+    "id": "van-bubble-triage",
+    "vehicleId": "van",
+    "title": "Bubble Triage: Air, Dirt or Gas",
+    "goal": "Know what the bump is before you fix it, and fix it without a blade on the film.",
+    "timeBox": "5 min per spot (starting target, set your own)",
+    "badgeId": "badge-van-bubble",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-recess",
+    "keyTechniques": [
+      "Press it: air moves or flattens, dirt stays a hard point",
+      "Air: pin it at one edge with an air release tool, push the air out, then post-heat per the TDS",
+      "Dirt: lift and clean if the film releases, or replace the piece",
+      "New bubbles days later on fiberglass or foam sides: check for gas before fixing more"
+    ],
+    "tools": [
+      "Air release tool",
+      "Felt-edge squeegee",
+      "Heat gun, set per the film TDS",
+      "Lint-free towel",
+      "Flashlight"
+    ],
+    "commonMistakes": [
+      "Slicing a bubble with a knife",
+      "Pinning a bump that is really dirt",
+      "Chasing bubbles that keep coming back without checking the substrate"
+    ],
+    "steps": [
+      "Shine a light across the spot and press it gently.",
+      "If it flattens or moves, it is air. Pin it at one edge with an air release tool.",
+      "Push the air out toward the hole with a soft stroke, then post-heat per the film TDS.",
+      "If it is a hard point, it is dirt. Lift and clean if the film releases, or replace the piece.",
+      "If bubbles keep coming back on fiberglass or foam sides, stop and run a gas check."
+    ],
+    "quiz": [
+      {
+        "q": "You press the bump and it stays a hard point. What is it?",
+        "choices": [
+          "Air.",
+          "Dirt under the film.",
+          "Glue."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "What tool opens an air bubble?",
+        "choices": [
+          "Air release tool at one edge.",
+          "Knife across the middle.",
+          "Heat gun only."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Bubbles keep coming back on a fiberglass side. Next?",
+        "choices": [
+          "Pin them every day.",
+          "Check if the side is giving off gas.",
+          "Add more film on top."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  }
 ];
 window.WRAP911_DATA.workflowSteps = {
-  "box-truck": [
-    {
-      "id": "btw-measure",
-      "title": "Panel Measurement",
-      "type": "Layout",
-      "media": "media/photos/gallery/cabinet-measure.jpg",
-      "instructions": "Measure panel heights/widths, note rivet rows and door type. Mark hinge lines and seam plan for water shed. Confirm roll width (54 or 60) vs panel.",
-      "tools": [
-        "Tape measure",
-        "Notepad",
-        "Level",
-        "Straightedge"
-      ],
-      "safety": [
-        "Three points of contact if measuring high"
-      ],
-      "technique": "Write measurements on the job ticket; don't trust memory on oversized sides.",
-      "mistakes": [
-        "Assuming factory sides are square",
-        "No seam plan"
-      ]
-    },
-    {
-      "id": "btw-prep",
-      "title": "Prep & Cleaning",
-      "type": "Prep",
-      "media": "media/videos/prep/magenta-strip-prep-alcohol-wipe-ready.jpg",
-      "instructions": "Degrease box sides and rear top-to-bottom. Detail rivets, channels, door seals, and plate pocket. Finish with two-cloth IPA (mix per the film maker’s cleaning guide). Do not hang film on residue or wet surfaces.",
-      "tools": [
-        "Degreaser",
-        "IPA",
-        "Microfiber",
-        "Detail brushes"
-      ],
-      "safety": [
-        "Keep ladder clear of wet floors",
-        "PPE for cleaners per label"
-      ],
-      "technique": "Chase dirt traps at every rivet base and hardware edge before any 3M / Avery Dennison / BriteLine film goes down.",
-      "mistakes": [
-        "Skipping rivet bases",
-        "Wrapping over awning/seal runoff"
-      ]
-    },
-    {
-      "id": "btw-side",
-      "title": "Side Panel Install",
-      "type": "Install",
-      "media": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
-      "instructions": "Stage/hinge oversized panel. Glass main field. Walk fingers out. Lap seams upper over lower to shed water. Keep horizontal graphics level.",
-      "tools": [
-        "Soft squeegee",
-        "Magnets",
-        "Ladder",
-        "Second installer"
-      ],
-      "safety": [
-        "Stage from ground; don't climb wrestling loose film",
-        "Clear liner under ladder"
-      ],
-      "technique": "Platform first, then glass, then edges. Never reverse that order on tall sides.",
-      "mistakes": [
-        "Overreaching",
-        "Crooked band lines"
-      ]
-    },
-    {
-      "id": "btw-rivets",
-      "title": "Rivet Row Install",
-      "type": "Heat",
-      "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
-      "instructions": "Soften per product TDS. Set each rivet: press and purge air. Work flat into seam. Soft tools around texture.",
-      "tools": [
-        "Heat gun/torch",
-        "Foam pad",
-        "Soft squeegee"
-      ],
-      "safety": [
-        "Torch on stable base when idle",
-        "Liner away from flame"
-      ],
-      "technique": "Follow TDS. Never invent temperatures. Individual rivets beat one heroic stretch.",
-      "mistakes": [
-        "Bridging rivet rows",
-        "Held heat scorching film"
-      ]
-    },
-    {
-      "id": "btw-rear",
-      "title": "Rear Door Workflow",
-      "type": "Cut",
-      "media": "",
-      "instructions": "Glass rear field. Feed plate recess and channels. Planned cuts at roll-up slats or swing hinges. Trim after seating.",
-      "tools": [
-        "Tucking tool",
-        "Fresh blades",
-        "Soft squeegee"
-      ],
-      "safety": [
-        "Cut into voids",
-        "Watch door springs/struts"
-      ],
-      "technique": "Bridge then feed recesses; cycle door before final lock.",
-      "mistakes": [
-        "Drum-tight stretch over plate pocket",
-        "Trim before seat"
-      ]
-    },
-    {
-      "id": "btw-qc",
-      "title": "Post-Heat & QC",
-      "type": "Post-Heat",
-      "media": "media/photos/gallery/magenta-rivet-field-tented-heads.jpg",
-      "instructions": "Post-heat edges and rivets per TDS. Walk for tents/silvering. Door cycle. Photo for job ticket.",
-      "tools": [
-        "Heat tool",
-        "Checklist",
-        "Camera"
-      ],
-      "safety": [
-        "Clear scraps before heat pass"
-      ],
-      "technique": "Post-heat is memory and adhesion, not color change or melting.",
-      "mistakes": [
-        "Skipping rivet lock-down",
-        "No door cycle"
-      ]
-    }
-  ],
   /* 2.6.6: steps in job order (prep, layout, heat, cut/post-heat/QC). Was Heat, Layout, Prep, Cut. Step text unchanged. */
   "van": [
     {
@@ -1630,7 +2312,7 @@ window.WRAP911_DATA.workflowSteps = {
       "title": "Dry Soft-Seat Recess",
       "type": "Prep",
       "media": "media/videos/architectural/gloss-recess-glass-out-yellow-squeegee.jpg",
-      "instructions": "Clean the architectural recess/cubby. Apply by the method in the film TDS (air-release wrap films go on dry). Stage the magenta panel, soft-seat into the recess with a felt squeegee, and chase air to open edges. No glass or silicone claims \u2014 this is fixture/cubby soft seating.",
+      "instructions": "Clean the architectural recess/cubby. Apply by the method in the film TDS (air-release wrap films go on dry). Stage the magenta panel, soft-seat into the recess with a felt squeegee, and chase air to open edges. No glass or silicone claims. This is fixture/cubby soft seating.",
       "tools": [
         "Air-release tool",
         "Felt/soft squeegee",
@@ -1641,7 +2323,7 @@ window.WRAP911_DATA.workflowSteps = {
         "Floor clear of liner scraps",
         "Keep blades clear while seating"
       ],
-      "technique": "Soft-seat and feed deep recesses \u2014 chase air to an open edge before the adhesive grabs.",
+      "technique": "Soft-seat and feed deep recesses. Chase air to an open edge before the adhesive grabs.",
       "mistakes": [
         "Claiming glass/silicone prep on a wood cubby job",
         "Trapping air in the recess corner"
@@ -1652,7 +2334,7 @@ window.WRAP911_DATA.workflowSteps = {
       "title": "Cubby / Recess Registration",
       "type": "Layout",
       "media": "media/videos/architectural/cubbies-compare-magenta-vs-white-liners.jpg",
-      "instructions": "Compare adjacent cubby/recess bays for liner color, edge trim, and registration. Match returns and floor-to-wall seams bay-to-bay. Step-back QC for continuity \u2014 this is fixture lining, not storefront window panes.",
+      "instructions": "Compare adjacent cubby/recess bays for liner color, edge trim, and registration. Match returns and floor-to-wall seams bay-to-bay. Step-back QC for continuity. This is fixture lining, not storefront window panes.",
       "tools": [
         "Tape measure",
         "Straightedge",
@@ -1662,7 +2344,7 @@ window.WRAP911_DATA.workflowSteps = {
       "safety": [
         "Watch blade tips near plywood edges"
       ],
-      "technique": "Bay-to-bay registration sells the install \u2014 measure returns, don't assume identical cubbies.",
+      "technique": "Bay-to-bay registration sells the install. Measure returns, don't assume identical cubbies.",
       "mistakes": [
         "Calling cubbies window panes/mullions",
         "Skipping bay-to-bay edge compare"
@@ -1693,7 +2375,7 @@ window.WRAP911_DATA.workflowSteps = {
       "title": "Corner Trim / Edge Finish",
       "type": "Cut",
       "media": "media/videos/prep/cutting-vinyl-6.jpg",
-      "instructions": "Hand-seat film into the interior corner, then knife-trim the crease clean. Remove curled scrap. Lock the edge per film TDS. This is corner/edge finish craft \u2014 not ambient weather or outdoor glass conditions.",
+      "instructions": "Hand-seat film into the interior corner, then knife-trim the crease clean. Remove curled scrap. Lock the edge per film TDS. This is corner/edge finish craft, not ambient weather or outdoor glass conditions.",
       "tools": [
         "Fresh blades",
         "Soft squeegee / hand pressure",
@@ -1702,7 +2384,7 @@ window.WRAP911_DATA.workflowSteps = {
       "safety": [
         "Cut away from hands; snap blades often"
       ],
-      "technique": "Seat first, trim second \u2014 a clean corner cut only works after the film is fully seated.",
+      "technique": "Seat first, trim second. A clean corner cut only works after the film is fully seated.",
       "mistakes": [
         "Trimming before the corner is seated",
         "Inventing weather/TDS excuses for a knife-trim lesson"
@@ -2179,28 +2861,10 @@ window.WRAP911_DATA.practiceScenarios = [
 ];
 window.WRAP911_DATA.badges = [
   {
-    "id": "badge-bt-rivet",
-    "title": "Rivet Master",
-    "icon": "🔩",
-    "lessonId": "bt-rivet-mastery"
-  },
-  {
-    "id": "badge-bt-panels",
-    "title": "Panel Handler",
-    "icon": "📦",
-    "lessonId": "bt-oversized-panels"
-  },
-  {
     "id": "badge-bt-rollup",
     "title": "Class C Walkaround",
     "icon": "🚪",
     "lessonId": "bt-rollup-door"
-  },
-  {
-    "id": "badge-bt-swing",
-    "title": "Swing Door Pro",
-    "icon": "🔄",
-    "lessonId": "bt-swing-door"
   },
   {
     "id": "badge-bt-prep",
@@ -2321,6 +2985,97 @@ window.WRAP911_DATA.badges = [
     "title": "Recess Drilled",
     "icon": "🎯",
     "practiceId": "prac-recess"
+  }
+,
+{
+    "id": "badge-van-squeegee",
+    "title": "Stroke Control",
+    "icon": "🧹",
+    "lessonId": "van-squeegee-strokes"
+  },
+{
+    "id": "badge-fl-paint",
+    "title": "Paint Checker",
+    "icon": "🧪",
+    "lessonId": "fl-paint-check"
+  },
+{
+    "id": "badge-tr-outgas",
+    "title": "Gas Check",
+    "icon": "🫧",
+    "lessonId": "tr-outgas-check"
+  },
+{
+    "id": "badge-tr-dry",
+    "title": "Dry Seams",
+    "icon": "💨",
+    "lessonId": "tr-seam-moisture"
+  },
+{
+    "id": "badge-sf-knifeless",
+    "title": "Clean Line",
+    "icon": "🧵",
+    "lessonId": "sf-knifeless-lead"
+  },
+{
+    "id": "badge-van-wrinkle",
+    "title": "Crease Saver",
+    "icon": "🪄",
+    "lessonId": "van-wrinkle-recovery"
+  },
+{
+    "id": "badge-rv-exits",
+    "title": "Exit Clear",
+    "icon": "🚨",
+    "lessonId": "rv-emergency-exits"
+  },
+{
+    "id": "badge-sf-glass",
+    "title": "Glass Clean",
+    "icon": "🪟",
+    "lessonId": "sf-glass-graphics"
+  },
+{
+    "id": "badge-fl-removal",
+    "title": "Clean Pull",
+    "icon": "🧲",
+    "lessonId": "fl-old-graphic-removal"
+  },
+{
+    "id": "badge-fl-aftercare",
+    "title": "Clean Handoff",
+    "icon": "📋",
+    "lessonId": "fl-release-aftercare"
+  },
+{
+    "id": "badge-rv-solo",
+    "title": "Solo Hang",
+    "icon": "🧲",
+    "lessonId": "rv-solo-panel-hang"
+  },
+{
+    "id": "badge-tr-bay",
+    "title": "Bay Ready",
+    "icon": "🌡️",
+    "lessonId": "tr-bay-conditions"
+  },
+{
+    "id": "badge-fl-cabdoor",
+    "title": "Door Straight",
+    "icon": "🚪",
+    "lessonId": "fl-cab-door-layout"
+  },
+{
+    "id": "badge-fl-walk",
+    "title": "On Record",
+    "icon": "📸",
+    "lessonId": "fl-prestart-walkaround"
+  },
+{
+    "id": "badge-van-bubble",
+    "title": "Bubble Reader",
+    "icon": "🔍",
+    "lessonId": "van-bubble-triage"
   }
 ];
 window.WRAP911_DATA.VIDEO_CATALOG = [
@@ -2529,7 +3284,7 @@ window.WRAP911_DATA.VIDEO_CATALOG = [
     "src": "media/videos/trailer/magenta-rivet-field-tented-heads.mp4",
     "still": "media/videos/trailer/magenta-rivet-field-tented-heads.jpg",
     "driveId": "1kl1IJtrS_u21qfn8E1GevF0rtrMOBq1T",
-    "recommendedModule": "bt-rivet-mastery",
+    "recommendedModule": "tr-rivet-rows",
     "recommendedWorkflow": "tw-rivets",
     "recommendedPractice": "prac-rivet",
     "note": "Shop clip (~8s). Close-up of printed pink/orange/grey stripe film over rivet heads; yellow crescent magnet sweeps the field. Follow the film TDS for any heat."
@@ -3348,13 +4103,13 @@ window.WRAP911_DATA.VIDEO_CATALOG = [
     "id": "v-271-blue-panel-e450",
     "access": "paid",
     "title": "Ford E-450 cab door, blue panel hang",
-    "category": "Box Truck",
+    "category": "Fleet",
     "subcategory": "Cab door",
     "type": "clip",
-    "src": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.mp4",
-    "still": "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
+    "src": "media/videos/fleet/ford-e450-cab-door-blue-panel.mp4",
+    "still": "media/videos/fleet/ford-e450-cab-door-blue-panel.jpg",
     "driveId": "",
-    "recommendedModule": "bt-rivets",
+    "recommendedModule": "fl-cab-door-layout",
     "recommendedWorkflow": "",
     "recommendedPractice": "prac-panel-align",
     "note": "Shop clip (~25s). Installer hangs a large blue panel on the driver cab door of a white Ford E-450 cutaway, peeling liner and smoothing top-to-bottom. Follow the film TDS for any heat."
@@ -3389,7 +4144,7 @@ window.WRAP911_DATA.panels = [
 window.WRAP911_DATA.defaultJob = {
   "id": "",
   "vehiclePhoto": "",
-  "jobType": "box-truck",
+  "jobType": "van",
   "coverage": "Partial sides + rear",
   "materialBrand": "3M",
   "notes": "",
@@ -3402,7 +4157,7 @@ window.WRAP911_DATA.defaultJob = {
 };
 })();
 
-/* Drive photo gallery index — coach/media reference; user-facing gallery is photoLessons */
+/* Drive photo gallery index. Coach/media reference; user-facing gallery is photoLessons */
 window.WRAP911_DATA.PHOTO_GALLERY = [
   { id: "pg13", title: "Office wallpaper wrap", src: "media/photos/gallery/office-wallpaper-wrap.jpg", category: "Storefront/Architectural", driveId: "1lEK7B3umxyQ6ECe_VxucEQi5TvFPZ5nS", photoLessonId: "pl13" },
   { id: "pg14", title: "Measuring bleed", src: "media/photos/gallery/measuring-bleed2.jpg", category: "Storefront/Architectural", driveId: "1Qgvzs4NX3E_Lc_s5Cy4MXf6jogZZqF__", photoLessonId: "pl14" },

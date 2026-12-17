@@ -439,14 +439,14 @@ window.WRAP911_DATA = {
     {
       /* 2.6.5: new still (was ../assets/sales/pickup-panels.jpg, sage-green bottle-print film; no green wraps on Photos). */
       id: "pl10",
-      title: "Box truck cab door, blue film going on",
-      image: "media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg",
+      title: "Fleet cab door, blue film going on",
+      image: "media/videos/fleet/ford-e450-cab-door-blue-panel.jpg",
       module: "squeegee",
       jobType: "Vehicles",
-      visual: "A white box truck in the bay, with the box body built out over the cab. Blue film covers the driver door and runs up around the window frame. An installer in a black T-shirt and jeans stands at the door with his head down near its rear edge. Along that rear edge the film is still wrinkled and catches the light. The side mirror sticks out on the left. Steel roof trusses and a shop light are overhead.",
-      narration: "This is a box truck cab door, not a pickup and not a trailer. Blue film is on the door and around the window frame. Along the rear edge of the door the film is still wrinkled, so that edge is not seated yet.\n\nGlass the flat of the door from the middle out, then work to the edges. Feed the film around the window frame and into the door gap. Do not stretch it across the gap to the body.\n\nSeat the wrinkled rear edge before you trim it. Heat only where an edge needs it, and only per the film TDS.",
+      visual: "A white cutaway cab in the bay. Blue film covers the driver door and runs up around the window frame. An installer in a black T-shirt and jeans stands at the door with his head down near its rear edge. Along that rear edge the film is still wrinkled and catches the light. The side mirror sticks out on the left. Steel roof trusses and a shop light are overhead.",
+      narration: "This is a fleet cab door, not a pickup and not a trailer. Blue film is on the door and around the window frame. Along the rear edge of the door the film is still wrinkled, so that edge is not seated yet.\n\nGlass the flat of the door from the middle out, then work to the edges. Feed the film around the window frame and into the door gap. Do not stretch it across the gap to the body.\n\nSeat the wrinkled rear edge before you trim it. Heat only where an edge needs it, and only per the film TDS.",
       checklist: [
-        "Name it: box truck cab door in blue film",
+        "Name it: fleet cab door in blue film",
         "Glass the flat of the door from the middle out",
         "Seat the wrinkled rear edge before you trim",
         "Feed the window frame and the door gap",

@@ -44,7 +44,7 @@ var ASSETS = [
   "./css/field-bg.css",
   "./js/field-bg.js",
   "./media/bg/home.webp",
-  "./media/bg/box-truck.webp",
+  "./media/bg/cutaway.webp",
   "./media/bg/van.webp",
   "./media/bg/trailer.webp",
   "./media/bg/storefront.webp",

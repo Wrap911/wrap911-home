@@ -19,7 +19,6 @@
     "drill-flash": "media/bg/practice.webp"
   };
   var BY_VEHICLE = {
-    "box-truck": "media/bg/box-truck.webp",
     van: "media/bg/van.webp",
     trailer: "media/bg/trailer.webp",
     storefront: "media/bg/storefront.webp",

@@ -121,6 +121,16 @@
       <div class="gamify-stat"><span class="gamify-val" id="home-streak">0</span><span class="gamify-lbl">Day streak</span></div>
       <div class="gamify-stat"><span class="gamify-val" id="home-drills-done">0</span><span class="gamify-lbl">Drills done</span></div>
     </div>
+    <div class="card" id="first-session-card" style="border: 2px solid #ffb000; margin: 1rem 0;" hidden>
+      <div class="card-body">
+        <div class="card-title" id="first-session-title">Got a wrap problem?</div>
+        <div class="card-sub" id="first-session-sub">Get help with wrinkles, lifting, rivets, recesses and more.</div>
+        <p class="muted" id="first-session-note" style="margin:0.4rem 0 0.6rem">Open Problem Doctor for a read. Follow the film TDS.</p>
+        <button type="button" id="first-session-doctor" class="primary">Open Problem Doctor</button>
+        <button type="button" id="first-session-learn" class="secondary" style="margin-left:0.4rem">Browse lessons</button>
+        <button type="button" id="first-session-dismiss" class="secondary" style="margin-left:0.4rem">Dismiss</button>
+      </div>
+    </div>
     <div class="home-progress" id="home-progress-wrap">
       <div class="home-progress-label" id="home-progress-label">0% overall</div>
       <div class="home-progress-track"><div class="home-progress-fill" id="home-progress-fill"></div></div>
@@ -140,7 +150,7 @@
     </div>
     <div class="home-primary" id="home-primary-actions">
       <div class="card tap primary-action" id="goto-learn-job" role="button" tabindex="0">
-        <div class="card-body"><div class="card-title">Learn a job</div><div class="card-sub">Vehicles · Interior</div></div>
+        <div class="card-body"><div class="card-title">Learn</div><div class="card-sub">All lessons</div></div>
       </div>
       <div class="card tap primary-action" id="goto-coach" role="button" tabindex="0">
         <div class="card-body"><div class="card-title">Ask Coach</div></div>
@@ -151,11 +161,6 @@
       <div class="card tap primary-action" id="goto-videos-primary" role="button" tabindex="0">
         <div class="card-body"><div class="card-title">Videos</div></div>
       </div>
-    </div>
-    <div class="home-job-types hidden" id="home-job-types">
-      <h2>Job types</h2>
-      <div class="job-type-grid" id="job-type-grid"></div>
-      <button type="button" class="secondary" id="btn-hide-job-types">Hide job types</button>
     </div>
     <div id="home-nav-cards" class="home-nav-grid hidden"></div>
     <div class="card tap" id="goto-problem-doctor" role="button" tabindex="0">
@@ -202,7 +207,7 @@
     </div>
     <div class="card tap" id="stuck-goto-rivets" role="button" tabindex="0">
       <div class="card-body">
-        <div class="card-title">Free lesson: Rivet Mastery</div>
+        <div class="card-title">Free lesson: Trailer Rivet Rows</div>
         <div class="card-sub">How to seat rivets without tents.</div>
       </div>
     </div>
@@ -417,7 +422,7 @@
   <section id="screen-drill-scenario" class="screen"><button type="button" class="back-link" id="btn-back-scenario">← Back</button><p class="module-tag" id="sc-icon-title"></p><h1 id="sc-title">Scenario</h1><div class="narration" id="sc-setup"></div><p class="lead" id="sc-question"></p><div id="sc-choices"></div><div class="quiz-feedback" id="sc-fb"></div><button type="button" class="secondary" id="sc-again" disabled>Try another</button></section>
   <section id="screen-drill-flash" class="screen"><button type="button" class="back-link" id="btn-back-flash">← Back</button><h1>Flashcards</h1><div id="flash-progress"></div><div class="flash-card" id="flash-card" role="button" tabindex="0"><div class="flash-face flash-front" id="flash-front"></div><div class="flash-face flash-back" id="flash-back"></div></div><p class="muted" id="flash-hint"></p><button type="button" class="secondary" id="flash-prev">Prev</button><button type="button" id="flash-next">Next</button></section>
   <section id="screen-photos" class="screen"><h1 id="photos-heading">Browse photos</h1><div class="filter-chips" id="photo-filter-chips"></div><div class="thumb-grid" id="photo-list"></div><div class="photos-empty hidden" id="photos-empty"></div></section>
-  <section id="screen-photo" class="screen"><button type="button" class="back-link" id="btn-back-photo">← Back</button><p class="module-tag" id="photo-module-tag"></p><h1 id="photo-title">Photo lesson</h1><img class="photo-hero" id="photo-image" src="" alt="" decoding="async"><p id="photo-visual"></p><div class="narration" id="photo-narration"></div><ul class="checklist" id="photo-checklist"></ul><div class="quiz-box" id="photo-quiz"></div></section>
+  <section id="screen-photo" class="screen"><button type="button" class="back-link" id="btn-back-photo">← Back</button><p class="module-tag" id="photo-module-tag"></p><h1 id="photo-title">Photo lesson</h1><img class="photo-hero" id="photo-image" src="" alt="" decoding="async"><p class="muted" id="photo-image-missing" hidden>Photo not available.</p><p id="photo-visual"></p><div class="narration" id="photo-narration"></div><ul class="checklist" id="photo-checklist"></ul><div class="quiz-box" id="photo-quiz"></div></section>
   <section id="screen-problem-doctor" class="screen" aria-label="Problem Doctor">
     <button type="button" class="back-link" id="btn-back-problem-doctor">← Back to home</button>
     <h1>Problem Doctor</h1>
@@ -429,7 +434,7 @@
     <div class="quiz-feedback" id="problem-upload-fb"></div>
     <div id="problem-upload-wrap"></div>
   </section>
-  <section id="screen-pricing" class="screen"><h1>Pricing</h1><p class="lead">Shop Pack $89.99 one-time (5 seats, 12 months) · Seat $24.99 one-time (1 tech, 12 months).</p><p class="example-banner" id="pricing-mode-banner"></p><div id="pricing-plans" class="pricing-plans"></div><div id="stripe-link-wrap" class="hidden"><button type="button" id="btn-stripe-pay">Buy shop pack · $89.99</button> <a href="?buy=seat" id="btn-stripe-seat"><button type="button" class="secondary">Buy 1 seat · $24.99</button></a></div><div class="unlock-box"><input type="text" id="unlock-code" placeholder="Unlock code" autocomplete="off"><button type="button" id="btn-unlock">Unlock</button></div><div class="quiz-feedback" id="unlock-feedback"></div><div class="card license-card" id="license-status-card"><p id="license-status-text"></p><button type="button" class="secondary hidden" id="btn-clear-license">Clear license</button></div></section>
+  <section id="screen-pricing" class="screen"><h1>Pricing</h1><p class="lead">Shop Pack $89.99 one-time (5 seats, 12 months) · Seat $24.99 one-time (1 tech, 12 months).</p><p class="example-banner" id="pricing-mode-banner"></p><div id="pricing-plans" class="pricing-plans"></div><div class="card license-card" id="license-status-card"><p id="license-status-text"></p><button type="button" class="secondary hidden" id="btn-clear-license">Clear license</button></div></section>
   <section id="screen-coach" class="screen"><button type="button" class="back-link" id="btn-back-coach">← Back to home</button><h1>WRAP 911 Coach</h1><p class="doctor-entry"><button type="button" class="secondary" id="goto-problem-doctor-coach">Problem Doctor</button> Photo or short video of a vinyl problem.</p><div class="coach-chat" id="coach-chat-log"></div><div class="coach-compose"><textarea id="coach-input" rows="2" placeholder="Ask about a wrap step or vehicle part…"></textarea><button type="button" id="coach-send">Send</button></div><div class="coach-prompts"><button type="button" class="chip" data-coach-prompt="Where do I start?">Where do I start?</button><button type="button" class="chip" data-coach-prompt="Prep">Prep</button><button type="button" class="chip" data-coach-prompt="Rivets">Rivets</button><button type="button" class="chip" data-coach-prompt="Recesses">Recesses</button><button type="button" class="chip" data-coach-prompt="Seams">Seams</button><button type="button" class="chip" data-coach-prompt="Doors">Doors</button><button type="button" class="chip" data-coach-prompt="Post-heat">Post-heat</button><button type="button" class="chip" data-coach-prompt="QC">QC</button></div><div class="card coach-media-panel hidden" hidden><input type="file" id="coach-file-input" accept="image/*,video/*"><select id="coach-catalog-pick"></select><button type="button" id="coach-auto-cat">Auto-categorize</button></div><div id="coach-result-card" class="card coach-result hidden"></div></section>
   <section id="screen-about" class="screen" aria-label="About WRAP 911">
     <button type="button" class="back-link" id="btn-back-about">← Back to home</button>
@@ -528,5 +533,7 @@
   <script src="js/start-here.js?v=33start"></script>
   <script src="js/caption-data.js?v=39"></script>
   <script src="js/media-pass.js?v=39"></script>
+  <script src="js/growth.js?v=d004"></script>
+  <script src="js/preview-fixes.js?v=d004"></script>
 </body>
 </html>
