@@ -29,11 +29,12 @@ name: iOS build and upload to App Store Connect
 # Version 1.4 build 39 adds the new stills and splits shared posters. Same branch-only upload. Internal team only. No App Review.
 # Version 1.5 build 40 is a version bump only. Build 39 stays archived on 1.4. Same branch-only upload. Internal team only. No App Review.
 # Version 1.7 build 43 adds the new price strings and the Problem Doctor 3-day trial window. Internal team only. No App Review.
+# Version 1.8 build 44 syncs Dec 17 main trainer updates (32 lessons, Directive 004, Box Truck removed, Teckwrap/40C removed). Internal TestFlight only. No App Review.
 # Do not push this file to ios-capacitor or main.
 on:
   workflow_dispatch:
   push:
-    branches: [cursor/ios-1.7-free-trial]
+    branches: [cursor/ios-1.8-web-sync-d3b2]
     paths: [".github/workflows/ios-testflight.yml"]
 jobs:
   build:
@@ -97,7 +98,7 @@ jobs:
         run: |
           xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
-            DEVELOPMENT_TEAM=$TEAM_ID CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= MARKETING_VERSION=1.7 CURRENT_PROJECT_VERSION=43 \
+            DEVELOPMENT_TEAM=$TEAM_ID CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= MARKETING_VERSION=1.8 CURRENT_PROJECT_VERSION=44 \
             -allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" archive
       - name: Export IPA
