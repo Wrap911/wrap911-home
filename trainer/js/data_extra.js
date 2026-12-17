@@ -1874,6 +1874,348 @@ window.WRAP911_DATA.trainingLessons = [
     "relatedVideoId": "",
     "failPhoto": "",
     "passPhoto": ""
+  },
+  {
+    "id": "rv-solo-panel-hang",
+    "vehicleId": "rv-bus",
+    "title": "Solo Big-Panel Hang on Tall Sides",
+    "goal": "One person hangs a tall printed panel straight, with no liner on the floor and no film stuck to itself.",
+    "timeBox": "30 min per panel (starting target, set your own)",
+    "badgeId": "badge-rv-solo",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Hang the panel dry with magnets and line it up before any liner comes off",
+      "Run a hinge of masking tape across the middle so the panel cannot drift",
+      "Work one half at a time: flip it over the hinge, pull that liner, cut it off, lay it down",
+      "Keep the free film off the ground and off itself while you work"
+    ],
+    "tools": [
+      "Strong magnets (plenty of them)",
+      "Masking tape",
+      "Felt-edge squeegee",
+      "Knife for the liner only",
+      "Locked ladder or platform",
+      "Bucket or bag for liner"
+    ],
+    "commonMistakes": [
+      "Pulling the whole liner at once on a tall panel",
+      "Hinging from the top so the panel drops onto itself",
+      "Letting liner pile up under the ladder",
+      "Reaching past your hips on the ladder instead of moving it"
+    ],
+    "steps": [
+      "Stage the panel on the side with magnets. Check it against your marks and the panel next to it.",
+      "Run masking tape across the middle as a hinge, from edge to edge.",
+      "Flip the top half over the hinge, peel that liner back to the hinge and cut it off.",
+      "Lay the top half down and squeegee from the hinge up and out.",
+      "Remove the hinge tape, flip the bottom half, peel, cut and squeegee from the middle down. Bag the liner as you go."
+    ],
+    "quiz": [
+      {
+        "q": "You are alone with a tall panel. When does the liner come off?",
+        "choices": [
+          "Before you climb the ladder.",
+          "After it is lined up on magnets and hinged, one half at a time.",
+          "All at once so it goes faster."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Where does the hinge go on a tall panel?",
+        "choices": [
+          "Across the middle.",
+          "At the very bottom.",
+          "No hinge is needed alone."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "The edge you need is just out of reach. What do you do?",
+        "choices": [
+          "Lean out and stretch.",
+          "Climb down and move the ladder.",
+          "Stand on the top cap."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+  {
+    "id": "tr-bay-conditions",
+    "vehicleId": "trailer",
+    "title": "Bay Conditions: Cold, Damp and Dust",
+    "goal": "Film goes on in conditions the film TDS allows, with no moisture or dust trapped under it.",
+    "timeBox": "10 min check before every install (starting target, set your own)",
+    "badgeId": "badge-tr-bay",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Read the film TDS for the allowed install range and stay inside it",
+      "Let the film and the unit come to bay conditions before you start",
+      "Cold units sweat when they roll in. Wait and wipe again",
+      "Kill the dust: sweep and wet the floor, close the doors, no sanding nearby"
+    ],
+    "tools": [
+      "Infrared thermometer to read the surface",
+      "Hygrometer for the bay",
+      "Lint-free towels",
+      "Broom and water for the floor"
+    ],
+    "commonMistakes": [
+      "Installing on a cold unit because the shop air feels warm",
+      "Leaving the bay door open on a windy day",
+      "Opening a cold roll and starting right away",
+      "Sanding or grinding in the same bay"
+    ],
+    "steps": [
+      "Check the film TDS for the install range.",
+      "Read the surface of the unit with an IR thermometer, not just the air.",
+      "Let the film roll and the unit sit in the bay until both are in range.",
+      "Sweep, wet the floor and close doors to keep dust down.",
+      "Wipe the surface one last time right before film goes on."
+    ],
+    "quiz": [
+      {
+        "q": "Shop air feels fine but the trailer just came in cold. Start?",
+        "choices": [
+          "Yes.",
+          "No. Read the surface and wait until it is in the TDS range.",
+          "Yes, heat the film more."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Where do you get the allowed install range?",
+        "choices": [
+          "A forum post.",
+          "The film TDS.",
+          "Guess by feel."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Best way to keep dust out of the install?",
+        "choices": [
+          "Fan blowing across the bay.",
+          "Sweep, wet the floor, close the doors, no sanding nearby.",
+          "Work faster."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+  {
+    "id": "fl-cab-door-layout",
+    "vehicleId": "fleet",
+    "title": "Cab Door Graphics: Layout and Handle",
+    "goal": "Door lettering sits level to the truck, reads clean, and clears the handle and gaps.",
+    "timeBox": "20 min per door (starting target, set your own)",
+    "badgeId": "badge-fl-cabdoor",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-panel-align",
+    "keyTechniques": [
+      "Line up off the body lines and door bottom, not a level or the ground",
+      "Measure both doors the same way so left and right match",
+      "Keep text, phone numbers and logos off the handle, the gaps and the body lines",
+      "Pull the handle if you can. If not, relief it so film is never stretched into the cup"
+    ],
+    "tools": [
+      "Tape measure",
+      "Masking tape for marks and hinge",
+      "Felt-edge squeegee",
+      "Knifeless tape",
+      "Plastic trim tool"
+    ],
+    "commonMistakes": [
+      "Leveling off the ground on a truck that sits crooked",
+      "Running a phone number through the door handle",
+      "Different heights left and right",
+      "Stretching film down into the handle cup"
+    ],
+    "steps": [
+      "Clean the door, including the edges and the handle area.",
+      "Measure from the door bottom or a body line and mark the top line with tape at both ends.",
+      "Hang the graphic on a tape hinge and check it from several steps back.",
+      "Peel, squeegee from the hinge out, and work around the handle without stretching into it.",
+      "Trim at the door edges, open the door to check the edges, and repeat the same marks on the other side."
+    ],
+    "quiz": [
+      {
+        "q": "What do you line door lettering up to?",
+        "choices": [
+          "A bubble level.",
+          "The door bottom or a body line.",
+          "The ground."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Phone number would cross the handle. Fix?",
+        "choices": [
+          "Run it through.",
+          "Move or resize the art so it clears the handle.",
+          "Cut the handle out of the number."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "How do you check the layout before peeling?",
+        "choices": [
+          "Step back several steps and look at the whole truck.",
+          "Look from an inch away.",
+          "Peel first and check after."
+        ],
+        "answer": 0
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+  {
+    "id": "fl-prestart-walkaround",
+    "vehicleId": "fleet",
+    "title": "Pre-Install Walkaround and Photo Log",
+    "goal": "Every dent, chip, rust spot and missing part is on record before you touch the unit.",
+    "timeBox": "10 min per unit (starting target, set your own)",
+    "badgeId": "badge-fl-walk",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-seam",
+    "keyTechniques": [
+      "Walk the whole unit before you wash it or touch it",
+      "Photo every side, then close-ups of damage, rust, cracked lights and old graphics",
+      "Note what you will remove and what stays on",
+      "Get the owner or driver to see the notes before work starts"
+    ],
+    "tools": [
+      "Phone camera",
+      "Job notes or the job manager",
+      "Flashlight",
+      "Masking tape to flag spots"
+    ],
+    "commonMistakes": [
+      "Finding a dent after the wrap and getting blamed for it",
+      "No photos of the old graphics before removal",
+      "Not noting cracked lights or loose trim you will touch"
+    ],
+    "steps": [
+      "Photo all four sides and the roof if you can reach it safely.",
+      "Close-up photos of dents, chips, rust, cracked lights and loose trim.",
+      "Flag each spot with tape and note it on the job.",
+      "Note the parts you will remove and put back.",
+      "Show the notes to the owner or driver before you start."
+    ],
+    "quiz": [
+      {
+        "q": "When do you do the walkaround?",
+        "choices": [
+          "After the install.",
+          "Before you wash or touch the unit.",
+          "Only on new trucks."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Why photo old graphics before removal?",
+        "choices": [
+          "To show what was there and any damage under it.",
+          "For fun.",
+          "It is not needed."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "A cracked marker light you will remove and refit. What do you do?",
+        "choices": [
+          "Nothing.",
+          "Photo it and note it before you touch it.",
+          "Fix it for free."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
+  },
+  {
+    "id": "van-bubble-triage",
+    "vehicleId": "van",
+    "title": "Bubble Triage: Air, Dirt or Gas",
+    "goal": "Know what the bump is before you fix it, and fix it without a blade on the film.",
+    "timeBox": "5 min per spot (starting target, set your own)",
+    "badgeId": "badge-van-bubble",
+    "media": "",
+    "mediaType": "photo",
+    "practiceId": "prac-recess",
+    "keyTechniques": [
+      "Press it: air moves or flattens, dirt stays a hard point",
+      "Air: pin it at one edge with an air release tool, push the air out, then post-heat per the TDS",
+      "Dirt: lift and clean if the film releases, or replace the piece",
+      "New bubbles days later on fiberglass or foam sides: check for gas before fixing more"
+    ],
+    "tools": [
+      "Air release tool",
+      "Felt-edge squeegee",
+      "Heat gun, set per the film TDS",
+      "Lint-free towel",
+      "Flashlight"
+    ],
+    "commonMistakes": [
+      "Slicing a bubble with a knife",
+      "Pinning a bump that is really dirt",
+      "Chasing bubbles that keep coming back without checking the substrate"
+    ],
+    "steps": [
+      "Shine a light across the spot and press it gently.",
+      "If it flattens or moves, it is air. Pin it at one edge with an air release tool.",
+      "Push the air out toward the hole with a soft stroke, then post-heat per the film TDS.",
+      "If it is a hard point, it is dirt. Lift and clean if the film releases, or replace the piece.",
+      "If bubbles keep coming back on fiberglass or foam sides, stop and run a gas check."
+    ],
+    "quiz": [
+      {
+        "q": "You press the bump and it stays a hard point. What is it?",
+        "choices": [
+          "Air.",
+          "Dirt under the film.",
+          "Glue."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "What tool opens an air bubble?",
+        "choices": [
+          "Air release tool at one edge.",
+          "Knife across the middle.",
+          "Heat gun only."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Bubbles keep coming back on a fiberglass side. Next?",
+        "choices": [
+          "Pin them every day.",
+          "Check if the side is giving off gas.",
+          "Add more film on top."
+        ],
+        "answer": 1
+      }
+    ],
+    "relatedVideoId": "",
+    "failPhoto": "",
+    "passPhoto": ""
   }
 ];
 window.WRAP911_DATA.workflowSteps = {
@@ -2702,6 +3044,36 @@ window.WRAP911_DATA.badges = [
     "title": "Clean Handoff",
     "icon": "📋",
     "lessonId": "fl-release-aftercare"
+  },
+  {
+    "id": "badge-rv-solo",
+    "title": "Solo Hang",
+    "icon": "🧲",
+    "lessonId": "rv-solo-panel-hang"
+  },
+  {
+    "id": "badge-tr-bay",
+    "title": "Bay Ready",
+    "icon": "🌡️",
+    "lessonId": "tr-bay-conditions"
+  },
+  {
+    "id": "badge-fl-cabdoor",
+    "title": "Door Straight",
+    "icon": "🚪",
+    "lessonId": "fl-cab-door-layout"
+  },
+  {
+    "id": "badge-fl-walk",
+    "title": "On Record",
+    "icon": "📸",
+    "lessonId": "fl-prestart-walkaround"
+  },
+  {
+    "id": "badge-van-bubble",
+    "title": "Bubble Reader",
+    "icon": "🔍",
+    "lessonId": "van-bubble-triage"
   }
 ];
 window.WRAP911_DATA.VIDEO_CATALOG = [
