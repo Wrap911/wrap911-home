@@ -31,7 +31,7 @@
       '<div class="card"><strong>Avery Dennison free visualizer</strong> — Quick color check before film arrives.</div>' +
       '<div class="card"><strong>Zeno, WrapConfigurator, DreamRide.AI, WrapUp, WrapsDesigner browser</strong><br>Customer previews. Use for sales; keep Wrap 911 for the bay technique.</div>' +
       '<h3>Training film</h3>' +
-      '<div class="card"><strong>Thermochromic training vinyl (Teckwrap Redshift or similar)</strong><br>Changes color near 40°C + grid. Makes heat and stretch visible. Matches the heat, rivet, and edge cards. Practice on this before customer film.</div>' +
+      '<div class="card"><strong>Thermochromic training vinyl (heat-indicating practice film)</strong><br>Changes color when heated, with a printed grid. Makes heat and stretch visible. Matches the heat, rivet, and edge cards. Practice on this before customer film.</div>' +
       '<h3>Shop software</h3>' +
       '<div class="card"><strong>Wraptor, Wrapstart, QuoteIQ, Tint Wiz, ShopVOX, GarageTool</strong><br>Quoting, inventory, job tracking. Run alongside the trainer.</div>' +
       '<p class="muted">Always follow the TDS for the film on the job.</p>';
