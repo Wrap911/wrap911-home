@@ -1,16 +1,5 @@
 [
  {
-  "q": "Box truck side. Rivet rows are marked and the film is ready. What do you glass first?",
-  "choices": [
-   "The flat field. Leave the rivet lines staged, not crushed.",
-   "The rivet rows, one head at a time, before the flat.",
-   "The whole rivet field in one long stretch."
-  ],
-  "answer": 0,
-  "sourceId": "bt-rivet-mastery",
-  "free": true
- },
- {
   "q": "Rivets are set. What comes next before QC?",
   "choices": [
    "Roll the truck out and let the sun finish it.",
@@ -31,17 +20,6 @@
   "answer": 2,
   "sourceId": "bt-rivet-mastery",
   "free": true
- },
- {
-  "q": "Tall box side. You're on the ladder and the panel edge is just out of reach. Fix?",
-  "choices": [
-   "Lean out and grab it. It's one reach.",
-   "Step up on the top cap for the extra height.",
-   "Climb down and move the ladder."
-  ],
-  "answer": 2,
-  "sourceId": "bt-oversized-panels",
-  "free": false
  },
  {
   "q": "Tall graphic, field is glassed. What do you check before you commit the recesses?",
