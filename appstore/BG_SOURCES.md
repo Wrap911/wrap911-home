@@ -5,7 +5,7 @@ All stills are Gerardo's shop photos or shop video stills already on the box. No
 | Screen | File | Source | License | Notes |
 |--------|------|--------|---------|-------|
 | Home, rules, default | `media/bg/home.webp` | `/workspace/wrap911/media/images/59327138079__802A02AC-3D67-4A84-8824-4E7221458063.JPG` | Gerardo / WRAP 911 shop photo | Pink/red film hang on an RV in the bay, ladder in frame. A small Werner mark is on the ladder; it is not readable under the overlay. |
-| Box Truck module / lessons | `media/bg/box-truck.webp` | `trainer/media/videos/box-truck/blue-panel-hang-ford-e-450-cab-door.jpg` | Shop video still | Cropped to drop the Ford E-450 door badge. |
+| Cutaway background (not a vehicle screen) | `media/bg/cutaway.webp` | Shop still. The source clip was removed from the trainer in 1.8 build 45. | Shop video still | Door badge cropped out. |
 | Van module / lessons | `media/bg/van.webp` | `trainer/media/videos/van/rear-vehicle-gate-wrap.jpg` | Shop video still | Rear hatch hang. No plate in the crop. |
 | Trailer module / lessons | `media/bg/trailer.webp` | `/workspace/wrap911/media/images/IMG_1714.jpg` (same job as `media/photos/gallery/trailer-spot-graphics.jpg`) | Gerardo / WRAP 911 shop photo | Black enclosed trailer, abstract graphic, dual axle. No text or plate. |
 | Storefront / architectural | `media/bg/storefront.webp` | `trainer/media/photos/gallery/practice-wall-color-and-brick-panels.jpg` | Shop photo | Color brick and black brick wall-film corner. No clean shop window-film still without logos was available; Unsplash glass-partition stock was not used. |

@@ -228,34 +228,6 @@
    }
   },
   {
-   "id": "bt-swing-door",
-   "title": "Swing Door Workflow",
-   "category": "fleet",
-   "access": "paid",
-   "goal": "Graphic lines up across both doors. Hinge cuts are clean. Doors slam without lift.",
-   "timeBox": "45 min per door pair (starting target \u2014 set your own)",
-   "tools": 4,
-   "steps": 5,
-   "quiz": 3,
-   "media": {
-    "path": "media/videos/fleet/ford-e450-cab-door-blue-panel.jpg",
-    "local": true,
-    "live": false
-   },
-   "failPhoto": null,
-   "passPhoto": null,
-   "missing": [
-    "failPhoto",
-    "passPhoto"
-   ],
-   "related": {
-    "vehicle": "fleet",
-    "practice": "prac-seam",
-    "badge": "badge-bt-swing",
-    "video": "v-named-architectural-wrap-cutting-a-1otK4E"
-   }
-  },
-  {
    "id": "bt-prep-cleaning",
    "title": "Prep & Cleaning \u2014 Dirt Traps",
    "category": "rv-bus",
@@ -738,8 +710,7 @@
    ],
    "lessons": [
     "bt-rivet-mastery",
-    "bt-oversized-panels",
-    "bt-swing-door"
+    "bt-oversized-panels"
    ]
   },
   {
@@ -924,7 +895,6 @@
    "quiz": 3,
    "lessons": [
     "bt-rollup-door",
-    "bt-swing-door",
     "van-rear-hinge",
     "sf-perf-film",
     "tr-door-hinge"
@@ -1951,11 +1921,6 @@
    "id": "badge-bt-rollup",
    "title": "Class C Walkaround",
    "lessonId": "bt-rollup-door"
-  },
-  {
-   "id": "badge-bt-swing",
-   "title": "Swing Door Pro",
-   "lessonId": "bt-swing-door"
   },
   {
    "id": "badge-bt-prep",

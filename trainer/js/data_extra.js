@@ -4098,21 +4098,6 @@ window.WRAP911_DATA.VIDEO_CATALOG = [
     "recommendedWorkflow": "fw-brand",
     "recommendedPractice": "prac-recess",
     "note": "Shop clip (~30s). Dusty-rose film over the raised GMC OEM tailgate emblem; heat gun, red tuck tool, and knife work the letter recesses. Follow the film TDS for any heat."
-  },
-  {
-    "id": "v-271-blue-panel-e450",
-    "access": "paid",
-    "title": "Ford E-450 cab door, blue panel hang",
-    "category": "Fleet",
-    "subcategory": "Cab door",
-    "type": "clip",
-    "src": "media/videos/fleet/ford-e450-cab-door-blue-panel.mp4",
-    "still": "media/videos/fleet/ford-e450-cab-door-blue-panel.jpg",
-    "driveId": "",
-    "recommendedModule": "fl-cab-door-layout",
-    "recommendedWorkflow": "",
-    "recommendedPractice": "prac-panel-align",
-    "note": "Shop clip (~25s). Installer hangs a large blue panel on the driver cab door of a white Ford E-450 cutaway, peeling liner and smoothing top-to-bottom. Follow the film TDS for any heat."
   }
 ];
 window.WRAP911_DATA.panels = [
